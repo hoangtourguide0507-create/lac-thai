@@ -33,7 +33,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docType }) => {
         {doc.sections.map((sec) => (
           <section
             key={sec.heading}
-            className="rounded-[3px] border border-[#C9A96E]/20 bg-[#0A100E] p-6 space-y-3"
+            className="rounded-[24px] border border-[#C9A96E]/20 bg-[#0A100E] p-6 space-y-3"
           >
             <h2 className="font-serif text-xl font-normal text-[#C9A96E]">
               {sec.heading}

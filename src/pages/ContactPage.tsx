@@ -29,7 +29,7 @@ export const ContactPage: React.FC = () => {
         {BRANCHES.map((branch) => (
           <div
             key={branch.id}
-            className="rounded-[3px] border border-[#C9A96E]/30 bg-[#0A100E] p-8 space-y-4 shadow-none"
+            className="rounded-[24px] border border-[#C9A96E]/30 bg-[#0A100E] p-8 space-y-4 shadow-none"
           >
             <h2 className="font-serif text-2xl font-normal text-[#C9A96E]">
               {branch.name}
@@ -58,7 +58,7 @@ export const ContactPage: React.FC = () => {
               <span>info@lacthai.com.vn</span>
             </p>
 
-            <div className="h-64 overflow-hidden rounded-[3px] border border-[#C9A96E]/25 pt-2">
+            <div className="h-64 overflow-hidden rounded-[24px] border border-[#C9A96E]/25 pt-2">
               <iframe
                 title={`Bản đồ ${branch.name}`}
                 src={branch.mapEmbedUrl}
@@ -70,14 +70,14 @@ export const ContactPage: React.FC = () => {
             <div className="pt-3 flex flex-wrap gap-3">
               <Link
                 to="/dat-ban"
-                className="inline-flex items-center gap-2 rounded-[3px] bg-[#C9A96E] px-5 py-2.5 text-xs font-bold text-[#0A100E]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C9A96E] px-5 py-2.5 text-xs font-bold text-[#0A100E]"
               >
                 <UtensilsCrossed className="h-3.5 w-3.5" />
                 <span>Đặt bàn tại chi nhánh này</span>
               </Link>
               <Link
                 to={branch.menuRoute}
-                className="rounded-[3px] border border-[#C9A96E]/50 px-5 py-2.5 text-xs font-semibold text-[#C9A96E]"
+                className="rounded-full border border-[#C9A96E]/50 px-5 py-2.5 text-xs font-semibold text-[#C9A96E]"
               >
                 Xem Thực đơn
               </Link>

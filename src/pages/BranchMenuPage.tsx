@@ -56,7 +56,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
             <Link
               key={b.id}
               to={b.menuRoute}
-              className={`rounded-[3px] px-4 py-2 text-xs font-semibold transition ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                 b.id === branchId
                   ? 'bg-[#C9A96E] text-[#0A100E]'
                   : 'border border-[#C9A96E]/40 text-[#F3EDE2] hover:border-[#C9A96E]'
@@ -67,7 +67,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           ))}
           <Link
             to="/dat-ban"
-            className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#8E3B2E] px-5 py-2 text-xs font-semibold text-[#F3EDE2] hover:brightness-110 transition"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#8E3B2E] px-5 py-2 text-xs font-semibold text-[#F3EDE2] hover:brightness-110 transition"
           >
             <UtensilsCrossed className="h-3.5 w-3.5" />
             <span>Đặt bàn tại chi nhánh này</span>
@@ -81,7 +81,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           <button
             type="button"
             onClick={() => setSection('all')}
-            className={`rounded-[3px] px-5 py-2 text-xs font-semibold transition ${
+            className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
               section === 'all'
                 ? 'bg-[#C9A96E] text-[#0A100E]'
                 : 'bg-[#18241F] text-[#F3EDE2]/80 hover:text-[#C9A96E]'
@@ -92,7 +92,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           <button
             type="button"
             onClick={() => setSection('food')}
-            className={`rounded-[3px] px-5 py-2 text-xs font-semibold transition ${
+            className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
               section === 'food'
                 ? 'bg-[#C9A96E] text-[#0A100E]'
                 : 'bg-[#18241F] text-[#F3EDE2]/80 hover:text-[#C9A96E]'
@@ -103,7 +103,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           <button
             type="button"
             onClick={() => setSection('drinks')}
-            className={`rounded-[3px] px-5 py-2 text-xs font-semibold transition ${
+            className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
               section === 'drinks'
                 ? 'bg-[#C9A96E] text-[#0A100E]'
                 : 'bg-[#18241F] text-[#F3EDE2]/80 hover:text-[#C9A96E]'
@@ -126,7 +126,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
             type="button"
             data-testid="menu-page-card"
             onClick={() => lightbox.openAt(index)}
-            className="group relative flex flex-col overflow-hidden rounded-[3px] border border-[#C9A96E]/25 bg-[#0A100E] text-left shadow-none transition hover:border-[#C9A96E]"
+            className="group relative flex flex-col overflow-hidden rounded-[24px] border border-[#C9A96E]/25 bg-[#0A100E] text-left shadow-none transition hover:border-[#C9A96E]"
           >
             <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#18241F]/40">
               <img
@@ -136,7 +136,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:brightness-110"
               />
               <div className="absolute inset-0 bg-[#0A100E]/0 group-hover:bg-[#0A100E]/40 transition flex items-center justify-center">
-                <span className="opacity-0 group-hover:opacity-100 transition inline-flex items-center gap-1.5 rounded-[3px] bg-[#C9A96E] px-3.5 py-1.5 text-xs font-bold text-[#0A100E] shadow-none">
+                <span className="opacity-0 group-hover:opacity-100 transition inline-flex items-center gap-1.5 rounded-full bg-[#C9A96E] px-3.5 py-1.5 text-xs font-bold text-[#0A100E] shadow-none">
                   <ZoomIn className="h-3.5 w-3.5" />
                   Xem lớn
                 </span>

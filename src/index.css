@@ -87,6 +87,39 @@
 }
 
 @layer components {
+  /* Cut-corner octagon taken from the emblem's frame */
+  .octagon {
+    clip-path: polygon(14% 0, 86% 0, 100% 20%, 100% 80%, 86% 100%, 14% 100%, 0 80%, 0 20%);
+  }
+
+  /* Octagon with a gold-leaf hairline around it; set --octa-fill to the surface colour behind */
+  .octa-frame {
+    position: relative;
+    padding: 9px;
+    isolation: isolate;
+  }
+  .octa-frame::before,
+  .octa-frame::after {
+    content: '';
+    position: absolute;
+    clip-path: polygon(14% 0, 86% 0, 100% 20%, 100% 80%, 86% 100%, 14% 100%, 0 80%, 0 20%);
+    z-index: -1;
+  }
+  .octa-frame::before {
+    inset: 0;
+    background: color-mix(in srgb, var(--color-gold) 60%, transparent);
+  }
+  .octa-frame::after {
+    inset: 1px;
+    background: var(--octa-fill, var(--color-lacquer));
+  }
+
+  /* Gentle dome rising out of the section above, like a temple roofline */
+  .dome-top {
+    border-top-left-radius: 50% clamp(56px, 9vw, 150px);
+    border-top-right-radius: 50% clamp(56px, 9vw, 150px);
+  }
+
   /* Gold-leaf hairline used to divide sections */
   .gold-rule {
     height: 1px;

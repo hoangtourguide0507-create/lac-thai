@@ -6,15 +6,16 @@ import { defaultBlogService } from '../services/blog.service';
 import { GALLERY_IMAGES } from '../data/galleries.data';
 import { FeaturedItemCategory } from '../domain/models';
 import { ParallaxSection, ParallaxLayer } from '../components/parallax/ParallaxSection';
+import { SunburstMotif } from '../components/decor/SunburstMotif';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 const tabClass = (active: boolean) =>
-  `border-b pb-2 font-serif text-2xl sm:text-[28px] transition-colors duration-300 ${
+  `rounded-full px-7 py-2.5 font-serif text-xl italic sm:text-2xl transition-colors duration-300 ${
     active
-      ? 'border-[#0F1714] text-[#0F1714]'
-      : 'border-transparent text-[#0F1714]/35 hover:text-[#0F1714]/70'
+      ? 'bg-[#0F1714] text-[#F3EDE2]'
+      : 'text-[#0F1714]/55 hover:text-[#0F1714]'
   }`;
 
 export const HomePage: React.FC = () => {
@@ -41,6 +42,7 @@ export const HomePage: React.FC = () => {
         speedFactor={0.22}
         overlayClassName="bg-gradient-to-t from-[#0A100E] via-[#0A100E]/55 to-[#0A100E]/30"
         className="flex min-h-[calc(100svh-84px)] items-end"
+        showThaiLeaves
       >
         <div className="mx-auto w-full max-w-[1320px] px-6 pb-16 pt-40 lg:px-10 lg:pb-24">
           <div className="hero-reveal max-w-4xl">
@@ -56,7 +58,7 @@ export const HomePage: React.FC = () => {
             <div className="mt-11 flex flex-wrap items-center gap-x-10 gap-y-5">
               <Link
                 to="/dat-ban"
-                className="bg-[#C9A96E] px-9 py-4 text-[13px] tracking-wide text-[#0A100E] transition-colors duration-300 hover:bg-[#DCC497]"
+                className="rounded-full bg-[#C9A96E] px-9 py-4 text-[14px] tracking-wide text-[#0A100E] transition-colors duration-300 hover:bg-[#DCC497]"
               >
                 Đặt bàn ngay
               </Link>
@@ -113,27 +115,30 @@ export const HomePage: React.FC = () => {
           </div>
 
           <ParallaxLayer speedFactor={-0.06} className="relative lg:col-span-5 lg:col-start-8">
-            {homeGalleryItems.slice(0, 2).map((item, idx) => (
+            <img
+              src={homeGalleryItems[0].imageUrl}
+              alt={homeGalleryItems[0].title}
+              loading="lazy"
+              className="aspect-[4/5] w-full rounded-t-full object-cover"
+            />
+            <div className="octa-frame relative -mt-28 ml-auto w-[58%] sm:-ml-14 lg:-ml-24">
               <img
-                key={item.id}
-                src={item.imageUrl}
-                alt={item.title}
+                src={homeGalleryItems[1].imageUrl}
+                alt={homeGalleryItems[1].title}
                 loading="lazy"
-                className={
-                  idx === 0
-                    ? 'aspect-[4/5] w-full object-cover'
-                    : 'relative -mt-24 ml-auto aspect-square w-1/2 border-[10px] border-[#0F1714] object-cover sm:-ml-16 lg:-ml-20'
-                }
+                className="octagon aspect-[4/3] w-full object-cover"
               />
-            ))}
+            </div>
+            <SunburstMotif className="absolute -left-10 -top-10 w-48 text-[#C9A96E]/25" />
           </ParallaxLayer>
         </div>
       </section>
 
       {/* 3. Featured menu — set like a printed menu card */}
-      <section className="bg-[#F3EDE2] py-24 text-[#1F2622] lg:py-32">
+      <section className="dome-top relative bg-[#F3EDE2] pb-24 pt-32 text-[#1F2622] lg:pb-32 lg:pt-44">
         <div className="mx-auto max-w-[1160px] px-6 lg:px-10">
           <div className="text-center">
+            <SunburstMotif className="mx-auto mb-6 w-28 text-[#8E3B2E]/45" />
             <h2 className="font-serif text-4xl text-[#0F1714] sm:text-6xl">
               Món Ngon Đặc Sắc & Thức Uống
             </h2>
@@ -141,7 +146,7 @@ export const HomePage: React.FC = () => {
               Chua thanh, cay nồng, mặn đậm và ngọt dịu — năm vị cân bằng trong từng món.
             </p>
 
-            <div className="mt-12 flex items-center justify-center gap-10">
+            <div className="mt-12 inline-flex items-center gap-1 rounded-full border border-[#0F1714]/15 p-1.5">
               <button
                 type="button"
                 aria-pressed={activeCategory === 'signature'}
@@ -169,7 +174,7 @@ export const HomePage: React.FC = () => {
                     src={item.imageUrl}
                     alt={item.nameVi}
                     loading="lazy"
-                    className="h-20 w-20 shrink-0 object-cover sm:h-28 sm:w-28"
+                    className="h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-[#C9A96E]/50 ring-offset-4 ring-offset-[#F3EDE2] sm:h-28 sm:w-28"
                   />
                 )}
                 <div className="min-w-0 flex-1">
@@ -220,11 +225,15 @@ export const HomePage: React.FC = () => {
           </h2>
           <div className="grid grid-cols-2 gap-8 lg:col-span-5">
             {BRANCHES.map((b) => (
-              <Link key={b.id} to={b.spaceRoute} className="group block border-t border-[#C9A96E]/30 pt-4">
-                <span className="block font-serif text-xl text-[#F3EDE2] transition-colors group-hover:text-[#C9A96E]">
+              <Link
+                key={b.id}
+                to={b.spaceRoute}
+                className="octa-frame group block text-center"
+              >
+                <span className="block px-3 pt-3 font-serif text-lg text-[#F3EDE2] transition-colors group-hover:text-[#C9A96E]">
                   {b.shortName}
                 </span>
-                <span className="mt-1 block text-[12px] text-[#F3EDE2]/50">Xem không gian</span>
+                <span className="block pb-3 pt-1 text-[12px] text-[#C9A96E]/80">Xem không gian</span>
               </Link>
             ))}
           </div>
@@ -239,8 +248,8 @@ export const HomePage: React.FC = () => {
               onClick={() => lightbox.openAt(index)}
               className={`group relative overflow-hidden text-left ${
                 index === 0
-                  ? 'col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto'
-                  : 'aspect-square lg:aspect-auto'
+                  ? 'col-span-2 aspect-[4/3] rounded-t-[999px] rounded-b-[28px] lg:row-span-2 lg:aspect-auto'
+                  : 'aspect-square rounded-[28px] lg:aspect-auto'
               }`}
             >
               <img
@@ -276,7 +285,7 @@ export const HomePage: React.FC = () => {
           <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
             {latestPosts.map((post) => (
               <Link key={post.id} to={`/tin-tuc/${post.slug}`} className="group block">
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden rounded-[28px]">
                   <img
                     src={post.thumbnailUrl}
                     alt={post.title}

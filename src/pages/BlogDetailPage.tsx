@@ -26,7 +26,7 @@ export const BlogDetailPage: React.FC = () => {
         </p>
         <Link
           to="/blog"
-          className="inline-flex items-center gap-2 rounded-[3px] bg-[#C9A96E] px-6 py-2.5 text-xs font-bold text-[#0A100E]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#C9A96E] px-6 py-2.5 text-xs font-bold text-[#0A100E]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quay lại trang Blog</span>
@@ -60,7 +60,7 @@ export const BlogDetailPage: React.FC = () => {
         </p>
       </header>
 
-      <div className="mt-8 overflow-hidden rounded-[3px] border border-[#C9A96E]/30">
+      <div className="mt-8 overflow-hidden rounded-[24px] border border-[#C9A96E]/30">
         <img
           src={post.thumbnailUrl}
           alt={post.title}
@@ -88,7 +88,7 @@ export const BlogDetailPage: React.FC = () => {
                   src={block.imageUrl}
                   alt={block.imageAlt ?? post.title}
                   loading="lazy"
-                  className="w-full rounded-[3px] border border-[#C9A96E]/25 object-cover"
+                  className="w-full rounded-[24px] border border-[#C9A96E]/25 object-cover"
                 />
                 {block.imageAlt && (
                   <figcaption className="text-center text-xs text-[#F3EDE2]/65 italic">
@@ -124,7 +124,7 @@ export const BlogDetailPage: React.FC = () => {
           {post.relatedKeywords.map((kw) => (
             <span
               key={kw}
-              className="rounded-[3px] border border-[#C9A96E]/30 bg-[#18241F]/50 px-3 py-1 text-xs text-[#F3EDE2]/85"
+              className="rounded-full border border-[#C9A96E]/30 bg-[#18241F]/50 px-3 py-1 text-xs text-[#F3EDE2]/85"
             >
               {kw}
             </span>
@@ -133,7 +133,7 @@ export const BlogDetailPage: React.FC = () => {
       )}
 
       {/* Booking CTA Box */}
-      <div className="mt-12 rounded-[3px] border border-[#C9A96E]/40 bg-gradient-to-r from-[#18241F] to-[#0A100E] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="mt-12 rounded-[24px] border border-[#C9A96E]/40 bg-gradient-to-r from-[#18241F] to-[#0A100E] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
           <h3 className="font-serif text-2xl font-normal text-[#C9A96E]">
             Trải nghiệm hương vị Thái chuẩn vị ngay hôm nay
@@ -144,7 +144,7 @@ export const BlogDetailPage: React.FC = () => {
         </div>
         <Link
           to="/dat-ban"
-          className="shrink-0 inline-flex items-center gap-2 rounded-[3px] bg-[#C9A96E] px-6 py-3 text-xs sm:text-sm font-bold text-[#0A100E]"
+          className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#C9A96E] px-6 py-3 text-xs sm:text-sm font-bold text-[#0A100E]"
         >
           <UtensilsCrossed className="h-4 w-4" />
           <span>Đặt bàn ngay</span>
@@ -161,7 +161,7 @@ export const BlogDetailPage: React.FC = () => {
             <Link
               key={rel.id}
               to={`/tin-tuc/${rel.slug}`}
-              className="group rounded-[3px] border border-[#C9A96E]/20 bg-[#0A100E] p-4 transition hover:border-[#C9A96E]"
+              className="group rounded-[24px] border border-[#C9A96E]/20 bg-[#0A100E] p-4 transition hover:border-[#C9A96E]"
             >
               <span className="text-[11px] text-[#C9A96E]">
                 {rel.publishedDate}

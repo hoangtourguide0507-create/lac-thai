@@ -48,7 +48,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="rounded-[3px] border border-[#C9A96E]/40 bg-[#18241F] px-3 py-1 text-xs font-medium text-[#C9A96E]">
+          <span className="rounded-full border border-[#C9A96E]/40 bg-[#18241F] px-3 py-1 text-xs font-medium text-[#C9A96E]">
             {currentIndex + 1} / {items.length}
           </span>
 
@@ -87,7 +87,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           src={current.imageUrl}
           alt={current.title}
           onClick={onToggleZoom}
-          className={`max-h-[78vh] rounded-[3px] border border-[#C9A96E]/30 object-contain shadow-none transition-transform duration-300 ${
+          className={`max-h-[78vh] rounded-full border border-[#C9A96E]/30 object-contain shadow-none transition-transform duration-300 ${
             isZoomed ? 'scale-150 cursor-zoom-out' : 'scale-100 cursor-zoom-in'
           }`}
         />

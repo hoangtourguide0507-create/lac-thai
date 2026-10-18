@@ -38,7 +38,7 @@ const MOBILE_NAV_LINKS = [
 const DROPDOWN =
   'invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-300 absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72';
 const DROPDOWN_PANEL =
-  'border border-[#C9A96E]/25 bg-[#0A100E]/97 py-3 backdrop-blur-lg';
+  'rounded-[22px] border border-[#C9A96E]/25 bg-[#0A100E]/97 py-3 backdrop-blur-lg';
 const DROPDOWN_LINK =
   'block px-6 py-2.5 text-[13px] text-[#F3EDE2]/80 transition-colors hover:text-[#C9A96E]';
 
@@ -192,7 +192,7 @@ export const AppLayout: React.FC = () => {
             </nav>
             <Link
               to="/dat-ban"
-              className="border border-[#C9A96E]/70 px-4 py-2 lg:px-6 lg:py-2.5 text-[12px] lg:text-[13px] text-[#C9A96E] transition-colors duration-300 hover:bg-[#C9A96E] hover:text-[#0A100E]"
+              className="rounded-full border border-[#C9A96E]/70 px-4 py-2 lg:px-6 lg:py-2.5 text-[12px] lg:text-[13px] text-[#C9A96E] transition-colors duration-300 hover:bg-[#C9A96E] hover:text-[#0A100E]"
             >
               Đặt bàn
             </Link>
@@ -234,7 +234,7 @@ export const AppLayout: React.FC = () => {
               ))}
               <Link
                 to="/dat-ban"
-                className="mt-8 bg-[#C9A96E] py-4 text-center text-sm tracking-wide text-[#0A100E]"
+                className="mt-8 rounded-full bg-[#C9A96E] py-4 text-center text-sm tracking-wide text-[#0A100E]"
               >
                 Đặt bàn ngay
               </Link>
@@ -252,25 +252,35 @@ export const AppLayout: React.FC = () => {
       <footer className="bg-[#0A100E] text-[#F3EDE2]/70">
         <div className="gold-rule" />
 
-        {/* Closing invitation */}
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-10 pt-20 pb-16 text-center">
-          <p className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F3EDE2]">
-            Hẹn quý khách tại bàn tiệc
-          </p>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#F3EDE2]/60">
-            {BRAND_INFO.taglineVi}. Tinh hoa ẩm thực Thái Lan tại Sài Gòn từ năm{' '}
-            {BRAND_INFO.establishedYear} — {BRAND_INFO.taglineEn}.
-          </p>
-          <Link
-            to="/dat-ban"
-            className="mt-9 inline-block bg-[#C9A96E] px-10 py-4 text-[13px] tracking-wide text-[#0A100E] transition-colors duration-300 hover:bg-[#DCC497]"
-          >
-            Đặt bàn trực tuyến
-          </Link>
+        {/* Closing invitation, framed by a temple-door arch */}
+        <div className="mx-auto max-w-[1320px] px-6 pt-20 lg:px-10">
+          <div className="relative mx-auto max-w-3xl rounded-t-full border border-b-0 border-[#C9A96E]/35 px-6 pb-16 pt-28 text-center sm:pt-36">
+            <div className="absolute inset-x-5 top-5 bottom-0 rounded-t-full border border-b-0 border-[#C9A96E]/15" aria-hidden="true" />
+            <img
+              src={BRAND_ASSETS.logoMark}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="relative mx-auto h-12 w-auto opacity-90"
+            />
+            <p className="relative mt-8 font-serif text-4xl text-[#F3EDE2] sm:text-5xl lg:text-6xl">
+              Hẹn quý khách tại <em className="text-[#C9A96E]">bàn tiệc</em>
+            </p>
+            <p className="relative mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#F3EDE2]/60">
+              {BRAND_INFO.taglineVi}. Tinh hoa ẩm thực Thái Lan tại Sài Gòn từ năm{' '}
+              {BRAND_INFO.establishedYear} — {BRAND_INFO.taglineEn}.
+            </p>
+            <Link
+              to="/dat-ban"
+              className="relative mt-9 inline-block rounded-full bg-[#C9A96E] px-10 py-4 text-[14px] tracking-wide text-[#0A100E] transition-colors duration-300 hover:bg-[#DCC497]"
+            >
+              Đặt bàn trực tuyến
+            </Link>
+          </div>
         </div>
 
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-12 border-t border-[#C9A96E]/12 py-14 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-12 border-t border-[#C9A96E]/35 py-14 md:grid-cols-2 lg:grid-cols-4">
             {/* Brand Column */}
             <div>
               <img

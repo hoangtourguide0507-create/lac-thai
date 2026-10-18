@@ -129,7 +129,7 @@ export const ReservationPage: React.FC = () => {
         className="py-20 border-b border-[#C9A96E]/25"
       >
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-[3px] border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             Table Reservation
           </span>
@@ -145,7 +145,7 @@ export const ReservationPage: React.FC = () => {
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Booking Form */}
-          <div className="lg:col-span-7 rounded-[3px] border border-[#C9A96E]/30 bg-[#0A100E] p-8 shadow-none">
+          <div className="lg:col-span-7 rounded-[24px] border border-[#C9A96E]/30 bg-[#0A100E] p-8 shadow-none">
             <h2 className="font-serif text-2xl font-normal text-[#C9A96E]">
               Thông Tin Đặt Bàn
             </h2>
@@ -156,7 +156,7 @@ export const ReservationPage: React.FC = () => {
             {errorMessage && (
               <div
                 role="alert"
-                className="mt-5 flex items-center gap-2.5 rounded-[3px] border border-[#DC2626] bg-[#DC2626]/15 p-4 text-xs sm:text-sm text-[#F3EDE2]"
+                className="mt-5 flex items-center gap-2.5 rounded-[24px] border border-[#DC2626] bg-[#DC2626]/15 p-4 text-xs sm:text-sm text-[#F3EDE2]"
               >
                 <AlertCircle className="h-5 w-5 text-[#DC2626] shrink-0" />
                 <span>{errorMessage}</span>
@@ -198,7 +198,7 @@ export const ReservationPage: React.FC = () => {
                       setFormData({ ...formData, fullname: e.target.value })
                     }
                     placeholder="Nguyễn Văn An"
-                    className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                   />
                 </div>
 
@@ -219,7 +219,7 @@ export const ReservationPage: React.FC = () => {
                       setFormData({ ...formData, phone: e.target.value })
                     }
                     placeholder="0906678283"
-                    className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -241,7 +241,7 @@ export const ReservationPage: React.FC = () => {
                       setFormData({ ...formData, email: e.target.value })
                     }
                     placeholder="khachhang@email.com"
-                    className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                   />
                 </div>
 
@@ -262,7 +262,7 @@ export const ReservationPage: React.FC = () => {
                         title: e.target.value as ReservationFormInput['title'],
                       })
                     }
-                    className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                   >
                     {BRANCHES.map((b) => (
                       <option
@@ -293,7 +293,7 @@ export const ReservationPage: React.FC = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, date: e.target.value })
                       }
-                      className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                      className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -314,7 +314,7 @@ export const ReservationPage: React.FC = () => {
                       setFormData({ ...formData, time: e.target.value })
                     }
                     placeholder="19:00"
-                    className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                   />
                 </div>
 
@@ -338,7 +338,7 @@ export const ReservationPage: React.FC = () => {
                         quantity: Number(e.target.value),
                       })
                     }
-                    className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -357,7 +357,7 @@ export const ReservationPage: React.FC = () => {
                       key={tag}
                       type="button"
                       onClick={() => handleAppendQuickNote(tag)}
-                      className="rounded-[3px] border border-[#C9A96E]/35 bg-[#18241F]/70 px-3 py-1 text-xs text-[#F3EDE2] hover:border-[#C9A96E] hover:text-[#C9A96E] transition"
+                      className="rounded-full border border-[#C9A96E]/35 bg-[#18241F]/70 px-3 py-1 text-xs text-[#F3EDE2] hover:border-[#C9A96E] hover:text-[#C9A96E] transition"
                     >
                       + {tag}
                     </button>
@@ -372,14 +372,14 @@ export const ReservationPage: React.FC = () => {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Yêu cầu bàn gần cửa sổ, dị ứng thực phẩm, trang trí tiệc..."
-                  className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                  className="w-full rounded-[20px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-[3px] bg-[#C9A96E] hover:bg-[#DCC497] py-4 text-sm font-bold text-[#0A100E] shadow-none transition hover:brightness-110 disabled:opacity-50"
+                className="w-full rounded-[24px] bg-[#C9A96E] hover:bg-[#DCC497] py-4 text-sm font-bold text-[#0A100E] shadow-none transition hover:brightness-110 disabled:opacity-50"
               >
                 {isSubmitting ? 'Đang xử lý đặt bàn...' : 'Xác nhận đặt bàn'}
               </button>
@@ -388,7 +388,7 @@ export const ReservationPage: React.FC = () => {
 
           {/* Dynamic Branch Info & Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-[3px] border border-[#C9A96E]/25 bg-[#18241F]/40 p-6 space-y-4">
+            <div className="rounded-[24px] border border-[#C9A96E]/25 bg-[#18241F]/40 p-6 space-y-4">
               <span className="text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
                 Chi nhánh đang chọn
               </span>
@@ -408,7 +408,7 @@ export const ReservationPage: React.FC = () => {
                 <span>{activeBranch.openingHours}</span>
               </p>
 
-              <div className="overflow-hidden rounded-[3px] border border-[#C9A96E]/30 h-64">
+              <div className="overflow-hidden rounded-[24px] border border-[#C9A96E]/30 h-64">
                 <iframe
                   title={`Bản đồ ${activeBranch.name}`}
                   src={activeBranch.mapEmbedUrl}
@@ -420,7 +420,7 @@ export const ReservationPage: React.FC = () => {
 
             {/* Client Reservation History */}
             {history.length > 0 && (
-              <div className="rounded-[3px] border border-[#C9A96E]/25 bg-[#0A100E] p-6 space-y-4">
+              <div className="rounded-[24px] border border-[#C9A96E]/25 bg-[#0A100E] p-6 space-y-4">
                 <h3 className="flex items-center gap-2 font-serif text-lg font-normal text-[#C9A96E]">
                   <History className="h-4 w-4" />
                   <span>Lịch sử đặt bàn trên thiết bị này</span>
@@ -429,11 +429,11 @@ export const ReservationPage: React.FC = () => {
                   {history.slice(0, 3).map((rec) => (
                     <div
                       key={rec.id}
-                      className="rounded-[3px] border border-[#C9A96E]/20 bg-[#0F1714] p-3.5 text-xs space-y-1"
+                      className="rounded-[24px] border border-[#C9A96E]/20 bg-[#0F1714] p-3.5 text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-[#C9A96E]">{rec.id}</span>
-                        <span className="rounded-[3px] bg-[#18241F] px-2.5 py-0.5 text-[10px] text-[#F3EDE2]">
+                        <span className="rounded-full bg-[#18241F] px-2.5 py-0.5 text-[10px] text-[#F3EDE2]">
                           {rec.status === 'QUEUED_OFFLINE'
                             ? 'Chờ đồng bộ mạng'
                             : 'Đã gửi Lễ tân'}
@@ -462,7 +462,7 @@ export const ReservationPage: React.FC = () => {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A100E]/90 p-4 backdrop-blur-md"
         >
-          <div className="w-full max-w-lg rounded-[3px] border border-[#C9A96E] bg-[#0F1714] p-8 text-center shadow-none space-y-5">
+          <div className="w-full max-w-lg rounded-[24px] border border-[#C9A96E] bg-[#0F1714] p-8 text-center shadow-none space-y-5">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#15803D]/20 text-[#C9A96E] border border-[#C9A96E]/40">
               <CheckCircle2 className="h-8 w-8" />
             </div>
@@ -476,7 +476,7 @@ export const ReservationPage: React.FC = () => {
               </h3>
             </div>
 
-            <div className="rounded-[3px] border border-[#C9A96E]/25 bg-[#0A100E] p-4 text-left text-xs sm:text-sm space-y-2 text-[#F3EDE2]/90">
+            <div className="rounded-[24px] border border-[#C9A96E]/25 bg-[#0A100E] p-4 text-left text-xs sm:text-sm space-y-2 text-[#F3EDE2]/90">
               <p>
                 <strong>Khách hàng:</strong> {confirmedRecord.fullname} ({confirmedRecord.phone})
               </p>
@@ -500,7 +500,7 @@ export const ReservationPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleDownloadIcs(confirmedRecord)}
-                className="inline-flex items-center gap-2 rounded-[3px] border border-[#C9A96E] px-5 py-2.5 text-xs font-semibold text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0A100E] transition"
+                className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E] px-5 py-2.5 text-xs font-semibold text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0A100E] transition"
               >
                 <Download className="h-4 w-4" />
                 <span>Tải lịch hẹn (.ics)</span>
@@ -509,7 +509,7 @@ export const ReservationPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setConfirmedRecord(null)}
-                className="rounded-[3px] bg-[#C9A96E] px-6 py-2.5 text-xs font-bold text-[#0A100E]"
+                className="rounded-full bg-[#C9A96E] px-6 py-2.5 text-xs font-bold text-[#0A100E]"
               >
                 Hoàn tất & Đóng
               </button>

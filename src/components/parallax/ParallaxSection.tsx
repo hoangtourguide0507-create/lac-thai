@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useParallax } from '../../hooks/useParallax';
 import { calculateCardTilt, resetCardTilt } from '../../services/parallax.service';
+import { SunburstMotif } from '../decor/SunburstMotif';
 
 export interface ParallaxSectionProps {
   backgroundImageUrl?: string;
@@ -53,13 +54,17 @@ export const ParallaxSection: React.FC<ParallaxSectionProps> = ({
           <div
             aria-hidden="true"
             style={{ transform: leafTopParallax.transformStyle }}
-            className="pointer-events-none absolute -top-8 left-6 z-0 h-36 w-36 rounded-full border border-[#C9A96E]/20 bg-[#C9A96E]/5 blur-xl"
-          />
+            className="pointer-events-none absolute -right-24 top-10 z-0 w-[520px] max-w-[80vw] text-[#C9A96E]/20"
+          >
+            <SunburstMotif className="w-full" />
+          </div>
           <div
             aria-hidden="true"
             style={{ transform: leafBottomParallax.transformStyle }}
-            className="pointer-events-none absolute -bottom-10 right-8 z-0 h-44 w-44 rounded-full border border-[#C9A96E]/20 bg-[#18241F]/40 blur-xl"
-          />
+            className="pointer-events-none absolute -bottom-6 -left-28 z-0 w-[360px] max-w-[60vw] rotate-180 text-[#C9A96E]/12"
+          >
+            <SunburstMotif className="w-full" />
+          </div>
         </>
       )}
 

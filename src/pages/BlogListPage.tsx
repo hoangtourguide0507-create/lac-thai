@@ -37,7 +37,7 @@ export const BlogListPage: React.FC = () => {
         className="py-20 border-b border-[#C9A96E]/25"
       >
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-[3px] border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             Thai Culinary Stories
           </span>
@@ -65,7 +65,7 @@ export const BlogListPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Tìm kiếm bài viết..."
-              className="w-full rounded-[3px] border border-[#C9A96E]/30 bg-[#0A100E] pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+              className="w-full rounded-[24px] border border-[#C9A96E]/30 bg-[#0A100E] pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
             />
           </div>
         </div>
@@ -77,7 +77,7 @@ export const BlogListPage: React.FC = () => {
               key={post.id}
               to={`/tin-tuc/${post.slug}`}
               data-testid="blog-post-card"
-              className="group flex flex-col overflow-hidden rounded-[3px] border border-[#C9A96E]/20 bg-[#0A100E] transition hover:border-[#C9A96E]"
+              className="group flex flex-col overflow-hidden rounded-[24px] border border-[#C9A96E]/20 bg-[#0A100E] transition hover:border-[#C9A96E]"
             >
               <div className="h-52 overflow-hidden">
                 <img
@@ -116,7 +116,7 @@ export const BlogListPage: React.FC = () => {
               type="button"
               disabled={!paginated.hasPreviousPage}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#C9A96E]/40 px-4 py-2 text-xs font-semibold text-[#C9A96E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A96E]/40 px-4 py-2 text-xs font-semibold text-[#C9A96E] disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" />
               <span>Trang trước</span>
@@ -132,7 +132,7 @@ export const BlogListPage: React.FC = () => {
               onClick={() =>
                 setPage((p) => Math.min(paginated.totalPages, p + 1))
               }
-              className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#C9A96E]/40 px-4 py-2 text-xs font-semibold text-[#C9A96E] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A96E]/40 px-4 py-2 text-xs font-semibold text-[#C9A96E] disabled:opacity-40"
             >
               <span>Trang sau</span>
               <ChevronRight className="h-4 w-4" />

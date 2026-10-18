@@ -24,7 +24,7 @@ export const AboutPage: React.FC = () => {
         className="py-24 border-b border-[#C9A96E]/25"
       >
         <div className="mx-auto max-w-5xl px-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-[3px] border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             {BRAND_INFO.heritageBadge}
           </span>
@@ -57,7 +57,7 @@ export const AboutPage: React.FC = () => {
             ))}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-              <div className="rounded-[3px] border border-[#C9A96E]/30 bg-[#18241F]/70 p-4 flex items-start gap-3">
+              <div className="rounded-[24px] border border-[#C9A96E]/30 bg-[#18241F]/70 p-4 flex items-start gap-3">
                 <Award className="h-5 w-5 text-[#C9A96E] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-serif font-normal text-[#C9A96E] text-sm">
@@ -68,7 +68,7 @@ export const AboutPage: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <div className="rounded-[3px] border border-[#C9A96E]/30 bg-[#18241F]/70 p-4 flex items-start gap-3">
+              <div className="rounded-[24px] border border-[#C9A96E]/30 bg-[#18241F]/70 p-4 flex items-start gap-3">
                 <Award className="h-5 w-5 text-[#C9A96E] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-serif font-normal text-[#C9A96E] text-sm">
@@ -92,7 +92,7 @@ export const AboutPage: React.FC = () => {
                 src={img.imageUrl}
                 alt={img.title}
                 loading="lazy"
-                className={`h-52 w-full rounded-[3px] border border-[#C9A96E]/30 object-cover shadow-none ${
+                className={`h-52 w-full rounded-[24px] border border-[#C9A96E]/30 object-cover shadow-none ${
                   i % 2 === 1 ? 'mt-6' : ''
                 }`}
               />
@@ -117,7 +117,7 @@ export const AboutPage: React.FC = () => {
             {BRANCHES.map((branch) => (
               <div
                 key={branch.id}
-                className="rounded-[3px] border border-[#C9A96E]/25 bg-[#0F1714] p-8 space-y-4"
+                className="rounded-[24px] border border-[#C9A96E]/25 bg-[#0F1714] p-8 space-y-4"
               >
                 <h3 className="font-serif text-2xl font-normal text-[#C9A96E]">
                   {branch.name}
@@ -144,14 +144,14 @@ export const AboutPage: React.FC = () => {
                 <div className="pt-4 flex flex-wrap gap-3">
                   <Link
                     to={branch.spaceRoute}
-                    className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#C9A96E]/50 px-5 py-2 text-xs font-semibold text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0A100E] transition"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A96E]/50 px-5 py-2 text-xs font-semibold text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0A100E] transition"
                   >
                     <span>Khám phá Không gian</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link
                     to={branch.menuRoute}
-                    className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#18241F] px-5 py-2 text-xs font-semibold text-[#F3EDE2] hover:text-[#C9A96E] transition"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#18241F] px-5 py-2 text-xs font-semibold text-[#F3EDE2] hover:text-[#C9A96E] transition"
                   >
                     <span>Xem Thực đơn</span>
                   </Link>
