@@ -10,6 +10,7 @@ import {
   AlertCircle,
   Sparkles,
   History,
+  ChevronDown,
 } from 'lucide-react';
 import { BRANCHES } from '../data/branches.data';
 import { ReservationFormInput, ReservationRecord } from '../domain/models';
@@ -17,9 +18,10 @@ import { defaultReservationService } from '../services/reservation.service';
 import { ParallaxSection } from '../components/parallax/ParallaxSection';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
+import { getBookableTimes, groupTimesByMeal } from '../services/opening-hours.service';
 
 const QUICK_NOTE_TAGS = [
-  'Phòng riêng VIP',
+  'Khu vực riêng tư',
   'Bàn sân vườn thoáng mát',
   'Ghế trẻ em',
   'Trang trí sinh nhật',
@@ -75,6 +77,11 @@ export const ReservationPage: React.FC = () => {
     BRANCHES.find((b) => b.reservationOptionValue === formData.title) ??
     BRANCHES[0];
 
+  // Only offer times the chosen branch actually serves on the chosen day
+  const availableTimes = getBookableTimes(activeBranch, formData.date, { now: new Date() });
+  const timeGroups = groupTimesByMeal(availableTimes);
+  const selectedTime = availableTimes.includes(formData.time) ? formData.time : '';
+
   const handleAppendQuickNote = (tag: string) => {
     setFormData((prev) => {
       const current = (prev.message ?? '').trim();
@@ -95,6 +102,7 @@ export const ReservationPage: React.FC = () => {
     try {
       const record = await defaultReservationService.submitReservation({
         ...formData,
+        time: selectedTime,
         formOpenedAtMs: formLoadedAt,
       });
       setConfirmedRecord(record);
@@ -307,17 +315,40 @@ export const ReservationPage: React.FC = () => {
                   >
                     Giờ dùng bữa *
                   </label>
-                  <input
-                    id="time"
-                    name="time"
-                    type="text"
-                    value={formData.time}
-                    onChange={(e) =>
-                      setFormData({ ...formData, time: e.target.value })
-                    }
-                    placeholder="19:00"
-                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
-                  />
+                  <div className="relative">
+                    <Clock
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]"
+                    />
+                    <select
+                      id="time"
+                      name="time"
+                      value={selectedTime}
+                      onChange={(e) =>
+                        setFormData({ ...formData, time: e.target.value })
+                      }
+                      className="w-full appearance-none rounded-full border border-[#C9A96E]/30 bg-[#0F1714] py-3 pl-11 pr-10 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    >
+                      <option value="" disabled>
+                        {availableTimes.length > 0
+                          ? 'Chọn giờ'
+                          : 'Hết giờ nhận khách, chọn ngày khác'}
+                      </option>
+                      {timeGroups.map((group) => (
+                        <optgroup key={group.label} label={group.label}>
+                          {group.times.map((t) => (
+                            <option key={t} value={t}>
+                              {t}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80"
+                    />
+                  </div>
                 </div>
 
                 <div>

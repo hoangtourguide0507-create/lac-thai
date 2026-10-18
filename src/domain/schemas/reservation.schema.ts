@@ -1,5 +1,6 @@
 import { BRANCHES } from '../../data/branches.data';
 import { ReservationFormInput } from '../models';
+import { getBookableTimes } from '../../services/opening-hours.service';
 
 export interface ValidatedReservationData {
   fullname: string;
@@ -61,20 +62,30 @@ export function validateReservationInput(
   }
 
   const date = input.date.trim();
+  let dateIsValid = false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     fieldErrors.date = 'Ngày đặt bàn không hợp lệ.';
   } else {
     const todayYmd = formatLocalDateYmd(referenceDate);
     if (date < todayYmd) {
       fieldErrors.date = 'Ngày đặt bàn không được nằm trong quá khứ.';
+    } else {
+      dateIsValid = true;
     }
   }
 
   const time = input.time.trim();
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+  const branch = BRANCHES.find((b) => b.reservationOptionValue === title);
+  if (time.length === 0) {
+    fieldErrors.time = 'Vui lòng chọn giờ dùng bữa.';
+  } else if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
     fieldErrors.time = 'Giờ đến không đúng định dạng (HH:mm).';
-  } else if (time < '10:00' || time > '22:00') {
-    fieldErrors.time = 'Vui lòng chọn giờ đến trong khung phục vụ (10:00 - 22:00).';
+  } else if (
+    branch &&
+    dateIsValid &&
+    !getBookableTimes(branch, date, { now: referenceDate }).includes(time)
+  ) {
+    fieldErrors.time = 'Chi nhánh không nhận khách vào giờ này, vui lòng chọn khung giờ khác.';
   }
 
   const parsedQty =

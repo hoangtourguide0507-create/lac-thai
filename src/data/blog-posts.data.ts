@@ -195,10 +195,10 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     contentParagraphs: [
       {
         type: 'paragraph',
-        text: 'Với sức chứa linh hoạt từ phòng VIP riêng tư đến khu sân vườn thoáng rộng, Lạc Thái cung cấp giải pháp tổ chức tiệc trọn gói chuyên nghiệp từ trang trí, âm thanh ánh sáng đến thực đơn thiết kế riêng theo ngân sách của doanh nghiệp và gia đình.',
+        text: 'Với sức chứa linh hoạt từ khu vực riêng tư đến khu sân vườn thoáng rộng, Lạc Thái cung cấp giải pháp tổ chức tiệc trọn gói chuyên nghiệp từ trang trí, âm thanh ánh sáng đến thực đơn thiết kế riêng theo ngân sách của doanh nghiệp và gia đình.',
       },
     ],
-    relatedKeywords: ['Tổ chức tiệc Thái Lan', 'Tiệc công ty Sài Gòn', 'Phòng VIP nhà hàng Thái'],
+    relatedKeywords: ['Tổ chức tiệc Thái Lan', 'Tiệc công ty Sài Gòn', 'Khu vực riêng tư nhà hàng Thái'],
   },
   {
     id: 'post-9',

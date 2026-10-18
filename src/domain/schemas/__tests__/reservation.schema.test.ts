@@ -108,18 +108,35 @@ describe('reservation.schema (TDD)', () => {
     expect(badDateRes.success).toBe(false);
   });
 
-  it('rejects time outside opening hours (10:00 - 22:00) or malformed time', () => {
+  it('accepts only times inside the chosen branch schedule for that weekday', () => {
+    // 2026-10-20 is a Tuesday: Mạc Thị Bưởi serves 11:00–14:00 and 17:00–22:00
     const earlyRes = validateReservationInput({ ...validPayload, time: '08:30' }, referenceDate);
     expect(earlyRes.success).toBe(false);
     if (!earlyRes.success) {
-      expect(earlyRes.fieldErrors.time).toContain('10:00 - 22:00');
+      expect(earlyRes.fieldErrors.time).toContain('khung giờ khác');
     }
 
-    const lateRes = validateReservationInput({ ...validPayload, time: '22:30' }, referenceDate);
-    expect(lateRes.success).toBe(false);
+    const betweenServices = validateReservationInput({ ...validPayload, time: '15:00' }, referenceDate);
+    expect(betweenServices.success).toBe(false);
+
+    const afterLastSeating = validateReservationInput({ ...validPayload, time: '22:00' }, referenceDate);
+    expect(afterLastSeating.success).toBe(false);
+
+    // Saturday 2026-10-24 is all-day 11:00–22:00
+    const saturdayAfternoon = validateReservationInput(
+      { ...validPayload, date: '2026-10-24', time: '15:00' },
+      referenceDate
+    );
+    expect(saturdayAfternoon.success).toBe(true);
 
     const malformedTime = validateReservationInput({ ...validPayload, time: '99:99' }, referenceDate);
     expect(malformedTime.success).toBe(false);
+
+    const missingTime = validateReservationInput({ ...validPayload, time: '' }, referenceDate);
+    expect(missingTime.success).toBe(false);
+    if (!missingTime.success) {
+      expect(missingTime.fieldErrors.time).toContain('Vui lòng chọn giờ');
+    }
   });
 
   it('rejects quantity < 1, > 200, or non-integer', () => {

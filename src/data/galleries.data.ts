@@ -102,7 +102,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     id: 'mtb-space-5',
     category: 'space-mac-thi-buoi',
     branchId: 'mac-thi-buoi',
-    title: 'Phòng VIP sang trọng tại Mạc Thị Bưởi',
+    title: 'Khu vực riêng tư sang trọng tại Mạc Thị Bưởi',
     caption: 'Không gian yên tĩnh, đẳng cấp phục vụ những bữa tiệc thân mật.',
     imageUrl: 'https://lacthai.vn/www/uploads/images/image-20250331224727-2.jpeg',
     thumbnailUrl: 'https://lacthai.vn/www/uploads/images/image-20250331224727-2.jpeg',

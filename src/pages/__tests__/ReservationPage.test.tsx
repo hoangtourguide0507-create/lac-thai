@@ -36,21 +36,21 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     );
 
     // Click Quick Note Tags
-    const vipTag = screen.getByRole('button', { name: /\+ Phòng riêng VIP/i });
+    const privateAreaTag = screen.getByRole('button', { name: /\+ Khu vực riêng tư/i });
     const babyChairTag = screen.getByRole('button', { name: /\+ Ghế trẻ em/i });
-    await user.click(vipTag);
-    await user.click(vipTag); // duplicate click should not duplicate tag
+    await user.click(privateAreaTag);
+    await user.click(privateAreaTag); // duplicate click should not duplicate tag
     await user.click(babyChairTag);
 
     const noteTextarea = screen.getByLabelText(
       /Ghi chú yêu cầu đặc biệt/i
     ) as HTMLTextAreaElement;
-    expect(noteTextarea.value).toBe('Phòng riêng VIP, Ghế trẻ em');
+    expect(noteTextarea.value).toBe('Khu vực riêng tư, Ghế trẻ em');
 
     fireEvent.change(noteTextarea, {
-      target: { value: 'Phòng riêng VIP, Bàn gần cửa sổ' },
+      target: { value: 'Khu vực riêng tư, Bàn gần cửa sổ' },
     });
-    expect(noteTextarea.value).toBe('Phòng riêng VIP, Bàn gần cửa sổ');
+    expect(noteTextarea.value).toBe('Khu vực riêng tư, Bàn gần cửa sổ');
   });
 
   it('validates invalid input, submits valid reservation, downloads .ics calendar, and records history', async () => {
@@ -92,9 +92,12 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     await user.clear(guestsInput);
     await user.type(guestsInput, '6');
 
-    const timeInput = screen.getByLabelText(/Giờ dùng bữa/i);
-    await user.clear(timeInput);
-    await user.type(timeInput, '19:00');
+    // Time is picked from the branch's real service hours (Friday 25/12: 17:00–21:30 dinner)
+    const timeSelect = screen.getByLabelText(/Giờ dùng bữa/i);
+    expect(screen.getByRole('option', { name: '13:30' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: '15:00' })).not.toBeInTheDocument();
+    await user.selectOptions(timeSelect, '19:00');
+    expect(timeSelect).toHaveValue('19:00');
 
     await user.click(submitBtn);
 
@@ -168,5 +171,45 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     expect(screen.getByDisplayValue('Trần Thị Bích')).toBeInTheDocument();
     expect(screen.getByText('#LT-999888')).toBeInTheDocument();
     expect(screen.getByText('Chờ đồng bộ mạng')).toBeInTheDocument();
+  });
+
+  it('asks the guest to pick again when a saved time is outside the branch hours', () => {
+    sessionStorage.setItem(
+      'lacthai_reservation_form_draft',
+      JSON.stringify({
+        title: '71/1 Mạc Thị Bưởi, Bến Nghé, Q1, HCM',
+        date: '2026-12-29', // Tuesday — closed between 14:00 and 17:00
+        time: '15:30',
+      })
+    );
+
+    render(
+      <MemoryRouter>
+        <ReservationPage />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByLabelText(/Giờ dùng bữa/i)).toHaveValue('');
+    expect(screen.getByRole('option', { name: 'Chọn giờ' })).toBeInTheDocument();
+  });
+
+  it('tells the guest to choose another day once today’s last seating has passed', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 9, 20, 23, 15));
+    sessionStorage.setItem(
+      'lacthai_reservation_form_draft',
+      JSON.stringify({ date: '2026-10-20', time: '19:00' })
+    );
+
+    render(
+      <MemoryRouter>
+        <ReservationPage />
+      </MemoryRouter>
+    );
+
+    expect(
+      screen.getByRole('option', { name: /Hết giờ nhận khách, chọn ngày khác/i })
+    ).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

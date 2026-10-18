@@ -3,6 +3,9 @@ export type BranchId = 'mac-thi-buoi' | 'xuan-thuy';
 /** One line of a branch's weekly schedule, e.g. weekdays with a lunch and a dinner service. */
 export interface OpeningPeriod {
   days: string;
+  /** Days this period applies to, as Date.getDay() values (0 = Chủ nhật … 6 = Thứ 7). */
+  weekdays: number[];
+  /** Service windows, written "HH:mm – HH:mm". */
   slots: string[];
 }
 

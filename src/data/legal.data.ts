@@ -54,9 +54,9 @@ export const LEGAL_DOCUMENTS: Record<'policy' | 'terms', LegalDocumentContent> =
         ],
       },
       {
-        heading: '2. Quy định đặt tiệc đoàn & Phòng riêng VIP',
+        heading: '2. Quy định đặt tiệc đoàn & Khu vực riêng tư',
         paragraphs: [
-          'Đối với các đoàn khách từ 10 người trở lên hoặc có yêu cầu trang trí tiệc sinh nhật, tiệc cưới, phòng riêng VIP, bộ phận sự kiện của Lạc Thái sẽ tư vấn trực tiếp thực đơn Set Menu và chính sách đặt cọc giữ sảnh.',
+          'Đối với các đoàn khách từ 10 người trở lên hoặc có yêu cầu trang trí tiệc sinh nhật, tiệc cưới, khu vực riêng tư, bộ phận sự kiện của Lạc Thái sẽ tư vấn trực tiếp thực đơn Set Menu và chính sách đặt cọc giữ sảnh.',
         ],
       },
     ],

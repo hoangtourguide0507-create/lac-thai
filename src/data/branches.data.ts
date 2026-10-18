@@ -12,8 +12,8 @@ export const BRANCHES: Branch[] = [
     hotlineTel: '0906678283',
     openingHours: 'Thứ 2 – Thứ 6: 11:00 – 14:00 & 17:00 – 22:00 | Thứ 7, Chủ nhật: 11:00 – 22:00',
     openingSchedule: [
-      { days: 'Thứ 2 – Thứ 6', slots: ['11:00 – 14:00', '17:00 – 22:00'] },
-      { days: 'Thứ 7, Chủ nhật', slots: ['11:00 – 22:00'] },
+      { days: 'Thứ 2 – Thứ 6', weekdays: [1, 2, 3, 4, 5], slots: ['11:00 – 14:00', '17:00 – 22:00'] },
+      { days: 'Thứ 7, Chủ nhật', weekdays: [6, 0], slots: ['11:00 – 22:00'] },
     ],
     mapEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.481868303814!2d106.70218491542254!3d10.77435759232298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f46ed624351%3A0x926e0ee982909f3e!2zTmjDoCBow6BuZyBM4bqhYyBUaMOhaQ!5e0!3m2!1svi!2sus!4v1658254207470!5m2!1svi!2sus',
@@ -21,7 +21,7 @@ export const BRANCHES: Branch[] = [
     spaceRoute: '/khong-gian-lac-thai-mac-thi-buoi',
     highlights: [
       'Không gian kiến trúc Thái cổ điển giao thoa đương đại ngay trung tâm Quận 1',
-      'Phòng VIP sang trọng, ấm cúng cho tiếp khách đối tác và họp mặt gia đình',
+      'Khu vực riêng tư sang trọng, ấm cúng cho tiếp khách đối tác và họp mặt gia đình',
       'Đầu bếp người Thái hơn 20 năm kinh nghiệm trực tiếp đứng bếp',
     ],
   },
@@ -36,8 +36,8 @@ export const BRANCHES: Branch[] = [
     hotlineTel: '0909898064',
     openingHours: 'Thứ 2 – Thứ 5: 10:00 – 14:00 & 16:30 – 22:00 | Thứ 6 – Chủ nhật: 10:00 – 22:00',
     openingSchedule: [
-      { days: 'Thứ 2 – Thứ 5', slots: ['10:00 – 14:00', '16:30 – 22:00'] },
-      { days: 'Thứ 6 – Chủ nhật', slots: ['10:00 – 22:00'] },
+      { days: 'Thứ 2 – Thứ 5', weekdays: [1, 2, 3, 4], slots: ['10:00 – 14:00', '16:30 – 22:00'] },
+      { days: 'Thứ 6 – Chủ nhật', weekdays: [5, 6, 0], slots: ['10:00 – 22:00'] },
     ],
     mapEmbedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.092857321891!2d106.731884!3d10.804198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317526199142c5c5%3A0x926e0ee982909f3e!2zNDhiaXMgWHXDom4gVGjhu6d5LCBUaOG6o28gxJBp4buBbiwgVGjhu6cgxJDhu6lj!5e0!3m2!1svi!2sus!4v1700000000000!5m2!1svi!2sus',
