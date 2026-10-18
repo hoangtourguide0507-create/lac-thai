@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, WifiOff, ChevronDown } from 'lucide-react';
 import { BRANCHES, BRAND_INFO } from '../../data/branches.data';
+import { BRAND_ASSETS } from '../../data/brand-assets.data';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { defaultReservationService } from '../../services/reservation.service';
 import { defaultAnalyticsService } from '../../services/analytics.service';
@@ -168,14 +169,15 @@ export const AppLayout: React.FC = () => {
             </button>
           </div>
 
-          {/* Wordmark */}
-          <Link to="/" className="flex flex-col items-center text-center" aria-label={BRAND_INFO.name}>
-            <span className="font-serif text-[28px] lg:text-[34px] leading-none tracking-[0.04em] text-[#F3EDE2]">
-              Lạc Thái
-            </span>
-            <span className="mt-1.5 text-[10px] tracking-[0.42em] text-[#C9A96E] uppercase">
-              Since {BRAND_INFO.establishedYear}
-            </span>
+          {/* Logo */}
+          <Link to="/" className="flex justify-center" aria-label={BRAND_INFO.name}>
+            <img
+              src={BRAND_ASSETS.logoFull}
+              alt="Lạc Thái"
+              width={769}
+              height={800}
+              className="h-14 w-auto lg:h-[72px]"
+            />
           </Link>
 
           {/* Right navigation + reservation */}
@@ -204,7 +206,7 @@ export const AppLayout: React.FC = () => {
             className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#0A100E] px-7 py-6 lg:hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="font-serif text-2xl text-[#F3EDE2]">Lạc Thái</span>
+              <img src={BRAND_ASSETS.logoFull} alt="Lạc Thái" className="h-14 w-auto" />
               <button
                 type="button"
                 aria-label="Đóng menu"
@@ -272,9 +274,12 @@ export const AppLayout: React.FC = () => {
             {/* Brand Column */}
             <div>
               <img
-                src="https://lacthai.vn/www/uploads/images/logo-lac-thai.png"
+                src={BRAND_ASSETS.logoFull}
                 alt="Lạc Thái"
-                className="h-14 w-auto object-contain opacity-90"
+                width={769}
+                height={800}
+                loading="lazy"
+                className="h-28 w-auto"
               />
               <p className="mt-5 font-serif text-xl text-[#F3EDE2]">{BRAND_INFO.name}</p>
               <p className="mt-3 text-[13px]">
