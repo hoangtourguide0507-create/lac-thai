@@ -18,36 +18,33 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docType }) => {
   });
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16 space-y-8">
-      <header className="border-b border-[#C9A96E]/20 pb-6">
-        <span className="text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
-          Cập nhật lần cuối: {doc.lastUpdated}
-        </span>
-        <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-normal text-[#F3EDE2]">
+    <div className="pb-28 pt-20 lg:pt-28">
+      <header className="container-narrow text-center">
+        <span className="eyebrow">Cập nhật lần cuối: {doc.lastUpdated}</span>
+        <h1 className="mt-6 font-serif text-[44px] leading-[1.05] text-[#F3EDE2] sm:text-6xl">
           {headingTitle}
         </h1>
-        <p className="mt-2 text-sm text-[#F3EDE2]/80">{doc.subtitle}</p>
+        <span className="rule mx-auto mt-8" />
+        <p className="mx-auto mt-8 max-w-xl text-[15px] leading-[1.85] text-[#F3EDE2]/65">
+          {doc.subtitle}
+        </p>
       </header>
 
-      <div className="space-y-6">
-        {doc.sections.map((sec) => (
-          <section
-            key={sec.heading}
-            className="rounded-[24px] border border-[#C9A96E]/20 bg-[#0A100E] p-6 space-y-3"
-          >
-            <h2 className="font-serif text-xl font-normal text-[#C9A96E]">
-              {sec.heading}
-            </h2>
-            {sec.paragraphs.map((p, idx) => (
-              <p
-                key={idx}
-                className="text-sm leading-relaxed text-[#F3EDE2]/85"
-              >
-                {p}
-              </p>
-            ))}
-          </section>
-        ))}
+      <div className="container-narrow mt-20">
+        <div className="mx-auto max-w-[680px] border-t border-[#F3EDE2]/10">
+          {doc.sections.map((sec) => (
+            <section key={sec.heading} className="border-b border-[#F3EDE2]/10 py-12">
+              <h2 className="font-serif text-2xl text-[#F3EDE2]">{sec.heading}</h2>
+              <div className="mt-5 space-y-5">
+                {sec.paragraphs.map((p, idx) => (
+                  <p key={idx} className="text-[15px] leading-[1.9] text-[#F3EDE2]/70">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );

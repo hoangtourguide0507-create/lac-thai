@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { useParallax } from '../../hooks/useParallax';
 import { calculateCardTilt, resetCardTilt } from '../../services/parallax.service';
-import { SunburstMotif } from '../decor/SunburstMotif';
 
 export interface ParallaxSectionProps {
   backgroundImageUrl?: string;
   speedFactor?: number;
   overlayClassName?: string;
   className?: string;
+  /** @deprecated Decorative layer removed in the fine-dining redesign; kept so existing call sites compile. */
   showThaiLeaves?: boolean;
   testId?: string;
   children: React.ReactNode;
@@ -18,13 +18,10 @@ export const ParallaxSection: React.FC<ParallaxSectionProps> = ({
   speedFactor = 0.22,
   overlayClassName = 'bg-gradient-to-b from-[#0F1714]/80 via-[#0F1714]/65 to-[#0F1714]/90',
   className = '',
-  showThaiLeaves = false,
   testId,
   children,
 }) => {
   const bgParallax = useParallax({ speedFactor, maxOffsetPx: 140 });
-  const leafTopParallax = useParallax({ speedFactor: -0.15, maxOffsetPx: 90 });
-  const leafBottomParallax = useParallax({ speedFactor: 0.18, maxOffsetPx: 90 });
 
   return (
     <section
@@ -47,25 +44,6 @@ export const ParallaxSection: React.FC<ParallaxSectionProps> = ({
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 z-0 ${overlayClassName}`}
         />
-      )}
-
-      {showThaiLeaves && (
-        <>
-          <div
-            aria-hidden="true"
-            style={{ transform: leafTopParallax.transformStyle }}
-            className="pointer-events-none absolute -right-24 top-10 z-0 w-[520px] max-w-[80vw] text-[#C9A96E]/20"
-          >
-            <SunburstMotif className="w-full" />
-          </div>
-          <div
-            aria-hidden="true"
-            style={{ transform: leafBottomParallax.transformStyle }}
-            className="pointer-events-none absolute -bottom-6 -left-28 z-0 w-[360px] max-w-[60vw] rotate-180 text-[#C9A96E]/12"
-          >
-            <SunburstMotif className="w-full" />
-          </div>
-        </>
       )}
 
       <div className="relative z-10">{children}</div>

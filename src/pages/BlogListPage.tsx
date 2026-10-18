@@ -1,16 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Search,
-  Calendar,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
-} from 'lucide-react';
 import { defaultBlogService } from '../services/blog.service';
-import { ParallaxSection } from '../components/parallax/ParallaxSection';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { PageHero } from '../components/common/PageHero';
 
 export const BlogListPage: React.FC = () => {
   useDocumentMeta({
@@ -30,115 +22,92 @@ export const BlogListPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-0">
-      <ParallaxSection
-        backgroundImageUrl="https://lacthai.vn/www/uploads/images/56.jpg"
-        speedFactor={0.22}
-        className="py-20 border-b border-[#C9A96E]/25"
-      >
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
-            <Sparkles className="h-3.5 w-3.5" />
-            Thai Culinary Stories
-          </span>
-          <h1 className="mt-4 font-serif text-4xl sm:text-6xl font-normal text-[#F3EDE2]">
-            Blog & Cẩm Nang Ẩm Thực Thái
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#F3EDE2]/85">
+    <div>
+      <PageHero
+        eyebrow="Thai culinary stories"
+        title="Blog & Cẩm Nang Ẩm Thực Thái"
+        imageUrl="https://lacthai.vn/www/uploads/images/56.jpg"
+        intro={
+          <p>
             Chuyện về nguyên liệu, văn hóa bàn tiệc xứ Chùa Vàng và các sự kiện đặc sắc tại Lạc Thái.
           </p>
-        </div>
-      </ParallaxSection>
+        }
+      />
 
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        {/* Search Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#C9A96E]/20 pb-8">
-          <p className="text-sm text-[#F3EDE2]/80">
-            Hiển thị <strong>{paginated.items.length}</strong> /{' '}
-            <strong>{paginated.totalItems}</strong> bài viết
-          </p>
-
-          <div className="relative w-full sm:w-80">
-            <Search className="h-4 w-4 text-[#C9A96E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+      <section className="section !pt-16">
+        <div className="container-wide">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#F3EDE2]/10 pb-8 sm:flex-row sm:items-end">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3EDE2]/50">
+              Hiển thị {paginated.items.length} / {paginated.totalItems} bài viết
+            </p>
             <input
               type="search"
+              aria-label="Tìm bài viết"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Tìm kiếm bài viết..."
-              className="w-full rounded-[24px] border border-[#C9A96E]/30 bg-[#0A100E] pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+              className="field sm:max-w-xs"
             />
           </div>
-        </div>
 
-        {/* Blog Grid (6 posts per page) */}
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {paginated.items.map((post) => (
-            <Link
-              key={post.id}
-              to={`/tin-tuc/${post.slug}`}
-              data-testid="blog-post-card"
-              className="group flex flex-col overflow-hidden rounded-[24px] border border-[#C9A96E]/20 bg-[#0A100E] transition hover:border-[#C9A96E]"
-            >
-              <div className="h-52 overflow-hidden">
-                <img
-                  src={post.thumbnailUrl}
-                  alt={post.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:brightness-110"
-                />
-              </div>
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#C9A96E]">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {post.publishedDate}
-                  </span>
-                  <h2 className="mt-2 font-serif text-lg font-normal text-[#F3EDE2] group-hover:text-[#C9A96E] line-clamp-2">
-                    {post.title}
-                  </h2>
-                  <p className="mt-2 text-xs text-[#F3EDE2]/75 line-clamp-3 leading-relaxed">
-                    {post.excerpt}
-                  </p>
+          <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+            {paginated.items.map((post) => (
+              <Link
+                key={post.id}
+                to={`/tin-tuc/${post.slug}`}
+                data-testid="blog-post-card"
+                className="group block"
+              >
+                <div className="zoom-frame aspect-[4/3] bg-[#141E1A]">
+                  <img
+                    src={post.thumbnailUrl}
+                    alt={post.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
-
-                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C9A96E]">
-                  Đọc chi tiết <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* Pagination Controls */}
-        {paginated.totalPages > 1 && (
-          <div className="mt-12 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              disabled={!paginated.hasPreviousPage}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A96E]/40 px-4 py-2 text-xs font-semibold text-[#C9A96E] disabled:opacity-40"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              <span>Trang trước</span>
-            </button>
-
-            <span className="text-xs font-semibold text-[#F3EDE2]">
-              Trang {paginated.currentPage} / {paginated.totalPages}
-            </span>
-
-            <button
-              type="button"
-              disabled={!paginated.hasNextPage}
-              onClick={() =>
-                setPage((p) => Math.min(paginated.totalPages, p + 1))
-              }
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A96E]/40 px-4 py-2 text-xs font-semibold text-[#C9A96E] disabled:opacity-40"
-            >
-              <span>Trang sau</span>
-              <ChevronRight className="h-4 w-4" />
-            </button>
+                <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A96E]">
+                  {post.publishedDate}
+                </p>
+                <h2 className="mt-3 font-serif text-2xl leading-snug text-[#F3EDE2] transition-colors group-hover:text-[#C9A96E] line-clamp-2">
+                  {post.title}
+                </h2>
+                <p className="mt-3 text-[14px] leading-[1.8] text-[#F3EDE2]/55 line-clamp-3">
+                  {post.excerpt}
+                </p>
+                <span className="link-line mt-6 text-[#F3EDE2]">Đọc chi tiết</span>
+              </Link>
+            ))}
           </div>
-        )}
+
+          {paginated.totalPages > 1 && (
+            <div className="mt-20 flex items-center justify-center gap-10 border-t border-[#F3EDE2]/10 pt-10 text-[11px] font-semibold uppercase tracking-[0.22em]">
+              <button
+                type="button"
+                disabled={!paginated.hasPreviousPage}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="text-[#F3EDE2] transition-colors hover:text-[#C9A96E] disabled:opacity-30"
+              >
+                Trang trước
+              </button>
+
+              <span className="text-[#F3EDE2]/50">
+                Trang {paginated.currentPage} / {paginated.totalPages}
+              </span>
+
+              <button
+                type="button"
+                disabled={!paginated.hasNextPage}
+                onClick={() =>
+                  setPage((p) => Math.min(paginated.totalPages, p + 1))
+                }
+                className="text-[#F3EDE2] transition-colors hover:text-[#C9A96E] disabled:opacity-30"
+              >
+                Trang sau
+              </button>
+            </div>
+          )}
+        </div>
       </section>
     </div>
   );

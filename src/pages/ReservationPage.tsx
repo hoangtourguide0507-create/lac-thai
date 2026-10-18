@@ -1,21 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Calendar,
-  Clock,
-  Users,
-  MapPin,
-  Phone,
-  CheckCircle2,
-  Download,
-  AlertCircle,
-  Sparkles,
-  History,
-  ChevronDown,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { BRANCHES } from '../data/branches.data';
 import { ReservationFormInput, ReservationRecord } from '../domain/models';
 import { defaultReservationService } from '../services/reservation.service';
-import { ParallaxSection } from '../components/parallax/ParallaxSection';
+import { PageHero } from '../components/common/PageHero';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 import { getBookableTimes, groupTimesByMeal } from '../services/opening-hours.service';
@@ -131,49 +119,43 @@ export const ReservationPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-0">
-      <ParallaxSection
-        backgroundImageUrl="https://lacthai.vn/www/uploads/images/TOM_7590-HDR%20copy%20(1).jpg"
-        speedFactor={0.22}
-        className="py-20 border-b border-[#C9A96E]/25"
-      >
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
-            <Sparkles className="h-3.5 w-3.5" />
-            Table Reservation
-          </span>
-          <h1 className="mt-4 font-serif text-4xl sm:text-6xl font-normal text-[#F3EDE2]">
-            Đặt Bàn Trực Tuyến
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#F3EDE2]/85">
+    <div>
+      <PageHero
+        eyebrow="Table reservation"
+        title="Đặt Bàn Trực Tuyến"
+        imageUrl="https://lacthai.vn/www/uploads/images/TOM_7590-HDR%20copy%20(1).jpg"
+        intro={
+          <p>
             Đặt chỗ trước để Nhà hàng Lạc Thái chuẩn bị không gian chu đáo nhất cho buổi tiệc của Quý khách.
           </p>
-        </div>
-      </ParallaxSection>
+        }
+      />
 
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <section className="section">
+        <div className="container-wide grid grid-cols-1 gap-20 lg:grid-cols-12 lg:gap-12">
           {/* Booking Form */}
-          <div className="lg:col-span-7 rounded-[24px] border border-[#C9A96E]/30 bg-[#0A100E] p-8 shadow-none">
-            <h2 className="font-serif text-2xl font-normal text-[#C9A96E]">
+          <div className="lg:col-span-7">
+            <span className="eyebrow">Thông tin</span>
+            <h2 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
               Thông Tin Đặt Bàn
             </h2>
-            <div className="mt-3 text-xs text-[#F3EDE2]/75">
-              <p className="mb-2 text-[#C9A96E]">Giờ phục vụ tại {activeBranch.shortName}</p>
+            <div className="mt-8 border-l border-[#C9A96E]/50 pl-5 text-[13px] text-[#F3EDE2]/70">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A96E]">
+                Giờ phục vụ tại {activeBranch.shortName}
+              </p>
               <OpeningHours schedule={activeBranch.openingSchedule} />
             </div>
 
             {errorMessage && (
               <div
                 role="alert"
-                className="mt-5 flex items-center gap-2.5 rounded-[24px] border border-[#DC2626] bg-[#DC2626]/15 p-4 text-xs sm:text-sm text-[#F3EDE2]"
+                className="mt-10 border-l-2 border-[#C25B4A] bg-[#C25B4A]/10 px-5 py-4 text-[14px] text-[#F3EDE2]"
               >
-                <AlertCircle className="h-5 w-5 text-[#DC2626] shrink-0" />
-                <span>{errorMessage}</span>
+                {errorMessage}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+            <form onSubmit={handleSubmit} className="mt-12 space-y-10" noValidate>
               {/* Hidden Honeypot Anti-Bot Field */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="_hp_website">Website</label>
@@ -190,12 +172,9 @@ export const ReservationPage: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8">
                 <div>
-                  <label
-                    htmlFor="fullname"
-                    className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                  >
+                  <label htmlFor="fullname" className="field-label">
                     Họ và tên quý khách *
                   </label>
                   <input
@@ -208,15 +187,12 @@ export const ReservationPage: React.FC = () => {
                       setFormData({ ...formData, fullname: e.target.value })
                     }
                     placeholder="Nguyễn Văn An"
-                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="field"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                  >
+                  <label htmlFor="phone" className="field-label">
                     Số điện thoại *
                   </label>
                   <input
@@ -229,17 +205,14 @@ export const ReservationPage: React.FC = () => {
                       setFormData({ ...formData, phone: e.target.value })
                     }
                     placeholder="0906678283"
-                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="field"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8">
                 <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                  >
+                  <label htmlFor="email" className="field-label">
                     Email nhận xác nhận
                   </label>
                   <input
@@ -251,75 +224,66 @@ export const ReservationPage: React.FC = () => {
                       setFormData({ ...formData, email: e.target.value })
                     }
                     placeholder="khachhang@email.com"
-                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="field"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="title"
-                    className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                  >
+                  <label htmlFor="title" className="field-label">
                     Chi nhánh nhà hàng *
                   </label>
-                  <select
-                    id="title"
-                    name="title"
-                    value={formData.title}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        title: e.target.value as ReservationFormInput['title'],
-                      })
-                    }
-                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
-                  >
-                    {BRANCHES.map((b) => (
-                      <option
-                        key={b.id}
-                        value={b.reservationOptionValue}
-                      >
-                        {b.reservationOptionValue}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                <div>
-                  <label
-                    htmlFor="date"
-                    className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                  >
-                    Ngày đặt bàn *
-                  </label>
                   <div className="relative">
-                    <input
-                      id="date"
-                      name="date"
-                      type="date"
-                      value={formData.date}
+                    <select
+                      id="title"
+                      name="title"
+                      value={formData.title}
                       onChange={(e) =>
-                        setFormData({ ...formData, date: e.target.value })
+                        setFormData({
+                          ...formData,
+                          title: e.target.value as ReservationFormInput['title'],
+                        })
                       }
-                      className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                      className="field pr-8"
+                    >
+                      {BRANCHES.map((b) => (
+                        <option
+                          key={b.id}
+                          value={b.reservationOptionValue}
+                        >
+                          {b.reservationOptionValue}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F3EDE2]/50"
                     />
                   </div>
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
+                <div>
+                  <label htmlFor="date" className="field-label">
+                    Ngày đặt bàn *
+                  </label>
+                  <input
+                    id="date"
+                    name="date"
+                    type="date"
+                    value={formData.date}
+                    onChange={(e) =>
+                      setFormData({ ...formData, date: e.target.value })
+                    }
+                    className="field [color-scheme:dark]"
+                  />
+                </div>
 
                 <div>
-                  <label
-                    htmlFor="time"
-                    className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                  >
+                  <label htmlFor="time" className="field-label">
                     Giờ dùng bữa *
                   </label>
                   <div className="relative">
-                    <Clock
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]"
-                    />
                     <select
                       id="time"
                       name="time"
@@ -327,7 +291,7 @@ export const ReservationPage: React.FC = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, time: e.target.value })
                       }
-                      className="w-full appearance-none rounded-full border border-[#C9A96E]/30 bg-[#0F1714] py-3 pl-11 pr-10 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                      className="field pr-8"
                     >
                       <option value="" disabled>
                         {availableTimes.length > 0
@@ -346,16 +310,13 @@ export const ReservationPage: React.FC = () => {
                     </select>
                     <ChevronDown
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9A96E]/80"
+                      className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F3EDE2]/50"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="quantity"
-                    className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                  >
+                  <label htmlFor="quantity" className="field-label">
                     Số lượng khách *
                   </label>
                   <input
@@ -371,26 +332,23 @@ export const ReservationPage: React.FC = () => {
                         quantity: Number(e.target.value),
                       })
                     }
-                    className="w-full rounded-full border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                    className="field"
                   />
                 </div>
               </div>
 
               {/* Quick Note Tags */}
               <div>
-                <label
-                  htmlFor="message"
-                  className="block text-xs font-semibold text-[#C9A96E] mb-1.5"
-                >
+                <label htmlFor="message" className="field-label">
                   Ghi chú yêu cầu đặc biệt
                 </label>
-                <div className="mb-2.5 flex flex-wrap gap-2">
+                <div className="mb-3 mt-4 flex flex-wrap gap-2">
                   {QUICK_NOTE_TAGS.map((tag) => (
                     <button
                       key={tag}
                       type="button"
                       onClick={() => handleAppendQuickNote(tag)}
-                      className="rounded-full border border-[#C9A96E]/35 bg-[#18241F]/70 px-3 py-1 text-xs text-[#F3EDE2] hover:border-[#C9A96E] hover:text-[#C9A96E] transition"
+                      className="border border-[#F3EDE2]/20 px-4 py-2 text-[13px] text-[#F3EDE2]/80 transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
                     >
                       + {tag}
                     </button>
@@ -405,47 +363,43 @@ export const ReservationPage: React.FC = () => {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Yêu cầu bàn gần cửa sổ, dị ứng thực phẩm, trang trí tiệc..."
-                  className="w-full rounded-[20px] border border-[#C9A96E]/30 bg-[#0F1714] px-4 py-3 text-sm text-[#F3EDE2] focus:border-[#C9A96E] focus:outline-none"
+                  className="field"
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full rounded-[24px] bg-[#C9A96E] hover:bg-[#DCC497] py-4 text-sm font-bold text-[#0A100E] shadow-none transition hover:brightness-110 disabled:opacity-50"
-              >
+              <button type="submit" disabled={isSubmitting} className="btn-gold w-full">
                 {isSubmitting ? 'Đang xử lý đặt bàn...' : 'Xác nhận đặt bàn'}
               </button>
             </form>
           </div>
 
-          {/* Dynamic Branch Info & Map */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-[24px] border border-[#C9A96E]/25 bg-[#18241F]/40 p-6 space-y-4">
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
-                Chi nhánh đang chọn
-              </span>
-              <h3 className="font-serif text-2xl font-normal text-[#F3EDE2]">
-                {activeBranch.name}
-              </h3>
-              <p className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F3EDE2]/85">
-                <MapPin className="h-4 w-4 text-[#C9A96E] shrink-0 mt-0.5" />
-                <span>{activeBranch.address}</span>
-              </p>
-              <p className="flex items-center gap-2.5 text-xs sm:text-sm text-[#F3EDE2]/85">
-                <Phone className="h-4 w-4 text-[#C9A96E] shrink-0" />
-                <span>Hotline Lễ tân: {activeBranch.hotline}</span>
-              </p>
-              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F3EDE2]/85">
-                <Clock className="h-4 w-4 text-[#C9A96E] shrink-0 mt-0.5" />
-                <OpeningHours schedule={activeBranch.openingSchedule} />
-              </div>
+          {/* Selected branch & map */}
+          <aside className="space-y-16 lg:col-span-4 lg:col-start-9">
+            <div>
+              <span className="eyebrow">Chi nhánh đang chọn</span>
+              <h3 className="mt-6 font-serif text-3xl text-[#F3EDE2]">{activeBranch.name}</h3>
+              <dl className="mt-8 border-b border-[#F3EDE2]/12">
+                <div className="info-row">
+                  <dt>Địa chỉ</dt>
+                  <dd className="text-[#F3EDE2]/80">{activeBranch.address}</dd>
+                </div>
+                <div className="info-row">
+                  <dt>Lễ tân</dt>
+                  <dd className="text-[#F3EDE2]/80">Hotline Lễ tân: {activeBranch.hotline}</dd>
+                </div>
+                <div className="info-row">
+                  <dt>Giờ mở cửa</dt>
+                  <dd className="text-[#F3EDE2]/80">
+                    <OpeningHours schedule={activeBranch.openingSchedule} />
+                  </dd>
+                </div>
+              </dl>
 
-              <div className="overflow-hidden rounded-[24px] border border-[#C9A96E]/30 h-64">
+              <div className="mt-8 h-72 overflow-hidden bg-[#141E1A]">
                 <iframe
                   title={`Bản đồ ${activeBranch.name}`}
                   src={activeBranch.mapEmbedUrl}
-                  className="h-full w-full border-0"
+                  className="h-full w-full border-0 grayscale-[0.85] contrast-[1.05]"
                   loading="lazy"
                 />
               </div>
@@ -453,37 +407,34 @@ export const ReservationPage: React.FC = () => {
 
             {/* Client Reservation History */}
             {history.length > 0 && (
-              <div className="rounded-[24px] border border-[#C9A96E]/25 bg-[#0A100E] p-6 space-y-4">
-                <h3 className="flex items-center gap-2 font-serif text-lg font-normal text-[#C9A96E]">
-                  <History className="h-4 w-4" />
-                  <span>Lịch sử đặt bàn trên thiết bị này</span>
-                </h3>
-                <div className="space-y-3">
+              <div>
+                <h3 className="eyebrow">Lịch sử đặt bàn trên thiết bị này</h3>
+                <ul className="mt-6 border-b border-[#F3EDE2]/12">
                   {history.slice(0, 3).map((rec) => (
-                    <div
+                    <li
                       key={rec.id}
-                      className="rounded-[24px] border border-[#C9A96E]/20 bg-[#0F1714] p-3.5 text-xs space-y-1"
+                      className="space-y-1 border-t border-[#F3EDE2]/12 py-5 text-[13px]"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#C9A96E]">{rec.id}</span>
-                        <span className="rounded-full bg-[#18241F] px-2.5 py-0.5 text-[10px] text-[#F3EDE2]">
+                        <span className="font-semibold text-[#C9A96E]">{rec.id}</span>
+                        <span className="text-[11px] uppercase tracking-[0.18em] text-[#F3EDE2]/50">
                           {rec.status === 'QUEUED_OFFLINE'
                             ? 'Chờ đồng bộ mạng'
                             : 'Đã gửi Lễ tân'}
                         </span>
                       </div>
-                      <p className="text-[#F3EDE2] font-medium">
-                        {rec.fullname} • {rec.quantity} khách
+                      <p className="text-[#F3EDE2]">
+                        {rec.fullname} — {rec.quantity} khách
                       </p>
-                      <p className="text-[#F3EDE2]/70">
+                      <p className="text-[#F3EDE2]/55">
                         {rec.date} lúc {rec.time} — {rec.title}
                       </p>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
-          </div>
+          </aside>
         </div>
       </section>
 
@@ -493,56 +444,48 @@ export const ReservationPage: React.FC = () => {
           data-testid="reservation-success-modal"
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A100E]/90 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A100E]/92 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-lg rounded-[24px] border border-[#C9A96E] bg-[#0F1714] p-8 text-center shadow-none space-y-5">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#15803D]/20 text-[#C9A96E] border border-[#C9A96E]/40">
-              <CheckCircle2 className="h-8 w-8" />
-            </div>
+          <div className="w-full max-w-lg border border-[#C9A96E]/40 bg-[#0F1714] px-8 py-12 text-center sm:px-12">
+            <span className="eyebrow">Phiếu xác nhận đặt bàn</span>
+            <h3 className="mt-5 font-serif text-4xl text-[#F3EDE2]">{confirmedRecord.id}</h3>
+            <span className="rule mx-auto mt-6" />
 
-            <div>
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
-                Phiếu Xác Nhận Đặt Bàn
-              </span>
-              <h3 className="mt-1 font-serif text-3xl font-normal text-[#F3EDE2]">
-                {confirmedRecord.id}
-              </h3>
-            </div>
-
-            <div className="rounded-[24px] border border-[#C9A96E]/25 bg-[#0A100E] p-4 text-left text-xs sm:text-sm space-y-2 text-[#F3EDE2]/90">
-              <p>
-                <strong>Khách hàng:</strong> {confirmedRecord.fullname} ({confirmedRecord.phone})
-              </p>
-              <p className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#C9A96E] shrink-0" />
-                <span>{confirmedRecord.title}</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#C9A96E] shrink-0" />
-                <span>
+            <dl className="mt-8 border-b border-[#F3EDE2]/12 text-left">
+              <div className="info-row">
+                <dt>Khách hàng</dt>
+                <dd className="text-[#F3EDE2]/85">
+                  {confirmedRecord.fullname} ({confirmedRecord.phone})
+                </dd>
+              </div>
+              <div className="info-row">
+                <dt>Chi nhánh</dt>
+                <dd className="text-[#F3EDE2]/85">{confirmedRecord.title}</dd>
+              </div>
+              <div className="info-row">
+                <dt>Thời gian</dt>
+                <dd className="text-[#F3EDE2]/85">
                   Ngày {confirmedRecord.date} — Lúc {confirmedRecord.time}
-                </span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#C9A96E] shrink-0" />
-                <span>{confirmedRecord.quantity} thực khách</span>
-              </p>
-            </div>
+                </dd>
+              </div>
+              <div className="info-row">
+                <dt>Số khách</dt>
+                <dd className="text-[#F3EDE2]/85">{confirmedRecord.quantity} thực khách</dd>
+              </div>
+            </dl>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
               <button
                 type="button"
                 onClick={() => handleDownloadIcs(confirmedRecord)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E] px-5 py-2.5 text-xs font-semibold text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0A100E] transition"
+                className="btn-line"
               >
-                <Download className="h-4 w-4" />
-                <span>Tải lịch hẹn (.ics)</span>
+                Tải lịch hẹn (.ics)
               </button>
-
               <button
                 type="button"
                 onClick={() => setConfirmedRecord(null)}
-                className="rounded-full bg-[#C9A96E] px-6 py-2.5 text-xs font-bold text-[#0A100E]"
+                className="btn-gold"
               >
                 Hoàn tất & Đóng
               </button>

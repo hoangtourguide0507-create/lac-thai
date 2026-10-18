@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Home, UtensilsCrossed } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export const NotFoundPage: React.FC = () => {
@@ -9,30 +8,23 @@ export const NotFoundPage: React.FC = () => {
   });
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-28 text-center space-y-6">
-      <span className="font-serif text-7xl font-normal text-[#C9A96E]">404</span>
-      <h1 className="font-serif text-3xl font-normal text-[#F3EDE2]">
+    <section className="container-narrow py-32 text-center lg:py-44">
+      <span className="eyebrow">Lỗi 404</span>
+      <h1 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
         Trang bạn tìm kiếm không tồn tại
       </h1>
-      <p className="text-sm text-[#F3EDE2]/75">
+      <span className="rule mx-auto mt-8" />
+      <p className="mx-auto mt-8 max-w-md text-[15px] leading-[1.85] text-[#F3EDE2]/60">
         Đường dẫn có thể đã thay đổi. Quý khách có thể quay về Trang chủ hoặc Đặt bàn trực tuyến bên dưới.
       </p>
-      <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 rounded-full bg-[#C9A96E] px-6 py-3 text-xs font-bold text-[#0A100E]"
-        >
-          <Home className="h-4 w-4" />
-          <span>Về Trang chủ</span>
+      <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <Link to="/" className="btn-line">
+          Về Trang chủ
         </Link>
-        <Link
-          to="/dat-ban"
-          className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E] px-6 py-3 text-xs font-semibold text-[#C9A96E]"
-        >
-          <UtensilsCrossed className="h-4 w-4" />
-          <span>Đặt bàn trực tuyến</span>
+        <Link to="/dat-ban" className="btn-gold">
+          Đặt bàn trực tuyến
         </Link>
       </div>
-    </div>
+    </section>
   );
 };
