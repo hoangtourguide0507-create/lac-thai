@@ -37,16 +37,16 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   return (
     <div className="mx-auto max-w-7xl px-6 py-14">
       {/* Header & Branch Switcher */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D4AF37]/20 pb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#C9A96E]/20 pb-8">
         <div>
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
             <BookOpen className="h-4 w-4" />
             {allPages.length} trang thực đơn • Phiên bản {defaultMenuService.getMenuVersion(branchId)}
           </span>
-          <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-bold text-[#FAF6F0]">
+          <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-normal text-[#F3EDE2]">
             Thực đơn {branch.name}
           </h1>
-          <p className="mt-2 text-xs sm:text-sm text-[#FAF6F0]/75">
+          <p className="mt-2 text-xs sm:text-sm text-[#F3EDE2]/75">
             Địa chỉ: {branch.address} • Hotline: {branch.hotline}
           </p>
         </div>
@@ -56,10 +56,10 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
             <Link
               key={b.id}
               to={b.menuRoute}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+              className={`rounded-[3px] px-4 py-2 text-xs font-semibold transition ${
                 b.id === branchId
-                  ? 'bg-[#D4AF37] text-[#07140F]'
-                  : 'border border-[#D4AF37]/40 text-[#FAF6F0] hover:border-[#D4AF37]'
+                  ? 'bg-[#C9A96E] text-[#0A100E]'
+                  : 'border border-[#C9A96E]/40 text-[#F3EDE2] hover:border-[#C9A96E]'
               }`}
             >
               {b.shortName}
@@ -67,7 +67,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           ))}
           <Link
             to="/dat-ban"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#B8332A] px-5 py-2 text-xs font-semibold text-[#FAF6F0] hover:brightness-110 transition"
+            className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#8E3B2E] px-5 py-2 text-xs font-semibold text-[#F3EDE2] hover:brightness-110 transition"
           >
             <UtensilsCrossed className="h-3.5 w-3.5" />
             <span>Đặt bàn tại chi nhánh này</span>
@@ -81,10 +81,10 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           <button
             type="button"
             onClick={() => setSection('all')}
-            className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
+            className={`rounded-[3px] px-5 py-2 text-xs font-semibold transition ${
               section === 'all'
-                ? 'bg-[#D4AF37] text-[#07140F]'
-                : 'bg-[#123528] text-[#FAF6F0]/80 hover:text-[#D4AF37]'
+                ? 'bg-[#C9A96E] text-[#0A100E]'
+                : 'bg-[#18241F] text-[#F3EDE2]/80 hover:text-[#C9A96E]'
             }`}
           >
             Tất cả ({allPages.length} trang)
@@ -92,10 +92,10 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           <button
             type="button"
             onClick={() => setSection('food')}
-            className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
+            className={`rounded-[3px] px-5 py-2 text-xs font-semibold transition ${
               section === 'food'
-                ? 'bg-[#D4AF37] text-[#07140F]'
-                : 'bg-[#123528] text-[#FAF6F0]/80 hover:text-[#D4AF37]'
+                ? 'bg-[#C9A96E] text-[#0A100E]'
+                : 'bg-[#18241F] text-[#F3EDE2]/80 hover:text-[#C9A96E]'
             }`}
           >
             Món ăn chính
@@ -103,17 +103,17 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           <button
             type="button"
             onClick={() => setSection('drinks')}
-            className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
+            className={`rounded-[3px] px-5 py-2 text-xs font-semibold transition ${
               section === 'drinks'
-                ? 'bg-[#D4AF37] text-[#07140F]'
-                : 'bg-[#123528] text-[#FAF6F0]/80 hover:text-[#D4AF37]'
+                ? 'bg-[#C9A96E] text-[#0A100E]'
+                : 'bg-[#18241F] text-[#F3EDE2]/80 hover:text-[#C9A96E]'
             }`}
           >
             Thức uống & Tráng miệng
           </button>
         </div>
 
-        <p className="text-xs text-[#FAF6F0]/65">
+        <p className="text-xs text-[#F3EDE2]/65">
           Nhấn vào bất kỳ trang thực đơn nào để phóng to độ phân giải cao (Zoom HD).
         </p>
       </div>
@@ -126,27 +126,27 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
             type="button"
             data-testid="menu-page-card"
             onClick={() => lightbox.openAt(index)}
-            className="group relative flex flex-col overflow-hidden rounded-xl border border-[#D4AF37]/25 bg-[#07140F] text-left shadow-lg transition hover:border-[#D4AF37]"
+            className="group relative flex flex-col overflow-hidden rounded-[3px] border border-[#C9A96E]/25 bg-[#0A100E] text-left shadow-none transition hover:border-[#C9A96E]"
           >
-            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#123528]/40">
+            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#18241F]/40">
               <img
                 src={page.thumbnailUrl}
                 alt={page.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:brightness-110"
               />
-              <div className="absolute inset-0 bg-[#07140F]/0 group-hover:bg-[#07140F]/40 transition flex items-center justify-center">
-                <span className="opacity-0 group-hover:opacity-100 transition inline-flex items-center gap-1.5 rounded-full bg-[#D4AF37] px-3.5 py-1.5 text-xs font-bold text-[#07140F] shadow-lg">
+              <div className="absolute inset-0 bg-[#0A100E]/0 group-hover:bg-[#0A100E]/40 transition flex items-center justify-center">
+                <span className="opacity-0 group-hover:opacity-100 transition inline-flex items-center gap-1.5 rounded-[3px] bg-[#C9A96E] px-3.5 py-1.5 text-xs font-bold text-[#0A100E] shadow-none">
                   <ZoomIn className="h-3.5 w-3.5" />
                   Xem lớn
                 </span>
               </div>
             </div>
             <div className="flex items-center justify-between px-3.5 py-2.5 text-xs">
-              <span className="font-semibold text-[#D4AF37]">
+              <span className="font-semibold text-[#C9A96E]">
                 Trang {page.pageNumber}
               </span>
-              <span className="text-[#FAF6F0]/60">
+              <span className="text-[#F3EDE2]/60">
                 {page.section === 'food' ? 'Món ăn' : 'Thức uống'}
               </span>
             </div>

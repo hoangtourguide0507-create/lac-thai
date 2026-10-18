@@ -15,8 +15,8 @@ export default defineConfig({
         short_name: 'Lạc Thái',
         description:
           'Nhà hàng chuyên phục vụ các món ăn Thái Lan. Không gian sang trọng và đẳng cấp. Hotline: 0906 67 82 83',
-        theme_color: '#0B1F17',
-        background_color: '#07140F',
+        theme_color: '#0F1714',
+        background_color: '#0A100E',
         display: 'standalone',
         start_url: '/',
         lang: 'vi',
@@ -36,7 +36,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,json}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,json,woff2}'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/lacthai\.vn\/www\/(uploads|images)\/.*/i,

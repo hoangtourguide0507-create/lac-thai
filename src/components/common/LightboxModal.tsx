@@ -34,21 +34,21 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#07140F]/95 p-4 text-[#FAF6F0] backdrop-blur-md"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0A100E]/95 p-4 text-[#F3EDE2] backdrop-blur-md"
     >
       {/* Top Bar */}
-      <div className="flex w-full max-w-6xl items-center justify-between border-b border-[#D4AF37]/20 pb-3">
+      <div className="flex w-full max-w-6xl items-center justify-between border-b border-[#C9A96E]/20 pb-3">
         <div>
-          <h3 className="font-serif text-lg font-semibold text-[#D4AF37]">
+          <h3 className="font-serif text-lg font-normal text-[#C9A96E]">
             {current.title}
           </h3>
           {current.caption && (
-            <p className="text-xs text-[#FAF6F0]/75">{current.caption}</p>
+            <p className="text-xs text-[#F3EDE2]/75">{current.caption}</p>
           )}
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="rounded-full border border-[#D4AF37]/40 bg-[#123528] px-3 py-1 text-xs font-medium text-[#D4AF37]">
+          <span className="rounded-[3px] border border-[#C9A96E]/40 bg-[#18241F] px-3 py-1 text-xs font-medium text-[#C9A96E]">
             {currentIndex + 1} / {items.length}
           </span>
 
@@ -56,7 +56,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             type="button"
             aria-label={isZoomed ? 'Thu nhỏ' : 'Phóng to'}
             onClick={onToggleZoom}
-            className="rounded-full border border-[#D4AF37]/30 bg-[#123528]/80 p-2 text-[#FAF6F0] transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+            className="rounded-full border border-[#C9A96E]/30 bg-[#18241F]/80 p-2 text-[#F3EDE2] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
           >
             {isZoomed ? <ZoomOut className="h-5 w-5" /> : <ZoomIn className="h-5 w-5" />}
           </button>
@@ -65,7 +65,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             type="button"
             aria-label="Đóng"
             onClick={onClose}
-            className="rounded-full border border-[#D4AF37]/30 bg-[#123528]/80 p-2 text-[#FAF6F0] transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+            className="rounded-full border border-[#C9A96E]/30 bg-[#18241F]/80 p-2 text-[#F3EDE2] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -78,7 +78,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           type="button"
           aria-label="Ảnh trước"
           onClick={onPrev}
-          className="absolute left-2 z-20 rounded-full border border-[#D4AF37]/40 bg-[#0B1F17]/90 p-3 text-[#D4AF37] shadow-lg transition hover:bg-[#D4AF37] hover:text-[#0B1F17]"
+          className="absolute left-2 z-20 rounded-full border border-[#C9A96E]/40 bg-[#0F1714]/90 p-3 text-[#C9A96E] shadow-none transition hover:bg-[#C9A96E] hover:text-[#0F1714]"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
@@ -87,7 +87,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           src={current.imageUrl}
           alt={current.title}
           onClick={onToggleZoom}
-          className={`max-h-[78vh] rounded-lg border border-[#D4AF37]/30 object-contain shadow-2xl transition-transform duration-300 ${
+          className={`max-h-[78vh] rounded-[3px] border border-[#C9A96E]/30 object-contain shadow-none transition-transform duration-300 ${
             isZoomed ? 'scale-150 cursor-zoom-out' : 'scale-100 cursor-zoom-in'
           }`}
         />
@@ -96,7 +96,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           type="button"
           aria-label="Ảnh tiếp theo"
           onClick={onNext}
-          className="absolute right-2 z-20 rounded-full border border-[#D4AF37]/40 bg-[#0B1F17]/90 p-3 text-[#D4AF37] shadow-lg transition hover:bg-[#D4AF37] hover:text-[#0B1F17]"
+          className="absolute right-2 z-20 rounded-full border border-[#C9A96E]/40 bg-[#0F1714]/90 p-3 text-[#C9A96E] shadow-none transition hover:bg-[#C9A96E] hover:text-[#0F1714]"
         >
           <ChevronRight className="h-6 w-6" />
         </button>

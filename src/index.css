@@ -1,16 +1,44 @@
 @import "tailwindcss";
 
+/*
+ * Lạc Thái — "Sơn mài & lá vàng" (lacquer & gold leaf)
+ * Deep green-black lacquer, muted champagne gold leaf, rice-paper ivory.
+ * Display: Cormorant (light, airy) · Text: Be Vietnam Pro.
+ */
+@theme {
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+  --color-lacquer: #0f1714;
+  --color-lacquer-deep: #0a100e;
+  --color-lacquer-raised: #18241f;
+  --color-gold: #c9a96e;
+  --color-gold-soft: #dcc497;
+  --color-ivory: #f3ede2;
+  --color-chili: #8e3b2e;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #0b1f17;
-    color: #faf6f0;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-      Roboto, sans-serif;
+    background-color: var(--color-lacquer);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.005em;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-lacquer-deep);
   }
 
   h1,
@@ -18,6 +46,100 @@
   h3,
   h4,
   .font-serif {
-    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+
+  h1 {
+    letter-spacing: -0.02em;
+  }
+
+  /* Sans text stays light; emphasis comes from size and space, not weight */
+  .font-semibold,
+  .font-bold {
+    font-weight: 500;
+  }
+
+  .font-serif.font-normal,
+  h1.font-normal,
+  h2.font-normal,
+  h3.font-normal {
+    font-weight: 300;
+  }
+
+  /* Tracked caps read heavy in a light system — keep them small and airy */
+  .uppercase {
+    letter-spacing: 0.18em;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  /* Gold-leaf hairline used to divide sections */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold) 20%, var(--color-gold) 80%, transparent);
+    opacity: 0.45;
+  }
+
+  /* Dotted leader between dish name and price, as on a printed menu */
+  .menu-leader {
+    flex: 1;
+    border-bottom: 1px dotted color-mix(in srgb, var(--color-gold) 55%, transparent);
+    transform: translateY(-0.35em);
+    min-width: 1.5rem;
+  }
+
+  /* Menu data is stored in capitals; set it in sentence case like a printed card */
+  .dish-name {
+    text-transform: lowercase;
+  }
+  .dish-name::first-letter {
+    text-transform: uppercase;
+  }
+
+  /* One orchestrated entrance, for the hero only */
+  .hero-reveal > * {
+    animation: hero-in 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  .hero-reveal > *:nth-child(2) { animation-delay: 0.12s; }
+  .hero-reveal > *:nth-child(3) { animation-delay: 0.24s; }
+  .hero-reveal > *:nth-child(4) { animation-delay: 0.36s; }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-reveal > * {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

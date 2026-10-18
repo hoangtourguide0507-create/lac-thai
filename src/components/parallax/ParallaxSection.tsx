@@ -15,7 +15,7 @@ export interface ParallaxSectionProps {
 export const ParallaxSection: React.FC<ParallaxSectionProps> = ({
   backgroundImageUrl,
   speedFactor = 0.22,
-  overlayClassName = 'bg-gradient-to-b from-[#0B1F17]/80 via-[#0B1F17]/65 to-[#0B1F17]/90',
+  overlayClassName = 'bg-gradient-to-b from-[#0F1714]/80 via-[#0F1714]/65 to-[#0F1714]/90',
   className = '',
   showThaiLeaves = false,
   testId,
@@ -53,12 +53,12 @@ export const ParallaxSection: React.FC<ParallaxSectionProps> = ({
           <div
             aria-hidden="true"
             style={{ transform: leafTopParallax.transformStyle }}
-            className="pointer-events-none absolute -top-8 left-6 z-0 h-36 w-36 rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/5 blur-xl"
+            className="pointer-events-none absolute -top-8 left-6 z-0 h-36 w-36 rounded-full border border-[#C9A96E]/20 bg-[#C9A96E]/5 blur-xl"
           />
           <div
             aria-hidden="true"
             style={{ transform: leafBottomParallax.transformStyle }}
-            className="pointer-events-none absolute -bottom-10 right-8 z-0 h-44 w-44 rounded-full border border-[#D4AF37]/20 bg-[#123528]/40 blur-xl"
+            className="pointer-events-none absolute -bottom-10 right-8 z-0 h-44 w-44 rounded-full border border-[#C9A96E]/20 bg-[#18241F]/40 blur-xl"
           />
         </>
       )}

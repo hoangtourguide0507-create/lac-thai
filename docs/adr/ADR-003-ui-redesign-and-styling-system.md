@@ -14,6 +14,7 @@
 | :--- | :--- | :--- | :--- |
 | `1.0.0` | 2026-10-17 | `Proposed` | Đề xuất ngôn ngữ thiết kế *Modern Royal Thai Gastronomy* (Xanh Ngọc Lục Bảo trầm + Vàng kim Hoàng gia + Kem ngà ấm) cùng trình xem E-Menu thông minh. |
 | `1.1.0` | 2026-10-17 | `Accepted` | Anh phê duyệt bảng màu & phong cách `ADR-003`, đồng thời bổ sung yêu cầu bắt buộc: **Toàn bộ trang phải hiển thị dạng Parallax đa tầng** (chi tiết kỹ thuật tách riêng tại [`ADR-006`](./ADR-006-parallax-scrolling-and-motion-architecture.md)). |
+| `2.0.0` | 2026-10-18 | `Accepted` | Làm mới giao diện theo phong cách fine dining *"Sơn mài & lá vàng"*: nền sơn mài xanh-đen `#0F1714`, vàng lá champagne `#C9A96E`, kem giấy `#F3EDE2`, đỏ ớt `#8E3B2E`; font *Cormorant* (tiêu đề, nét mảnh) + *Be Vietnam Pro* (nội dung), tự host qua `@fontsource` để chạy offline; header chia đôi quanh logo chữ ở giữa; thực đơn nổi bật trình bày như thực đơn in (tên món, chấm dẫn, giá); bỏ nút bo tròn/gradient, góc vuông và đường kẻ mảnh. |
 
 ---
 

@@ -1,27 +1,21 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Award,
-  Sparkles,
-  ArrowRight,
-  Utensils,
-  Wine,
-  MapPin,
-  Calendar,
-} from 'lucide-react';
 import { BRAND_INFO, BRANCHES } from '../data/branches.data';
 import { defaultMenuService } from '../services/menu.service';
 import { defaultBlogService } from '../services/blog.service';
 import { GALLERY_IMAGES } from '../data/galleries.data';
 import { FeaturedItemCategory } from '../domain/models';
-import {
-  ParallaxSection,
-  ParallaxLayer,
-  ParallaxTiltCard,
-} from '../components/parallax/ParallaxSection';
+import { ParallaxSection, ParallaxLayer } from '../components/parallax/ParallaxSection';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+
+const tabClass = (active: boolean) =>
+  `border-b pb-2 font-serif text-2xl sm:text-[28px] transition-colors duration-300 ${
+    active
+      ? 'border-[#0F1714] text-[#0F1714]'
+      : 'border-transparent text-[#0F1714]/35 hover:text-[#0F1714]/70'
+  }`;
 
 export const HomePage: React.FC = () => {
   useDocumentMeta({
@@ -40,204 +34,177 @@ export const HomePage: React.FC = () => {
   const lightbox = useLightbox(homeGalleryItems);
 
   return (
-    <div className="space-y-0">
-      {/* 1. Hero Multi-Layer Parallax Banner */}
+    <div>
+      {/* 1. Hero — full-bleed photograph, headline set low and left */}
       <ParallaxSection
         backgroundImageUrl="https://lacthai.vn/www/uploads/images/Cover%20website.jpg"
-        speedFactor={0.28}
-        showThaiLeaves
-        className="min-h-[82vh] flex items-center justify-center border-b border-[#D4AF37]/25"
+        speedFactor={0.22}
+        overlayClassName="bg-gradient-to-t from-[#0A100E] via-[#0A100E]/55 to-[#0A100E]/30"
+        className="flex min-h-[calc(100svh-84px)] items-end"
       >
-        <div className="mx-auto max-w-6xl px-6 py-24 text-center">
-          <ParallaxLayer speedFactor={-0.08}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#123528]/90 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
-              <Sparkles className="h-3.5 w-3.5" />
+        <div className="mx-auto w-full max-w-[1320px] px-6 pb-16 pt-40 lg:px-10 lg:pb-24">
+          <div className="hero-reveal max-w-4xl">
+            <p className="text-[13px] tracking-wide text-[#C9A96E]">
               {BRAND_INFO.heritageBadge}
-            </span>
-          </ParallaxLayer>
-
-          <h1 className="mt-6 font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#FAF6F0]">
-            {BRAND_INFO.taglineVi}
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-[#FAF6F0]/85 leading-relaxed">
-            {BRAND_INFO.heroQuoteVi} — <em className="text-[#D4AF37]">{BRAND_INFO.taglineEn}</em>.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/dat-ban"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C158] px-8 py-4 text-sm font-bold text-[#07140F] shadow-xl transition hover:scale-105"
-            >
-              <span>Đặt bàn ngay</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/thuc-don"
-              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0B1F17]/80 px-8 py-4 text-sm font-semibold text-[#D4AF37] backdrop-blur-md transition hover:bg-[#D4AF37] hover:text-[#07140F]"
-            >
-              <span>Khám phá Thực đơn</span>
-            </Link>
+            </p>
+            <h1 className="mt-6 font-serif text-[52px] leading-[0.98] sm:text-7xl lg:text-[112px] text-[#F3EDE2]">
+              {BRAND_INFO.taglineVi}
+            </h1>
+            <p className="mt-8 max-w-xl text-base leading-[1.75] text-[#F3EDE2]/75 sm:text-lg">
+              {BRAND_INFO.heroQuoteVi}
+            </p>
+            <div className="mt-11 flex flex-wrap items-center gap-x-10 gap-y-5">
+              <Link
+                to="/dat-ban"
+                className="bg-[#C9A96E] px-9 py-4 text-[13px] tracking-wide text-[#0A100E] transition-colors duration-300 hover:bg-[#DCC497]"
+              >
+                Đặt bàn ngay
+              </Link>
+              <Link
+                to="/thuc-don"
+                className="border-b border-[#F3EDE2]/40 pb-1 text-[13px] tracking-wide text-[#F3EDE2] transition-colors duration-300 hover:border-[#C9A96E] hover:text-[#C9A96E]"
+              >
+                Khám phá Thực đơn
+              </Link>
+            </div>
           </div>
         </div>
       </ParallaxSection>
 
-      {/* 2. Brand Heritage & Story Split-Screen Parallax */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div className="space-y-6">
-            <span className="text-xs font-semibold tracking-[0.25em] text-[#D4AF37] uppercase">
-              Di sản Ẩm thực — {BRAND_INFO.philosophyQuote}
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#FAF6F0]">
-              Hành trình đánh thức ngũ vị Thái Lan giữa lòng Sài Gòn
-            </h2>
-            {BRAND_INFO.aboutParagraphs.slice(0, 2).map((paragraph, idx) => (
-              <p key={idx} className="text-sm sm:text-base leading-relaxed text-[#FAF6F0]/80">
-                {paragraph}
-              </p>
-            ))}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="flex items-start gap-3 rounded-xl border border-[#D4AF37]/25 bg-[#123528]/60 p-4">
-                <Award className="h-5 w-5 shrink-0 text-[#D4AF37]" />
-                <span className="text-xs font-medium text-[#FAF6F0]">
-                  Đầu bếp Thái bản xứ giàu kinh nghiệm
-                </span>
-              </div>
-              <div className="flex items-start gap-3 rounded-xl border border-[#D4AF37]/25 bg-[#123528]/60 p-4">
-                <Award className="h-5 w-5 shrink-0 text-[#D4AF37]" />
-                <span className="text-xs font-medium text-[#FAF6F0]">
-                  Best Thai food in Viet Nam — Hơn 25 năm danh tiếng
-                </span>
-              </div>
+      {/* 2. Philosophy & story */}
+      <section className="mx-auto max-w-[1320px] px-6 py-24 lg:px-10 lg:py-36">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-6">
+            <p className="font-serif italic text-[56px] leading-[0.95] text-[#C9A96E] sm:text-7xl lg:text-[88px]">
+              {BRAND_INFO.philosophyQuote}
+            </p>
+            <div className="mt-12 max-w-lg space-y-5">
+              <h2 className="font-serif text-3xl text-[#F3EDE2] sm:text-[40px]">
+                Đánh thức ngũ vị Thái Lan giữa lòng Sài Gòn
+              </h2>
+              {BRAND_INFO.aboutParagraphs.slice(0, 2).map((paragraph, idx) => (
+                <p key={idx} className="text-[15px] leading-[1.85] text-[#F3EDE2]/68">
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
-            <div className="pt-2">
-              <Link
-                to="/ve-chung-toi"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#D4AF37] hover:underline"
-              >
-                <span>Tìm hiểu câu chuyện Lạc Thái</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+            <dl className="mt-12 grid max-w-lg grid-cols-2 border-t border-[#C9A96E]/20">
+              <div className="border-r border-[#C9A96E]/20 py-6 pr-6">
+                <dt className="font-serif text-5xl text-[#F3EDE2]">1999</dt>
+                <dd className="mt-2 text-[13px] leading-relaxed text-[#F3EDE2]/60">
+                  Năm Lạc Thái đón những thực khách đầu tiên
+                </dd>
+              </div>
+              <div className="py-6 pl-6">
+                <dt className="font-serif text-5xl text-[#F3EDE2]">25+</dt>
+                <dd className="mt-2 text-[13px] leading-relaxed text-[#F3EDE2]/60">
+                  Năm danh tiếng, cùng đầu bếp Thái bản xứ — Best Thai food in Viet Nam
+                </dd>
+              </div>
+            </dl>
+
+            <Link
+              to="/ve-chung-toi"
+              className="mt-8 inline-block border-b border-[#C9A96E]/50 pb-1 text-[13px] tracking-wide text-[#C9A96E] transition-colors hover:border-[#C9A96E]"
+            >
+              Câu chuyện Lạc Thái
+            </Link>
           </div>
 
-          <ParallaxLayer speedFactor={-0.1} className="grid grid-cols-2 gap-4">
-            {homeGalleryItems.slice(0, 4).map((item, idx) => (
+          <ParallaxLayer speedFactor={-0.06} className="relative lg:col-span-5 lg:col-start-8">
+            {homeGalleryItems.slice(0, 2).map((item, idx) => (
               <img
                 key={item.id}
                 src={item.imageUrl}
                 alt={item.title}
                 loading="lazy"
-                className={`h-52 sm:h-64 w-full rounded-2xl border border-[#D4AF37]/30 object-cover shadow-xl ${
-                  idx % 2 === 1 ? 'mt-6' : ''
-                }`}
+                className={
+                  idx === 0
+                    ? 'aspect-[4/5] w-full object-cover'
+                    : 'relative -mt-24 ml-auto aspect-square w-1/2 border-[10px] border-[#0F1714] object-cover sm:-ml-16 lg:-ml-20'
+                }
               />
             ))}
           </ParallaxLayer>
         </div>
       </section>
 
-      {/* 3. Featured Menu Tabs (Món Đặc Sắc & Thức Uống) */}
-      <section className="bg-[#FAF6F0] text-[#1C2420] py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-bold tracking-[0.25em] text-[#B8332A] uppercase">
-              Tinh hoa Thực đơn
-            </span>
-            <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-bold text-[#0B1F17]">
+      {/* 3. Featured menu — set like a printed menu card */}
+      <section className="bg-[#F3EDE2] py-24 text-[#1F2622] lg:py-32">
+        <div className="mx-auto max-w-[1160px] px-6 lg:px-10">
+          <div className="text-center">
+            <h2 className="font-serif text-4xl text-[#0F1714] sm:text-6xl">
               Món Ngon Đặc Sắc & Thức Uống
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#1C2420]/75">
-              Sự hòa quyện tinh tế giữa vị chua thanh, cay nồng, mặn đậm đà và ngọt dịu tự nhiên.
+            <p className="mx-auto mt-5 max-w-lg text-[15px] leading-[1.8] text-[#1F2622]/65">
+              Chua thanh, cay nồng, mặn đậm và ngọt dịu — năm vị cân bằng trong từng món.
             </p>
 
-            {/* Category Tabs */}
-            <div className="mt-8 inline-flex rounded-full border border-[#0B1F17]/15 bg-white p-1.5 shadow-sm">
+            <div className="mt-12 flex items-center justify-center gap-10">
               <button
                 type="button"
+                aria-pressed={activeCategory === 'signature'}
                 onClick={() => setActiveCategory('signature')}
-                className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold transition ${
-                  activeCategory === 'signature'
-                    ? 'bg-[#0B1F17] text-[#D4AF37] shadow'
-                    : 'text-[#1C2420]/70 hover:text-[#0B1F17]'
-                }`}
+                className={tabClass(activeCategory === 'signature')}
               >
-                <Utensils className="h-4 w-4" />
-                <span>Món đặc sắc</span>
+                Món đặc sắc
               </button>
               <button
                 type="button"
+                aria-pressed={activeCategory === 'drinks'}
                 onClick={() => setActiveCategory('drinks')}
-                className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold transition ${
-                  activeCategory === 'drinks'
-                    ? 'bg-[#0B1F17] text-[#D4AF37] shadow'
-                    : 'text-[#1C2420]/70 hover:text-[#0B1F17]'
-                }`}
+                className={tabClass(activeCategory === 'drinks')}
               >
-                <Wine className="h-4 w-4" />
-                <span>Thức uống</span>
+                Thức uống
               </button>
             </div>
           </div>
 
-          {/* Dish / Drink Grid with 3D Tilt Cards */}
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
             {featuredItems.map((item) => (
-              <ParallaxTiltCard
-                key={item.id}
-                className="group overflow-hidden rounded-2xl border border-[#0B1F17]/10 bg-white shadow-md hover:shadow-xl"
-              >
+              <li key={item.id} className="flex gap-6">
                 {item.imageUrl && (
-                  <div className="relative h-60 overflow-hidden">
-                    <img
-                      src={item.imageUrl}
-                      alt={item.nameVi}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute right-3 top-3 rounded-full bg-[#0B1F17]/90 px-3.5 py-1 text-xs font-bold text-[#D4AF37]">
+                  <img
+                    src={item.imageUrl}
+                    alt={item.nameVi}
+                    loading="lazy"
+                    className="h-20 w-20 shrink-0 object-cover sm:h-28 sm:w-28"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
+                    <h3 className="dish-name font-serif text-[21px] leading-snug text-[#0F1714] sm:text-[23px]">
+                      {item.nameVi}
+                    </h3>
+                    <span aria-hidden="true" className="menu-leader hidden sm:block" />
+                    <span className="shrink-0 text-[14px] tabular-nums text-[#0F1714]">
                       {item.priceFormatted}
                     </span>
                   </div>
-                )}
-                <div className="p-6">
-                  <div className="flex items-center justify-between">
-                    {item.nameEnOrThai && (
-                      <p className="text-xs font-medium text-[#B8332A]">
-                        {item.nameEnOrThai}
-                      </p>
-                    )}
-                    {!item.imageUrl && (
-                      <span className="rounded-full bg-[#0B1F17] px-3 py-1 text-xs font-bold text-[#D4AF37]">
-                        {item.priceFormatted}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-1 font-serif text-xl font-bold text-[#0B1F17]">
-                    {item.nameVi}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#1C2420]/75 leading-relaxed">
+                  {item.nameEnOrThai && (
+                    <p className="mt-1 font-serif italic text-[17px] text-[#8E3B2E]">
+                      {item.nameEnOrThai}
+                    </p>
+                  )}
+                  <p className="mt-2 text-[14px] leading-[1.75] text-[#1F2622]/65">
                     {item.description}
                   </p>
                 </div>
-              </ParallaxTiltCard>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Branch Menu CTAs */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-20 flex flex-col items-center gap-4 border-t border-[#0F1714]/12 pt-12 sm:flex-row sm:justify-center sm:gap-12">
             <Link
               to="/thuc-don-lac-thai-mac-thi-buoi"
-              className="rounded-full bg-[#0B1F17] px-6 py-3 text-xs sm:text-sm font-semibold text-[#D4AF37] transition hover:bg-[#123528]"
+              className="border-b border-[#0F1714]/40 pb-1 text-[13px] tracking-wide text-[#0F1714] transition-colors hover:border-[#8E3B2E] hover:text-[#8E3B2E]"
             >
               Xem 42 trang Thực đơn Quận 1
             </Link>
             <Link
               to="/thuc-don-lac-thai-xuan-thuy"
-              className="rounded-full border border-[#0B1F17] px-6 py-3 text-xs sm:text-sm font-semibold text-[#0B1F17] transition hover:bg-[#0B1F17] hover:text-[#D4AF37]"
+              className="border-b border-[#0F1714]/40 pb-1 text-[13px] tracking-wide text-[#0F1714] transition-colors hover:border-[#8E3B2E] hover:text-[#8E3B2E]"
             >
               Xem 53 trang Thực đơn Thảo Điền
             </Link>
@@ -245,110 +212,85 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Space Gallery & Two Branches */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span className="text-xs font-semibold tracking-[0.25em] text-[#D4AF37] uppercase">
-              Không gian Kiến trúc Đông Dương & Thái Lan
-            </span>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#FAF6F0]">
-              Hai Điểm Đến Sang Trọng Tại Sài Gòn
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-3">
+      {/* 4. Two houses & gallery */}
+      <section className="mx-auto max-w-[1320px] px-6 py-24 lg:px-10 lg:py-36">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <h2 className="font-serif text-4xl text-[#F3EDE2] sm:text-6xl lg:col-span-7">
+            Hai Điểm Đến Sang Trọng Tại Sài Gòn
+          </h2>
+          <div className="grid grid-cols-2 gap-8 lg:col-span-5">
             {BRANCHES.map((b) => (
-              <Link
-                key={b.id}
-                to={b.spaceRoute}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#123528] px-4 py-2 text-xs font-medium text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#07140F] transition"
-              >
-                <MapPin className="h-3.5 w-3.5" />
-                <span>{b.shortName}</span>
+              <Link key={b.id} to={b.spaceRoute} className="group block border-t border-[#C9A96E]/30 pt-4">
+                <span className="block font-serif text-xl text-[#F3EDE2] transition-colors group-hover:text-[#C9A96E]">
+                  {b.shortName}
+                </span>
+                <span className="mt-1 block text-[12px] text-[#F3EDE2]/50">Xem không gian</span>
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:auto-rows-[320px]">
           {homeGalleryItems.map((item, index) => (
             <button
               key={item.id}
               type="button"
               data-testid="home-gallery-item"
               onClick={() => lightbox.openAt(index)}
-              className="group relative h-72 overflow-hidden rounded-2xl border border-[#D4AF37]/25 text-left"
+              className={`group relative overflow-hidden text-left ${
+                index === 0
+                  ? 'col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto'
+                  : 'aspect-square lg:aspect-auto'
+              }`}
             >
               <img
                 src={item.imageUrl}
                 alt={item.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07140F]/90 via-transparent to-transparent flex flex-col justify-end p-5">
-                <h3 className="font-serif text-lg font-semibold text-[#D4AF37]">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-[#FAF6F0]/80">{item.caption}</p>
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0A100E]/85 via-transparent to-transparent p-5 opacity-90 transition-opacity group-hover:opacity-100">
+                <h3 className="font-serif text-xl text-[#F3EDE2]">{item.title}</h3>
+                <p className="mt-1 text-[12px] text-[#F3EDE2]/65">{item.caption}</p>
               </div>
             </button>
           ))}
         </div>
       </section>
 
-      {/* 5. Latest Blog & News */}
-      <section className="border-t border-[#D4AF37]/20 bg-[#07140F] py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex items-end justify-between">
-            <div>
-              <span className="text-xs font-semibold tracking-[0.25em] text-[#D4AF37] uppercase">
-                Cẩm nang Ẩm thực
-              </span>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#FAF6F0]">
-                Tin Tức & Văn Hóa Ẩm Thực Thái
-              </h2>
-            </div>
+      {/* 5. Journal */}
+      <section className="border-t border-[#C9A96E]/12 bg-[#0A100E] py-24 lg:py-32">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <div className="flex items-end justify-between gap-6">
+            <h2 className="font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
+              Tin Tức & Văn Hóa Ẩm Thực Thái
+            </h2>
             <Link
               to="/blog"
-              className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-[#D4AF37] hover:underline"
+              className="hidden shrink-0 border-b border-[#C9A96E]/50 pb-1 text-[13px] tracking-wide text-[#C9A96E] sm:inline-block"
             >
-              <span>Xem tất cả bài viết</span>
-              <ArrowRight className="h-4 w-4" />
+              Tất cả bài viết
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
             {latestPosts.map((post) => (
-              <Link
-                key={post.id}
-                to={`/tin-tuc/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/20 bg-[#0B1F17] transition hover:border-[#D4AF37]/60"
-              >
-                <div className="h-52 overflow-hidden">
+              <Link key={post.id} to={`/tin-tuc/${post.slug}`} className="group block">
+                <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={post.thumbnailUrl}
                     alt={post.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#D4AF37]">
-                      <Calendar className="h-3.5 w-3.5" />
-                      {post.publishedDate}
-                    </span>
-                    <h3 className="mt-2 font-serif text-lg font-bold text-[#FAF6F0] group-hover:text-[#D4AF37] line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2 text-xs text-[#FAF6F0]/70 line-clamp-3">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#D4AF37]">
-                    Đọc tiếp <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
+                <p className="mt-5 text-[12px] text-[#C9A96E]">{post.publishedDate}</p>
+                <h3 className="mt-2 font-serif text-2xl leading-snug text-[#F3EDE2] transition-colors group-hover:text-[#C9A96E] line-clamp-2">
+                  {post.title}
+                </h3>
+                <p className="mt-3 text-[14px] leading-[1.75] text-[#F3EDE2]/55 line-clamp-3">
+                  {post.excerpt}
+                </p>
               </Link>
             ))}
           </div>

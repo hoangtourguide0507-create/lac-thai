@@ -36,17 +36,17 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
         backgroundImageUrl={spacePhotos[0]?.imageUrl}
         speedFactor={0.25}
         showThaiLeaves
-        className="py-24 border-b border-[#D4AF37]/25"
+        className="py-24 border-b border-[#C9A96E]/25"
       >
         <div className="mx-auto max-w-5xl px-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#123528]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-[3px] border border-[#C9A96E]/40 bg-[#18241F]/90 px-4 py-1 text-xs font-semibold tracking-[0.2em] text-[#C9A96E] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             Kiến trúc & Không gian
           </span>
-          <h1 className="mt-4 font-serif text-3xl sm:text-5xl font-bold text-[#FAF6F0]">
+          <h1 className="mt-4 font-serif text-3xl sm:text-5xl font-normal text-[#F3EDE2]">
             Không gian {branch.name}
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#FAF6F0]/85">
+          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-[#F3EDE2]/85">
             {branch.address}
           </p>
         </div>
@@ -55,41 +55,41 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
       <section className="mx-auto max-w-7xl px-6 py-16">
         {/* Highlights & Branch Info Bar */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-12">
-          <div className="lg:col-span-2 rounded-2xl border border-[#D4AF37]/25 bg-[#123528]/50 p-6 space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#D4AF37]">
+          <div className="lg:col-span-2 rounded-[3px] border border-[#C9A96E]/25 bg-[#18241F]/50 p-6 space-y-3">
+            <h2 className="font-serif text-xl font-normal text-[#C9A96E]">
               Điểm nhấn Không gian {branch.shortName}
             </h2>
-            <ul className="space-y-2 text-xs sm:text-sm text-[#FAF6F0]/85 list-disc list-inside">
+            <ul className="space-y-2 text-xs sm:text-sm text-[#F3EDE2]/85 list-disc list-inside">
               {branch.highlights.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#07140F] p-6 space-y-3 text-xs sm:text-sm">
+          <div className="rounded-[3px] border border-[#C9A96E]/25 bg-[#0A100E] p-6 space-y-3 text-xs sm:text-sm">
             <p className="flex items-start gap-2">
-              <MapPin className="h-4 w-4 text-[#D4AF37] shrink-0 mt-0.5" />
+              <MapPin className="h-4 w-4 text-[#C9A96E] shrink-0 mt-0.5" />
               <span>{branch.address}</span>
             </p>
             <p className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-[#D4AF37] shrink-0" />
+              <Phone className="h-4 w-4 text-[#C9A96E] shrink-0" />
               <span>Hotline: {branch.hotline}</span>
             </p>
             <p className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#D4AF37] shrink-0" />
+              <Clock className="h-4 w-4 text-[#C9A96E] shrink-0" />
               <span>{branch.openingHours}</span>
             </p>
             <div className="pt-3 flex flex-wrap gap-2">
               <Link
                 to="/dat-ban"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#D4AF37] px-4 py-2 text-xs font-bold text-[#07140F]"
+                className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#C9A96E] px-4 py-2 text-xs font-bold text-[#0A100E]"
               >
                 <UtensilsCrossed className="h-3.5 w-3.5" />
                 <span>Đặt bàn ngay</span>
               </Link>
               <Link
                 to={branch.menuRoute}
-                className="rounded-full border border-[#D4AF37]/50 px-4 py-2 text-xs font-semibold text-[#D4AF37]"
+                className="rounded-[3px] border border-[#C9A96E]/50 px-4 py-2 text-xs font-semibold text-[#C9A96E]"
               >
                 Xem Thực đơn
               </Link>
@@ -105,7 +105,7 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
               type="button"
               data-testid="space-gallery-card"
               onClick={() => lightbox.openAt(idx)}
-              className="group relative h-72 overflow-hidden rounded-2xl border border-[#D4AF37]/25 bg-[#07140F] text-left shadow-lg"
+              className="group relative h-72 overflow-hidden rounded-[3px] border border-[#C9A96E]/25 bg-[#0A100E] text-left shadow-none"
             >
               <img
                 src={photo.imageUrl}
@@ -113,12 +113,12 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07140F]/90 via-transparent to-transparent flex flex-col justify-end p-5">
-                <h3 className="font-serif text-base font-bold text-[#D4AF37]">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A100E]/90 via-transparent to-transparent flex flex-col justify-end p-5">
+                <h3 className="font-serif text-base font-normal text-[#C9A96E]">
                   {photo.title}
                 </h3>
                 {photo.caption && (
-                  <p className="mt-1 text-xs text-[#FAF6F0]/80 line-clamp-2">
+                  <p className="mt-1 text-xs text-[#F3EDE2]/80 line-clamp-2">
                     {photo.caption}
                   </p>
                 )}

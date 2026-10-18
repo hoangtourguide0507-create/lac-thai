@@ -1,16 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import {
-  Menu,
-  X,
-  Phone,
-  MapPin,
-  Clock,
-  WifiOff,
-  ChevronDown,
-  UtensilsCrossed,
-  Sparkles,
-} from 'lucide-react';
+import { Menu, X, WifiOff, ChevronDown } from 'lucide-react';
 import { BRANCHES, BRAND_INFO } from '../../data/branches.data';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { defaultReservationService } from '../../services/reservation.service';
@@ -22,12 +12,12 @@ const MOBILE_NAV_LINKS = [
   { to: '/thuc-don', label: 'Thực đơn Tổng hợp', indent: false },
   {
     to: '/thuc-don-lac-thai-mac-thi-buoi',
-    label: '• Thực đơn Mạc Thị Bưởi (Q.1)',
+    label: 'Thực đơn Mạc Thị Bưởi (Q.1)',
     indent: true,
   },
   {
     to: '/thuc-don-lac-thai-xuan-thuy',
-    label: '• Thực đơn Xuân Thủy (Thảo Điền)',
+    label: 'Thực đơn Xuân Thủy (Thảo Điền)',
     indent: true,
   },
   {
@@ -43,6 +33,13 @@ const MOBILE_NAV_LINKS = [
   { to: '/blog', label: 'Blog & Tin tức', indent: false },
   { to: '/lien-he', label: 'Liên hệ', indent: false },
 ];
+
+const DROPDOWN =
+  'invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-300 absolute left-1/2 -translate-x-1/2 top-full pt-4 w-72';
+const DROPDOWN_PANEL =
+  'border border-[#C9A96E]/25 bg-[#0A100E]/97 py-3 backdrop-blur-lg';
+const DROPDOWN_LINK =
+  'block px-6 py-2.5 text-[13px] text-[#F3EDE2]/80 transition-colors hover:text-[#C9A96E]';
 
 export const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -67,19 +64,19 @@ export const AppLayout: React.FC = () => {
   const { isOnline } = useNetworkStatus(handleReconnect);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `transition hover:text-[#D4AF37] ${
-      isActive ? 'text-[#D4AF37] font-semibold' : 'text-[#FAF6F0]/90'
+    `relative py-2 transition-colors duration-300 hover:text-[#C9A96E] ${
+      isActive ? 'text-[#C9A96E]' : 'text-[#F3EDE2]/75'
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B1F17] text-[#FAF6F0] font-sans selection:bg-[#D4AF37] selection:text-[#0B1F17]">
+    <div className="min-h-screen flex flex-col bg-[#0F1714] text-[#F3EDE2] font-sans">
       <ScrollToTop />
 
       {/* Offline PWA Status Banner */}
       {!isOnline && (
         <div
           role="status"
-          className="bg-[#D97706] text-[#07140F] px-4 py-2 text-center text-xs md:text-sm font-medium flex items-center justify-center gap-2 z-50"
+          className="bg-[#C9A96E] text-[#0A100E] px-4 py-2 text-center text-xs md:text-sm flex items-center justify-center gap-2 z-50"
         >
           <WifiOff className="h-4 w-4 shrink-0" />
           <span>
@@ -88,145 +85,115 @@ export const AppLayout: React.FC = () => {
         </div>
       )}
 
-      {/* Top Royal Info Bar */}
-      <div className="hidden lg:block border-b border-[#D4AF37]/15 bg-[#07140F] text-xs text-[#FAF6F0]/80">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 text-[#D4AF37]">
-              <Sparkles className="h-3.5 w-3.5" />
-              {BRAND_INFO.taglineVi} — {BRAND_INFO.heritageBadge}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#D4AF37]" />
-              10:00 - 14:00 | 17:00 - 22:00
-            </span>
-          </div>
-          <div className="flex items-center gap-6">
+      {/* Slim info line */}
+      <div className="hidden lg:block border-b border-[#C9A96E]/10 bg-[#0A100E] text-[12px] text-[#F3EDE2]/55">
+        <div className="mx-auto flex max-w-[1320px] items-center justify-between px-10 py-2.5">
+          <span>Mở cửa mỗi ngày · 10:00 – 14:00 và 17:00 – 22:00</span>
+          <div className="flex items-center gap-8">
             {BRANCHES.map((branch) => (
               <a
                 key={branch.id}
                 href={`tel:${branch.hotlineTel}`}
-                className="flex items-center gap-1.5 hover:text-[#D4AF37] transition"
+                className="transition-colors hover:text-[#C9A96E]"
               >
-                <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
-                {branch.shortName}: {branch.hotline}
+                {branch.shortName}
+                <span className="ml-2 text-[#C9A96E]/90">{branch.hotline}</span>
               </a>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Sticky Glassmorphism Header */}
-      <header className="sticky top-0 z-40 border-b border-[#D4AF37]/20 bg-[#0B1F17]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 lg:px-6">
-          <Link to="/" className="flex items-center gap-3 group">
-            <img
-              src="https://lacthai.vn/www/uploads/images/logo-lac-thai.png"
-              alt={BRAND_INFO.name}
-              className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="flex flex-col">
-              <span className="font-serif text-lg font-bold tracking-wider text-[#D4AF37] uppercase">
-                Lạc Thái
-              </span>
-              <span className="text-[10px] tracking-[0.2em] text-[#FAF6F0]/75 uppercase">
-                Royal Thai Gastronomy
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium">
-            <NavLink to="/" end className={navLinkClass}>
-              Trang chủ
-            </NavLink>
-
+      {/* Header: split navigation around a centred wordmark */}
+      <header className="sticky top-0 z-40 border-b border-[#C9A96E]/15 bg-[#0F1714]/92 backdrop-blur-md">
+        <div className="mx-auto grid max-w-[1320px] grid-cols-[1fr_auto_1fr] items-center px-5 py-4 lg:px-10 lg:py-5">
+          {/* Left navigation */}
+          <nav className="hidden lg:flex items-center gap-9 text-[13px] tracking-wide">
             <NavLink to="/ve-chung-toi" className={navLinkClass}>
               Về chúng tôi
             </NavLink>
 
-            {/* Thực đơn Dropdown */}
             <div className="relative group">
               <NavLink to="/thuc-don" className={navLinkClass}>
-                <span className="inline-flex items-center gap-1 py-2">
+                <span className="inline-flex items-center gap-1.5">
                   <span>Thực đơn</span>
-                  <ChevronDown className="h-4 w-4 text-[#D4AF37]" />
+                  <ChevronDown className="h-3.5 w-3.5 opacity-60" />
                 </span>
               </NavLink>
-              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full w-64 rounded-xl border border-[#D4AF37]/30 bg-[#07140F]/95 p-2 shadow-2xl backdrop-blur-lg">
-                <Link
-                  to="/thuc-don"
-                  className="block rounded-lg px-3.5 py-2.5 text-xs font-medium text-[#FAF6F0] hover:bg-[#123528] hover:text-[#D4AF37]"
-                >
-                  Tổng quan Thực đơn
-                </Link>
-                <Link
-                  to="/thuc-don-lac-thai-mac-thi-buoi"
-                  className="block rounded-lg px-3.5 py-2.5 text-xs font-medium text-[#FAF6F0] hover:bg-[#123528] hover:text-[#D4AF37]"
-                >
-                  Thực đơn CN Mạc Thị Bưởi (Q.1)
-                </Link>
-                <Link
-                  to="/thuc-don-lac-thai-xuan-thuy"
-                  className="block rounded-lg px-3.5 py-2.5 text-xs font-medium text-[#FAF6F0] hover:bg-[#123528] hover:text-[#D4AF37]"
-                >
-                  Thực đơn CN Xuân Thủy (Thảo Điền)
-                </Link>
+              <div className={DROPDOWN}>
+                <div className={DROPDOWN_PANEL}>
+                  <Link to="/thuc-don" className={DROPDOWN_LINK}>
+                    Tổng quan Thực đơn
+                  </Link>
+                  <Link to="/thuc-don-lac-thai-mac-thi-buoi" className={DROPDOWN_LINK}>
+                    Thực đơn Mạc Thị Bưởi (Q.1)
+                  </Link>
+                  <Link to="/thuc-don-lac-thai-xuan-thuy" className={DROPDOWN_LINK}>
+                    Thực đơn Xuân Thủy (Thảo Điền)
+                  </Link>
+                </div>
               </div>
             </div>
 
-            {/* Không gian Dropdown */}
             <div className="relative group">
               <button
                 type="button"
-                className="flex items-center gap-1 py-2 text-[#FAF6F0]/90 transition hover:text-[#D4AF37]"
+                className="inline-flex items-center gap-1.5 py-2 text-[#F3EDE2]/75 transition-colors hover:text-[#C9A96E]"
               >
                 <span>Không gian</span>
-                <ChevronDown className="h-4 w-4 text-[#D4AF37]" />
+                <ChevronDown className="h-3.5 w-3.5 opacity-60" />
               </button>
-              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full w-64 rounded-xl border border-[#D4AF37]/30 bg-[#07140F]/95 p-2 shadow-2xl backdrop-blur-lg">
-                <Link
-                  to="/khong-gian-lac-thai-mac-thi-buoi"
-                  className="block rounded-lg px-3.5 py-2.5 text-xs font-medium text-[#FAF6F0] hover:bg-[#123528] hover:text-[#D4AF37]"
-                >
-                  Không gian Lạc Thái Mạc Thị Bưởi
-                </Link>
-                <Link
-                  to="/khong-gian-lac-thai-xuan-thuy-thao-dien"
-                  className="block rounded-lg px-3.5 py-2.5 text-xs font-medium text-[#FAF6F0] hover:bg-[#123528] hover:text-[#D4AF37]"
-                >
-                  Không gian Lạc Thái Xuân Thủy
-                </Link>
+              <div className={DROPDOWN}>
+                <div className={DROPDOWN_PANEL}>
+                  <Link to="/khong-gian-lac-thai-mac-thi-buoi" className={DROPDOWN_LINK}>
+                    Lạc Thái Mạc Thị Bưởi
+                  </Link>
+                  <Link to="/khong-gian-lac-thai-xuan-thuy-thao-dien" className={DROPDOWN_LINK}>
+                    Lạc Thái Xuân Thủy
+                  </Link>
+                </div>
               </div>
             </div>
-
-            <NavLink to="/blog" className={navLinkClass}>
-              Blog & Tin tức
-            </NavLink>
-
-            <NavLink to="/lien-he" className={navLinkClass}>
-              Liên hệ
-            </NavLink>
           </nav>
 
-          {/* Primary CTA & Mobile Hamburger */}
-          <div className="flex items-center gap-3">
-            <Link
-              to="/dat-ban"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C158] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#07140F] shadow-lg transition hover:brightness-110"
-            >
-              <UtensilsCrossed className="h-4 w-4" />
-              <span>Đặt bàn</span>
-            </Link>
-
+          {/* Mobile menu button */}
+          <div className="lg:hidden">
             <button
               type="button"
               aria-label="Mở menu điều hướng"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden rounded-lg border border-[#D4AF37]/30 bg-[#123528] p-2 text-[#D4AF37]"
+              className="-ml-2 p-2 text-[#C9A96E]"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-6 w-6" strokeWidth={1.25} />
             </button>
+          </div>
+
+          {/* Wordmark */}
+          <Link to="/" className="flex flex-col items-center text-center" aria-label={BRAND_INFO.name}>
+            <span className="font-serif text-[28px] lg:text-[34px] leading-none tracking-[0.04em] text-[#F3EDE2]">
+              Lạc Thái
+            </span>
+            <span className="mt-1.5 text-[10px] tracking-[0.42em] text-[#C9A96E] uppercase">
+              Since {BRAND_INFO.establishedYear}
+            </span>
+          </Link>
+
+          {/* Right navigation + reservation */}
+          <div className="flex items-center justify-end gap-9 text-[13px] tracking-wide">
+            <nav className="hidden lg:flex items-center gap-9">
+              <NavLink to="/blog" className={navLinkClass}>
+                Blog & Tin tức
+              </NavLink>
+              <NavLink to="/lien-he" className={navLinkClass}>
+                Liên hệ
+              </NavLink>
+            </nav>
+            <Link
+              to="/dat-ban"
+              className="border border-[#C9A96E]/70 px-4 py-2 lg:px-6 lg:py-2.5 text-[12px] lg:text-[13px] text-[#C9A96E] transition-colors duration-300 hover:bg-[#C9A96E] hover:text-[#0A100E]"
+            >
+              Đặt bàn
+            </Link>
           </div>
         </div>
 
@@ -234,31 +201,30 @@ export const AppLayout: React.FC = () => {
         {mobileMenuOpen && (
           <div
             data-testid="mobile-drawer"
-            className="fixed inset-0 z-50 flex flex-col bg-[#07140F]/98 p-6 lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#0A100E] px-7 py-6 lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-[#D4AF37]/20 pb-4">
-              <span className="font-serif text-lg font-bold text-[#D4AF37]">
-                LẠC THÁI MENU
-              </span>
+            <div className="flex items-center justify-between">
+              <span className="font-serif text-2xl text-[#F3EDE2]">Lạc Thái</span>
               <button
                 type="button"
                 aria-label="Đóng menu"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg border border-[#D4AF37]/30 p-2 text-[#D4AF37]"
+                className="-mr-2 p-2 text-[#C9A96E]"
               >
-                <X className="h-6 w-6" />
+                <X className="h-6 w-6" strokeWidth={1.25} />
               </button>
             </div>
+            <div className="gold-rule mt-6" />
 
-            <nav className="mt-6 flex flex-col gap-3 text-base">
+            <nav className="mt-6 flex flex-col">
               {MOBILE_NAV_LINKS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
                   className={
                     item.indent
-                      ? 'rounded-lg pl-6 py-1.5 text-sm text-[#FAF6F0]/80 hover:text-[#D4AF37]'
-                      : 'rounded-lg px-3 py-2 hover:bg-[#123528] hover:text-[#D4AF37]'
+                      ? 'py-2 pl-5 text-sm text-[#F3EDE2]/60 hover:text-[#C9A96E]'
+                      : 'py-3 font-serif text-[26px] leading-tight text-[#F3EDE2] hover:text-[#C9A96E]'
                   }
                 >
                   {item.label}
@@ -266,7 +232,7 @@ export const AppLayout: React.FC = () => {
               ))}
               <Link
                 to="/dat-ban"
-                className="mt-4 rounded-full bg-[#D4AF37] py-3 text-center font-semibold text-[#07140F]"
+                className="mt-8 bg-[#C9A96E] py-4 text-center text-sm tracking-wide text-[#0A100E]"
               >
                 Đặt bàn ngay
               </Link>
@@ -280,57 +246,65 @@ export const AppLayout: React.FC = () => {
         <Outlet />
       </main>
 
-      {/* Royal Footer */}
-      <footer className="border-t border-[#D4AF37]/25 bg-[#07140F] text-[#FAF6F0]/85">
-        <div className="mx-auto max-w-7xl px-6 py-14">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      {/* Footer */}
+      <footer className="bg-[#0A100E] text-[#F3EDE2]/70">
+        <div className="gold-rule" />
+
+        {/* Closing invitation */}
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10 pt-20 pb-16 text-center">
+          <p className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F3EDE2]">
+            Hẹn quý khách tại bàn tiệc
+          </p>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#F3EDE2]/60">
+            {BRAND_INFO.taglineVi}. Tinh hoa ẩm thực Thái Lan tại Sài Gòn từ năm{' '}
+            {BRAND_INFO.establishedYear} — {BRAND_INFO.taglineEn}.
+          </p>
+          <Link
+            to="/dat-ban"
+            className="mt-9 inline-block bg-[#C9A96E] px-10 py-4 text-[13px] tracking-wide text-[#0A100E] transition-colors duration-300 hover:bg-[#DCC497]"
+          >
+            Đặt bàn trực tuyến
+          </Link>
+        </div>
+
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <div className="grid grid-cols-1 gap-12 border-t border-[#C9A96E]/12 py-14 md:grid-cols-2 lg:grid-cols-4">
             {/* Brand Column */}
             <div>
               <img
                 src="https://lacthai.vn/www/uploads/images/logo-lac-thai.png"
                 alt="Lạc Thái"
-                className="h-14 w-auto object-contain mb-4"
+                className="h-14 w-auto object-contain opacity-90"
               />
-              <p className="font-serif text-lg font-semibold text-[#D4AF37]">
-                {BRAND_INFO.name}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#FAF6F0]/75">
-                {BRAND_INFO.taglineVi}. Tinh hoa ẩm thực Thái Lan chính thống tại Sài Gòn từ năm{' '}
-                {BRAND_INFO.establishedYear} ({BRAND_INFO.taglineEn}).
-              </p>
-              <p className="mt-3 text-xs text-[#D4AF37]">
-                Email: info@lacthai.com.vn
+              <p className="mt-5 font-serif text-xl text-[#F3EDE2]">{BRAND_INFO.name}</p>
+              <p className="mt-3 text-[13px]">
+                <a href="mailto:info@lacthai.com.vn" className="hover:text-[#C9A96E]">
+                  Email: info@lacthai.com.vn
+                </a>
               </p>
             </div>
 
             {/* Branch Columns */}
             {BRANCHES.map((branch) => (
-              <div key={branch.id} className="space-y-2.5 text-xs">
-                <h3 className="font-serif text-base font-semibold text-[#D4AF37]">
-                  {branch.name}
-                </h3>
-                <p className="flex items-start gap-2 text-[#FAF6F0]/85">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#D4AF37] mt-0.5" />
-                  <span>{branch.address}</span>
+              <div key={branch.id} className="text-[13px] leading-relaxed">
+                <h3 className="font-serif text-xl text-[#C9A96E]">{branch.shortName}</h3>
+                <p className="mt-4">{branch.address}</p>
+                <p className="mt-2">
+                  <a href={`tel:${branch.hotlineTel}`} className="hover:text-[#C9A96E]">
+                    {branch.hotline}
+                  </a>
                 </p>
-                <p className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" />
-                  <span>{branch.hotline}</span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 shrink-0 text-[#D4AF37]" />
-                  <span>{branch.openingHours}</span>
-                </p>
-                <div className="pt-2 flex flex-wrap gap-3">
+                <p className="mt-2 text-[#F3EDE2]/50">{branch.openingHours}</p>
+                <div className="mt-4 flex flex-wrap gap-5">
                   <Link
                     to={branch.menuRoute}
-                    className="text-[#D4AF37] underline underline-offset-4 hover:text-[#FAF6F0]"
+                    className="border-b border-[#C9A96E]/40 pb-0.5 text-[#C9A96E] hover:border-[#C9A96E]"
                   >
                     Xem thực đơn
                   </Link>
                   <Link
                     to={branch.spaceRoute}
-                    className="text-[#D4AF37] underline underline-offset-4 hover:text-[#FAF6F0]"
+                    className="border-b border-[#C9A96E]/40 pb-0.5 text-[#C9A96E] hover:border-[#C9A96E]"
                   >
                     Xem không gian
                   </Link>
@@ -339,38 +313,31 @@ export const AppLayout: React.FC = () => {
             ))}
 
             {/* Quick Links & Policies */}
-            <div className="space-y-2.5 text-xs">
-              <h3 className="font-serif text-base font-semibold text-[#D4AF37]">
-                Liên kết & Chính sách
-              </h3>
-              <ul className="space-y-2">
+            <div className="text-[13px]">
+              <h3 className="font-serif text-xl text-[#C9A96E]">Liên kết</h3>
+              <ul className="mt-4 space-y-2.5">
                 <li>
-                  <Link to="/ve-chung-toi" className="hover:text-[#D4AF37]">
+                  <Link to="/ve-chung-toi" className="hover:text-[#C9A96E]">
                     Về chúng tôi
                   </Link>
                 </li>
                 <li>
-                  <Link to="/thuc-don" className="hover:text-[#D4AF37]">
+                  <Link to="/thuc-don" className="hover:text-[#C9A96E]">
                     Thực đơn Lạc Thái
                   </Link>
                 </li>
                 <li>
-                  <Link to="/dat-ban" className="hover:text-[#D4AF37]">
-                    Đặt bàn trực tuyến
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/blog" className="hover:text-[#D4AF37]">
+                  <Link to="/blog" className="hover:text-[#C9A96E]">
                     Blog ẩm thực Thái
                   </Link>
                 </li>
                 <li>
-                  <Link to="/chinh-sach" className="hover:text-[#D4AF37]">
+                  <Link to="/chinh-sach" className="hover:text-[#C9A96E]">
                     Chính sách bảo mật
                   </Link>
                 </li>
                 <li>
-                  <Link to="/quy-dinh" className="hover:text-[#D4AF37]">
+                  <Link to="/quy-dinh" className="hover:text-[#C9A96E]">
                     Quy định chung
                   </Link>
                 </li>
@@ -378,11 +345,16 @@ export const AppLayout: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-[#D4AF37]/15 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#FAF6F0]/60">
-            <p>© {new Date().getFullYear()} Nhà Hàng Lạc Thái (lacthai.vn). All rights reserved.</p>
-            <p className="mt-2 sm:mt-0">
-              PWA & SPA Experience — Modern Royal Thai Gastronomy
-            </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#C9A96E]/12 py-7 text-[12px] text-[#F3EDE2]/40">
+            <p>© {new Date().getFullYear()} Nhà Hàng Lạc Thái · lacthai.vn</p>
+            <div className="flex gap-6">
+              <a href={BRAND_INFO.facebookUrl} target="_blank" rel="noreferrer" className="hover:text-[#C9A96E]">
+                Facebook
+              </a>
+              <a href={BRAND_INFO.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-[#C9A96E]">
+                Instagram
+              </a>
+            </div>
           </div>
         </div>
       </footer>
