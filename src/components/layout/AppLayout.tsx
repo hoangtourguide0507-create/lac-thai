@@ -7,6 +7,8 @@ import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { defaultReservationService } from '../../services/reservation.service';
 import { defaultAnalyticsService } from '../../services/analytics.service';
 import { OpeningHours } from '../common/OpeningHours';
+import { DoorIntro } from '../decor/DoorIntro';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 const MOBILE_NAV_LINKS = [
   { to: '/', label: 'Trang chủ', indent: false },
@@ -65,14 +67,25 @@ export const AppLayout: React.FC = () => {
   }, []);
   const { isOnline } = useNetworkStatus(handleReconnect);
 
+  useScrollReveal(pathname);
+
+  const [isScrolled, setIsScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative py-2 transition-colors duration-300 hover:text-[#C9A96E] ${
+    `nav-underline relative py-2 transition-colors duration-300 hover:text-[#C9A96E] ${
       isActive ? 'text-[#C9A96E]' : 'text-[#F3EDE2]/75'
     }`;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0F1714] text-[#F3EDE2] font-sans">
       <ScrollToTop />
+      <DoorIntro logoSrc={BRAND_ASSETS.logoFull} />
 
       {/* Offline PWA Status Banner */}
       {!isOnline && (
@@ -109,8 +122,13 @@ export const AppLayout: React.FC = () => {
       </div>
 
       {/* Header: split navigation around a centred wordmark */}
-      <header className="sticky top-0 z-40 border-b border-[#C9A96E]/15 bg-[#0F1714]/92 backdrop-blur-md">
-        <div className="mx-auto grid max-w-[1320px] grid-cols-[1fr_auto_1fr] items-center px-5 py-4 lg:px-10 lg:py-5">
+      <header
+        data-testid="site-header"
+        className={`site-header sticky top-0 z-40 border-b border-[#C9A96E]/15 bg-[#0F1714]/92 backdrop-blur-md ${
+          isScrolled ? 'is-scrolled' : ''
+        }`}
+      >
+        <div className="site-header__bar mx-auto grid max-w-[1320px] grid-cols-[1fr_auto_1fr] items-center px-5 py-4 lg:px-10 lg:py-5">
           {/* Left navigation */}
           <nav className="hidden lg:flex items-center gap-9 text-[13px] tracking-wide">
             <NavLink to="/ve-chung-toi" className={navLinkClass}>
@@ -179,7 +197,7 @@ export const AppLayout: React.FC = () => {
               alt="Lạc Thái"
               width={769}
               height={800}
-              className="h-14 w-auto lg:h-[72px]"
+              className="site-header__logo h-14 w-auto lg:h-[72px]"
             />
           </Link>
 
@@ -248,7 +266,9 @@ export const AppLayout: React.FC = () => {
 
       {/* Main Route View */}
       <main className="flex-1">
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
 
       {/* Footer */}

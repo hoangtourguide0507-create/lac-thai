@@ -7,6 +7,8 @@ import { GALLERY_IMAGES } from '../data/galleries.data';
 import { FeaturedItemCategory } from '../domain/models';
 import { ParallaxSection, ParallaxLayer } from '../components/parallax/ParallaxSection';
 import { SunburstMotif } from '../components/decor/SunburstMotif';
+import { Marquee } from '../components/decor/Marquee';
+import { BRAND_ASSETS } from '../data/brand-assets.data';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -33,6 +35,10 @@ export const HomePage: React.FC = () => {
     (img) => img.category === 'home-featured'
   );
   const lightbox = useLightbox(homeGalleryItems);
+  const ribbonDishes = [
+    ...defaultMenuService.getFeaturedItems('signature'),
+    ...defaultMenuService.getFeaturedItems('drinks'),
+  ].map((item) => item.nameVi);
 
   return (
     <div>
@@ -41,7 +47,7 @@ export const HomePage: React.FC = () => {
         backgroundImageUrl="https://lacthai.vn/www/uploads/images/Cover%20website.jpg"
         speedFactor={0.22}
         overlayClassName="bg-gradient-to-t from-[#0A100E] via-[#0A100E]/55 to-[#0A100E]/30"
-        className="flex min-h-[calc(100svh-84px)] items-end"
+        className="hero-cinematic flex min-h-[calc(100svh-84px)] items-end"
         showThaiLeaves
       >
         <div className="mx-auto w-full max-w-[1320px] px-6 pb-16 pt-40 lg:px-10 lg:pb-24">
@@ -70,8 +76,14 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
           </div>
+          <div className="absolute bottom-10 right-6 hidden flex-col items-center gap-3 lg:right-10 lg:flex" aria-hidden="true">
+            <span className="text-[11px] tracking-[0.3em] text-[#F3EDE2]/50 [writing-mode:vertical-rl]">CUỘN XUỐNG</span>
+            <span className="scroll-cue" />
+          </div>
         </div>
       </ParallaxSection>
+
+      <Marquee items={ribbonDishes} separatorSrc={BRAND_ASSETS.logoMark} />
 
       {/* 2. Philosophy & story */}
       <section className="mx-auto max-w-[1320px] px-6 py-24 lg:px-10 lg:py-36">
@@ -119,6 +131,7 @@ export const HomePage: React.FC = () => {
               src={homeGalleryItems[0].imageUrl}
               alt={homeGalleryItems[0].title}
               loading="lazy"
+              data-curtain
               className="aspect-[4/5] w-full rounded-t-full object-cover"
             />
             <div className="octa-frame relative -mt-28 ml-auto w-[58%] sm:-ml-14 lg:-ml-24">
@@ -126,6 +139,7 @@ export const HomePage: React.FC = () => {
                 src={homeGalleryItems[1].imageUrl}
                 alt={homeGalleryItems[1].title}
                 loading="lazy"
+                data-curtain
                 className="octagon aspect-[4/3] w-full object-cover"
               />
             </div>
@@ -145,6 +159,7 @@ export const HomePage: React.FC = () => {
             <p className="mx-auto mt-5 max-w-lg text-[15px] leading-[1.8] text-[#1F2622]/65">
               Chua thanh, cay nồng, mặn đậm và ngọt dịu — năm vị cân bằng trong từng món.
             </p>
+            <div className="draw-rule mx-auto mt-8 w-48" aria-hidden="true" />
 
             <div className="mt-12 inline-flex items-center gap-1 rounded-full border border-[#0F1714]/15 p-1.5">
               <button
@@ -174,7 +189,7 @@ export const HomePage: React.FC = () => {
                     src={item.imageUrl}
                     alt={item.nameVi}
                     loading="lazy"
-                    className="h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-[#C9A96E]/50 ring-offset-4 ring-offset-[#F3EDE2] sm:h-28 sm:w-28"
+                    className="plate h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-[#C9A96E]/50 ring-offset-4 ring-offset-[#F3EDE2] sm:h-28 sm:w-28"
                   />
                 )}
                 <div className="min-w-0 flex-1">
@@ -246,7 +261,7 @@ export const HomePage: React.FC = () => {
               type="button"
               data-testid="home-gallery-item"
               onClick={() => lightbox.openAt(index)}
-              className={`group relative overflow-hidden text-left ${
+              className={`frame-glow group relative overflow-hidden text-left ${
                 index === 0
                   ? 'col-span-2 aspect-[4/3] rounded-t-[999px] rounded-b-[28px] lg:row-span-2 lg:aspect-auto'
                   : 'aspect-square rounded-[28px] lg:aspect-auto'

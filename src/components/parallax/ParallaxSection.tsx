@@ -29,7 +29,7 @@ export const ParallaxSection: React.FC<ParallaxSectionProps> = ({
   return (
     <section
       data-testid={testId}
-      className={`relative overflow-hidden ${className}`}
+      className={`hero-cinematic relative overflow-hidden ${className}`}
     >
       {backgroundImageUrl && (
         <div

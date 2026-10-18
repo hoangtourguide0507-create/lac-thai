@@ -26,7 +26,7 @@ export const SunburstMotif: React.FC<SunburstMotifProps> = ({ className, style }
     fill="none"
     stroke="currentColor"
     strokeWidth="1"
-    className={['pointer-events-none', className].filter(Boolean).join(' ')}
+    className={['sunburst pointer-events-none', className].filter(Boolean).join(' ')}
     style={style}
   >
     <path d="M 150 200 A 50 50 0 0 1 250 200" vectorEffect="non-scaling-stroke" />

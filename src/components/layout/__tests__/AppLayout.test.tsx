@@ -86,4 +86,31 @@ describe('AppLayout — Header, MobileDrawer, Footer, OfflineBanner (TDD)', () =
       screen.queryByText(/Chế độ ngoại tuyến \(Offline PWA\)/i)
     ).not.toBeInTheDocument();
   });
+
+  it('tightens the header once the guest scrolls down the page', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route index element={<div>Home</div>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const header = screen.getByTestId('site-header');
+    expect(header).not.toHaveClass('is-scrolled');
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 300 });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(header).toHaveClass('is-scrolled');
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(header).not.toHaveClass('is-scrolled');
+  });
 });
