@@ -6,6 +6,7 @@ import { BRAND_ASSETS } from '../../data/brand-assets.data';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { defaultReservationService } from '../../services/reservation.service';
 import { defaultAnalyticsService } from '../../services/analytics.service';
+import { OpeningHours } from '../common/OpeningHours';
 
 const MOBILE_NAV_LINKS = [
   { to: '/', label: 'Trang chủ', indent: false },
@@ -89,7 +90,9 @@ export const AppLayout: React.FC = () => {
       {/* Slim info line */}
       <div className="hidden lg:block border-b border-[#C9A96E]/10 bg-[#0A100E] text-[12px] text-[#F3EDE2]/55">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-10 py-2.5">
-          <span>Mở cửa mỗi ngày · 10:00 – 14:00 và 17:00 – 22:00</span>
+          <Link to="/lien-he" className="transition-colors hover:text-[#C9A96E]">
+            Mở cửa tất cả các ngày trong tuần — xem giờ từng chi nhánh
+          </Link>
           <div className="flex items-center gap-8">
             {BRANCHES.map((branch) => (
               <a
@@ -309,7 +312,7 @@ export const AppLayout: React.FC = () => {
                     {branch.hotline}
                   </a>
                 </p>
-                <p className="mt-2 text-[#F3EDE2]/50">{branch.openingHours}</p>
+                <OpeningHours schedule={branch.openingSchedule} className="mt-4 text-[#F3EDE2]/75" />
                 <div className="mt-4 flex flex-wrap gap-5">
                   <Link
                     to={branch.menuRoute}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, Clock, Mail, UtensilsCrossed } from 'lucide-react';
 import { BRANCHES, BRAND_INFO } from '../data/branches.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { OpeningHours } from '../components/common/OpeningHours';
 
 export const ContactPage: React.FC = () => {
   useDocumentMeta({
@@ -49,10 +50,10 @@ export const ContactPage: React.FC = () => {
                 {branch.hotline}
               </a>
             </p>
-            <p className="flex items-center gap-2.5 text-sm text-[#F3EDE2]/90">
-              <Clock className="h-4 w-4 text-[#C9A96E] shrink-0" />
-              <span>{branch.openingHours}</span>
-            </p>
+            <div className="flex items-start gap-2.5 text-sm text-[#F3EDE2]/90">
+              <Clock className="h-4 w-4 text-[#C9A96E] shrink-0 mt-0.5" />
+              <OpeningHours schedule={branch.openingSchedule} />
+            </div>
             <p className="flex items-center gap-2.5 text-sm text-[#F3EDE2]/90">
               <Mail className="h-4 w-4 text-[#C9A96E] shrink-0" />
               <span>info@lacthai.com.vn</span>

@@ -5,6 +5,7 @@ import { BRAND_INFO, BRANCHES } from '../data/branches.data';
 import { GALLERY_IMAGES } from '../data/galleries.data';
 import { ParallaxSection, ParallaxLayer } from '../components/parallax/ParallaxSection';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { OpeningHours } from '../components/common/OpeningHours';
 
 export const AboutPage: React.FC = () => {
   useDocumentMeta({
@@ -130,10 +131,10 @@ export const AboutPage: React.FC = () => {
                   <Phone className="h-4 w-4 text-[#C9A96E] shrink-0" />
                   <span>{branch.hotline}</span>
                 </p>
-                <p className="flex items-center gap-2.5 text-sm text-[#F3EDE2]/85">
-                  <Clock className="h-4 w-4 text-[#C9A96E] shrink-0" />
-                  <span>{branch.openingHours}</span>
-                </p>
+                <div className="flex items-start gap-2.5 text-sm text-[#F3EDE2]/85">
+                  <Clock className="h-4 w-4 text-[#C9A96E] shrink-0 mt-0.5" />
+                  <OpeningHours schedule={branch.openingSchedule} />
+                </div>
 
                 <ul className="space-y-1.5 pt-2 text-xs text-[#F3EDE2]/75 list-disc list-inside">
                   {branch.highlights.map((hl) => (

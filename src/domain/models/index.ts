@@ -1,5 +1,11 @@
 export type BranchId = 'mac-thi-buoi' | 'xuan-thuy';
 
+/** One line of a branch's weekly schedule, e.g. weekdays with a lunch and a dinner service. */
+export interface OpeningPeriod {
+  days: string;
+  slots: string[];
+}
+
 export interface Branch {
   id: BranchId;
   name: string;
@@ -9,7 +15,9 @@ export interface Branch {
   reservationOptionValue: string;
   hotline: string;
   hotlineTel: string;
+  /** One-line summary, for plain-text contexts. */
   openingHours: string;
+  openingSchedule: OpeningPeriod[];
   mapEmbedUrl: string;
   menuRoute: string;
   spaceRoute: string;

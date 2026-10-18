@@ -16,6 +16,7 @@ import { ReservationFormInput, ReservationRecord } from '../domain/models';
 import { defaultReservationService } from '../services/reservation.service';
 import { ParallaxSection } from '../components/parallax/ParallaxSection';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { OpeningHours } from '../components/common/OpeningHours';
 
 const QUICK_NOTE_TAGS = [
   'Phòng riêng VIP',
@@ -149,9 +150,10 @@ export const ReservationPage: React.FC = () => {
             <h2 className="font-serif text-2xl font-normal text-[#C9A96E]">
               Thông Tin Đặt Bàn
             </h2>
-            <p className="mt-1 text-xs text-[#F3EDE2]/70">
-               Khung giờ phục vụ: Trưa 10:00 – 14:00 | Tối 17:00 – 22:00
-            </p>
+            <div className="mt-3 text-xs text-[#F3EDE2]/75">
+              <p className="mb-2 text-[#C9A96E]">Giờ phục vụ tại {activeBranch.shortName}</p>
+              <OpeningHours schedule={activeBranch.openingSchedule} />
+            </div>
 
             {errorMessage && (
               <div
@@ -403,10 +405,10 @@ export const ReservationPage: React.FC = () => {
                 <Phone className="h-4 w-4 text-[#C9A96E] shrink-0" />
                 <span>Hotline Lễ tân: {activeBranch.hotline}</span>
               </p>
-              <p className="flex items-center gap-2.5 text-xs sm:text-sm text-[#F3EDE2]/85">
-                <Clock className="h-4 w-4 text-[#C9A96E] shrink-0" />
-                <span>{activeBranch.openingHours}</span>
-              </p>
+              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F3EDE2]/85">
+                <Clock className="h-4 w-4 text-[#C9A96E] shrink-0 mt-0.5" />
+                <OpeningHours schedule={activeBranch.openingSchedule} />
+              </div>
 
               <div className="overflow-hidden rounded-[24px] border border-[#C9A96E]/30 h-64">
                 <iframe
