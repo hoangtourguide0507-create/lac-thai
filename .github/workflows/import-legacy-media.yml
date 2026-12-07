@@ -1,0 +1,71 @@
+name: Import images from the old lacthai.vn site
+
+# One-off job: copies every image the new site still loads from the old
+# server (https://lacthai.vn/www/...) into public/media/ so the site keeps
+# working after the domain lacthai.vn is pointed at GitHub Pages.
+# Runs when the URL list changes, or by hand from the Actions tab.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/legacy-media-urls.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: 'import-legacy-media'
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download images
+        run: |
+          set -u
+          failed=0
+          ok=0
+          while IFS= read -r url; do
+            [ -z "$url" ] && continue
+            rel="${url#https://lacthai.vn/www/}"
+            # Store the file under its real (decoded) name, e.g. "Goi Ca Tre.jpg"
+            dest="public/media/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.unquote(sys.argv[1]))' "$rel")"
+            if [ -s "$dest" ]; then ok=$((ok+1)); continue; fi
+            mkdir -p "$(dirname "$dest")"
+            if curl -fsSL --retry 3 --retry-delay 2 --max-time 120 -A "Mozilla/5.0 (lacthai media import)" -o "$dest.part" "$url"; then
+              mv "$dest.part" "$dest"
+              ok=$((ok+1))
+            else
+              rm -f "$dest.part"
+              echo "FAILED: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+              failed=$((failed+1))
+            fi
+          done < scripts/legacy-media-urls.txt
+          echo "Downloaded or already present: $ok, failed: $failed" | tee -a "$GITHUB_STEP_SUMMARY"
+          du -sh public/media | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "FAILED_COUNT=$failed" >> "$GITHUB_ENV"
+
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/media
+          if git diff --cached --quiet; then
+            echo "No new images to commit."
+          else
+            git commit -m "Copy images from the old lacthai.vn site into public/media"
+            git push
+          fi
+
+      - name: Report failures
+        if: env.FAILED_COUNT != '0'
+        run: |
+          echo "Some images could not be downloaded; see the job summary."
+          exit 1
