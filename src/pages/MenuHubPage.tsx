@@ -6,6 +6,7 @@ import { defaultMenuService } from '../services/menu.service';
 import { FeaturedItemCategory } from '../domain/models';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { PageHero } from '../components/common/PageHero';
+import { mediaUrl } from '../data/media';
 
 const filterClass = (active: boolean) => `filter-tab ${active ? 'is-active' : ''}`;
 
@@ -28,7 +29,7 @@ export const MenuHubPage: React.FC = () => {
       <PageHero
         eyebrow="Royal Thai Cuisine"
         title="Thực Đơn Nhà Hàng Lạc Thái"
-        imageUrl="https://lacthai.vn/www/uploads/images/Goi%20Ca%20Tre.jpg"
+        imageUrl={mediaUrl('uploads/images/Goi%20Ca%20Tre.jpg')}
         intro={
           <p>
             Thưởng thức hơn 100 mỹ vị Thái Lan chính thống tại hai chi nhánh Quận 1 và Thảo Điền.

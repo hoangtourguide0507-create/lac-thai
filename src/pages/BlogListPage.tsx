@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { defaultBlogService } from '../services/blog.service';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { PageHero } from '../components/common/PageHero';
+import { mediaUrl } from '../data/media';
 
 export const BlogListPage: React.FC = () => {
   useDocumentMeta({
@@ -26,7 +27,7 @@ export const BlogListPage: React.FC = () => {
       <PageHero
         eyebrow="Thai culinary stories"
         title="Blog & Cẩm Nang Ẩm Thực Thái"
-        imageUrl="https://lacthai.vn/www/uploads/images/56.jpg"
+        imageUrl={mediaUrl('uploads/images/56.jpg')}
         intro={
           <p>
             Chuyện về nguyên liệu, văn hóa bàn tiệc xứ Chùa Vàng và các sự kiện đặc sắc tại Lạc Thái.

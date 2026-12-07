@@ -9,6 +9,7 @@ import { ParallaxSection } from '../components/parallax/ParallaxSection';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { mediaUrl } from '../data/media';
 
 const tabClass = (active: boolean) => `filter-tab ${active ? 'is-active' : ''}`;
 
@@ -36,7 +37,7 @@ export const HomePage: React.FC = () => {
     <div>
       {/* 1. Hero */}
       <ParallaxSection
-        backgroundImageUrl="https://lacthai.vn/www/uploads/images/Cover%20website.jpg"
+        backgroundImageUrl={mediaUrl('uploads/images/Cover%20website.jpg')}
         speedFactor={0.18}
         overlayClassName="bg-gradient-to-b from-[#0A100E]/70 via-[#0A100E]/45 to-[#0F1714]"
         className="flex min-h-[calc(100svh-81px)] items-center"

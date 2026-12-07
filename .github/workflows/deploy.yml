@@ -37,14 +37,17 @@ jobs:
       - name: Run TDD Test Suite & Coverage Gate (>=90%)
         run: npm run test:coverage
 
+      # Reads the site's address from Settings > Pages. Without a custom domain
+      # base_path is "/lac-thai"; once lacthai.vn is set it becomes "" (site root).
+      - name: Setup GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Typecheck & Build Production SPA & PWA for GitHub Pages
         run: |
           npx tsc -b --force
-          npx vite build --base=/lac-thai/
+          npx vite build --base="${{ steps.pages.outputs.base_path }}/"
           cp dist/index.html dist/404.html
-
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

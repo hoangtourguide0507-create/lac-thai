@@ -5,6 +5,7 @@ import { GALLERY_IMAGES } from '../data/galleries.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 import { PageHero } from '../components/common/PageHero';
+import { mediaUrl } from '../data/media';
 
 export const AboutPage: React.FC = () => {
   useDocumentMeta({
@@ -20,7 +21,7 @@ export const AboutPage: React.FC = () => {
       <PageHero
         eyebrow={BRAND_INFO.heritageBadge}
         title="Câu Chuyện Lạc Thái"
-        imageUrl="https://lacthai.vn/www/uploads/images/DSC00676(1).JPG"
+        imageUrl={mediaUrl('uploads/images/DSC00676(1).JPG')}
         intro={
           <p>
             “{BRAND_INFO.philosophyQuote}” — {BRAND_INFO.taglineVi} ({BRAND_INFO.taglineEn})

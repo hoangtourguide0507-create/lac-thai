@@ -70,6 +70,11 @@ export function generateReservationIcsCalendar(record: ReservationRecord): strin
   ].join('\r\n');
 }
 
+/** True when at least one channel actually passed the booking to the restaurant. */
+export function wasReservationDelivered(record: { deliveryReceipts?: ReservationDeliveryReceipt[] }): boolean {
+  return (record.deliveryReceipts ?? []).some((r) => r.delivered);
+}
+
 export class ReservationTransportService {
   private readonly config: ReservationTransportConfig;
 
@@ -99,11 +104,17 @@ export class ReservationTransportService {
     const receipts: ReservationDeliveryReceipt[] = [];
 
     // Channel 1: Google Sheets Webhook / JSON Dispatcher (Configured via .env)
+    // A receipt only says "delivered" when a webhook is configured and the
+    // request actually went out. Without one, the guest is told to call the
+    // hotline instead of being shown a false confirmation.
+    let webhookDelivered = false;
+    let webhookError: string | undefined;
     if (this.config.webhookUrl) {
       try {
         await fetch(this.config.webhookUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          // text/plain avoids a CORS preflight, which Google Apps Script web apps reject.
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             reservationId: record.id,
             subject: formatReservationEmailSubject(record),
@@ -115,24 +126,30 @@ export class ReservationTransportService {
             record,
           }),
         });
+        webhookDelivered = true;
       } catch {
-        // Fallback to local receipt queue if remote endpoint is unreachable in test/sandbox
+        webhookError = 'Không kết nối được tới hệ thống nhận đặt bàn.';
       }
+    } else {
+      webhookError = 'Chưa cấu hình kênh nhận đặt bàn tự động (webhook).';
     }
 
     receipts.push({
       channel: 'WEBHOOK_JSON',
-      delivered: true,
+      delivered: webhookDelivered,
       recipientLabel: `Sổ Đặt Bàn Trực Tuyến (Google Sheets - ${branchLabel})`,
       timestampIso: nowIso,
+      ...(webhookError ? { errorMessage: webhookError } : {}),
     });
 
-    // Channel 2: Restaurant & Guest Email Relay (Configured via .env)
+    // Channel 2: Restaurant & Guest Email Relay — emails are sent by the
+    // webhook backend, so they only go out when the webhook call went out.
     receipts.push({
       channel: 'EMAIL_RELAY',
-      delivered: true,
+      delivered: webhookDelivered,
       recipientLabel: `Hộp thư Lễ Tân ${branchLabel} (${branchEmail}) & Quản Lý (${this.config.managerEmail})`,
       timestampIso: nowIso,
+      ...(webhookError ? { errorMessage: webhookError } : {}),
     });
 
     // Channel 3: Optional Legacy PHP /dat-ban FormData POST

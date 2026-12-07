@@ -1,4 +1,5 @@
 import { GalleryImage } from '../domain/models';
+import { mediaUrl } from './media';
 
 export const GALLERY_IMAGES: GalleryImage[] = [
   // 6 Home Featured Gallery Images
@@ -7,8 +8,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     category: 'home-featured',
     title: 'Cá Chẽm Chiên Sốt Xoài',
     caption: 'Cá chẽm tươi chiên giòn vàng rụm rưới sốt gỏi xoài xanh chua cay đậm đà.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg',
+    imageUrl: mediaUrl('uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg'),
     aspectRatio: '4:3',
   },
   {
@@ -16,8 +17,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     category: 'home-featured',
     title: 'Gỏi Đu Đủ Tôm Khô Ba Khía (Som Tam)',
     caption: 'Món gỏi trứ danh xứ Chùa Vàng giã tay cùng tôm khô và nước sốt me thốt nốt.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/56.jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/56.jpg',
+    imageUrl: mediaUrl('uploads/images/56.jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/56.jpg'),
     aspectRatio: '4:3',
   },
   {
@@ -25,8 +26,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     category: 'home-featured',
     title: 'Gà Cuộn Lá Dứa Nướng Thơm',
     caption: 'Thịt gà ướp gia vị thảo mộc Thái cuộn trong lá dứa tươi chiên vàng thơm lừng.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Cuon%20La%20Dua.jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Cuon%20La%20Dua.jpg',
+    imageUrl: mediaUrl('uploads/images/Ca%20Cuon%20La%20Dua.jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/Ca%20Cuon%20La%20Dua.jpg'),
     aspectRatio: '4:3',
   },
   {
@@ -34,8 +35,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     category: 'home-featured',
     title: 'Cà Ri Xanh Tôm Càng',
     caption: 'Cà ri xanh nấu cốt dừa tươi, cà pháo Thái, lá quế và tôm tươi ngọt thịt.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg',
+    imageUrl: mediaUrl('uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg'),
     aspectRatio: '4:3',
   },
   {
@@ -43,8 +44,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     category: 'home-featured',
     title: 'Gỏi Cá Trê Chiên Xù (Yam Plaa Dook Foo)',
     caption: 'Tuyệt phẩm Signature suốt hơn 25 năm tại nhà hàng Lạc Thái.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Goi%20Ca%20Tre.jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Goi%20Ca%20Tre.jpg',
+    imageUrl: mediaUrl('uploads/images/Goi%20Ca%20Tre.jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/Goi%20Ca%20Tre.jpg'),
     aspectRatio: '4:3',
   },
   {
@@ -52,8 +53,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     category: 'home-featured',
     title: 'Hủ Tiếu Xào Kiểu Thái (Pad Thai)',
     caption: 'Hương vị Pad Thai truyền thống cân bằng hoàn hảo giữa chua, cay, mặn, ngọt.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Pad%20Thai.jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Pad%20Thai.jpg',
+    imageUrl: mediaUrl('uploads/images/Pad%20Thai.jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/Pad%20Thai.jpg'),
     aspectRatio: '4:3',
   },
 
@@ -64,8 +65,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'mac-thi-buoi',
     title: 'Không gian phòng ăn chính Mạc Thị Bưởi - Quận 1',
     caption: 'Kiến trúc gỗ ấm cúng kết hợp ánh sáng vàng dịu nhẹ mang đậm hơi thở Hoàng gia Thái.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/DSC00676(1).JPG',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/DSC00676(1).JPG',
+    imageUrl: mediaUrl('uploads/images/DSC00676(1).JPG'),
+    thumbnailUrl: mediaUrl('uploads/images/DSC00676(1).JPG'),
     aspectRatio: '16:10',
   },
   {
@@ -74,8 +75,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'mac-thi-buoi',
     title: 'Góc thưởng thức ẩm thực tinh tế Quận 1',
     caption: 'Không gian riêng tư lý tưởng cho các buổi tiếp khách đối tác và hẹn hò lãng mạn.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/DSC00668(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/DSC00668(1).jpg',
+    imageUrl: mediaUrl('uploads/images/DSC00668(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/DSC00668(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -84,8 +85,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'mac-thi-buoi',
     title: 'Nghệ thuật bài trí nội thất Thái Lan',
     caption: 'Từng chi tiết tranh ảnh và điêu khắc gỗ đều được tuyển chọn tỉ mỉ.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/DSC00661(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/DSC00661(1).jpg',
+    imageUrl: mediaUrl('uploads/images/DSC00661(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/DSC00661(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -94,8 +95,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'mac-thi-buoi',
     title: 'Khu vực bàn tiệc gia đình ấm áp',
     caption: 'Nơi lưu giữ hơn 25 năm kỷ niệm của thực khách Sài Gòn tại con đường Mạc Thị Bưởi.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/image-20250331224702-1.jpeg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/image-20250331224702-1.jpeg',
+    imageUrl: mediaUrl('uploads/images/image-20250331224702-1.jpeg'),
+    thumbnailUrl: mediaUrl('uploads/images/image-20250331224702-1.jpeg'),
     aspectRatio: '16:10',
   },
   {
@@ -104,8 +105,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'mac-thi-buoi',
     title: 'Khu vực riêng tư sang trọng tại Mạc Thị Bưởi',
     caption: 'Không gian yên tĩnh, đẳng cấp phục vụ những bữa tiệc thân mật.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/image-20250331224727-2.jpeg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/image-20250331224727-2.jpeg',
+    imageUrl: mediaUrl('uploads/images/image-20250331224727-2.jpeg'),
+    thumbnailUrl: mediaUrl('uploads/images/image-20250331224727-2.jpeg'),
     aspectRatio: '16:10',
   },
 
@@ -116,8 +117,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Toàn cảnh Biệt thự Sân vườn Lạc Thái Xuân Thủy - Thảo Điền',
     caption: 'Nhà hàng Thái có không gian sân vườn nhiệt đới rộng lớn bậc nhất Thảo Điền.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7590-HDR%20copy%20(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7590-HDR%20copy%20(1).jpg',
+    imageUrl: mediaUrl('uploads/images/TOM_7590-HDR%20copy%20(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7590-HDR%20copy%20(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -126,8 +127,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Không gian tiệc cưới & sự kiện ngoài trời lung linh',
     caption: 'Sân vườn xanh mát dưới ánh đèn lồng truyền thống, hoàn hảo cho tiệc tối.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7569-HDR%20copy(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7569-HDR%20copy(1).jpg',
+    imageUrl: mediaUrl('uploads/images/TOM_7569-HDR%20copy(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7569-HDR%20copy(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -136,8 +137,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Sảnh ăn trong nhà mang phong cách Đông Dương - Thái',
     caption: 'Trần cao thoáng đãng với đèn lồng thủ công và nội thất gỗ cao cấp.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7374-HDR%20copy(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7374-HDR%20copy(1).jpg',
+    imageUrl: mediaUrl('uploads/images/TOM_7374-HDR%20copy(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7374-HDR%20copy(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -146,8 +147,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Khu vực phòng tiệc riêng biệt tại Thảo Điền',
     caption: 'Đáp ứng hoàn hảo cho tiệc công ty, sinh nhật và họp mặt gia đình.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7338-HDR%20copy(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7338-HDR%20copy(1).jpg',
+    imageUrl: mediaUrl('uploads/images/TOM_7338-HDR%20copy(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7338-HDR%20copy(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -156,8 +157,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Lối đi sân vườn xanh mướt tại 48bis Xuân Thủy',
     caption: 'Ốc đảo yên bình tách biệt khỏi sự ồn ào phố thị giữa lòng Thảo Điền.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7887-HDR%20copy(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7887-HDR%20copy(1).jpg',
+    imageUrl: mediaUrl('uploads/images/TOM_7887-HDR%20copy(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7887-HDR%20copy(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -166,8 +167,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Góc bàn ăn hướng vườn lãng mạn',
     caption: 'Tận hưởng ánh nắng tự nhiên ban ngày và làn gió mát lành về đêm.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7485-HDR%20copy(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7485-HDR%20copy(1).jpg',
+    imageUrl: mediaUrl('uploads/images/TOM_7485-HDR%20copy(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7485-HDR%20copy(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -176,8 +177,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Quầy Bar & Khu pha chế thức uống đặc trưng',
     caption: 'Nơi phục vụ các dòng Cocktail thảo mộc Thái và rượu vang tuyển chọn.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7272-HDR%20copy(1).jpg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7272-HDR%20copy(1).jpg',
+    imageUrl: mediaUrl('uploads/images/TOM_7272-HDR%20copy(1).jpg'),
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7272-HDR%20copy(1).jpg'),
     aspectRatio: '16:10',
   },
   {
@@ -186,8 +187,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Không gian bài trí bàn tiệc cao cấp Xuân Thủy',
     caption: 'Chăm chút tỉ mỉ từ khăn trải bàn, bộ chén dĩa gốm tới hoa tươi trang trí.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/image-20250512101832-1.jpeg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/image-20250512101832-1.jpeg',
+    imageUrl: mediaUrl('uploads/images/image-20250512101832-1.jpeg'),
+    thumbnailUrl: mediaUrl('uploads/images/image-20250512101832-1.jpeg'),
     aspectRatio: '16:10',
   },
   {
@@ -196,8 +197,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Khu vực tiếp đón thực khách tại Thảo Điền',
     caption: 'Đội ngũ nhân viên tận tâm, chuyên nghiệp luôn sẵn sàng chào đón quý khách.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/image-20250512101858-2.jpeg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/image-20250512101858-2.jpeg',
+    imageUrl: mediaUrl('uploads/images/image-20250512101858-2.jpeg'),
+    thumbnailUrl: mediaUrl('uploads/images/image-20250512101858-2.jpeg'),
     aspectRatio: '16:10',
   },
   {
@@ -206,8 +207,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     branchId: 'xuan-thuy',
     title: 'Trải nghiệm ẩm thực đêm tại sân vườn Lạc Thái',
     caption: 'Điểm hẹn lý tưởng cho những buổi tối sum vầy trọn vị Thái.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/image-20250512102137-1.jpeg',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/image-20250512102137-1.jpeg',
+    imageUrl: mediaUrl('uploads/images/image-20250512102137-1.jpeg'),
+    thumbnailUrl: mediaUrl('uploads/images/image-20250512102137-1.jpeg'),
     aspectRatio: '16:10',
   },
 ];

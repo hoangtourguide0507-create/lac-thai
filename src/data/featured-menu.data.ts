@@ -1,4 +1,5 @@
 import { FeaturedMenuItem } from '../domain/models';
+import { mediaUrl } from './media';
 
 export const FEATURED_MENU_ITEMS: FeaturedMenuItem[] = [
   // 6 Signature Dishes from lacthai.vn homepage
@@ -10,7 +11,7 @@ export const FEATURED_MENU_ITEMS: FeaturedMenuItem[] = [
     priceVnd: 220000,
     priceFormatted: '220.000 đ',
     description: 'Cá trê đánh bông chiên giòn rụm dùng kèm sốt gỏi xoài xanh chua cay chuẩn vị Bangkok.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Goi%20Ca%20Tre.jpg',
+    imageUrl: mediaUrl('uploads/images/Goi%20Ca%20Tre.jpg'),
     isBestSeller: true,
     isSpicy: true,
   },
@@ -22,7 +23,7 @@ export const FEATURED_MENU_ITEMS: FeaturedMenuItem[] = [
     priceVnd: 195000,
     priceFormatted: '195.000 đ',
     description: 'Món gỏi quốc hồn quốc túy Thái Lan giã tay thấm đẫm vị chua thanh của chanh, ngọt dịu đường thốt nốt.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/56.jpg',
+    imageUrl: mediaUrl('uploads/images/56.jpg'),
     isBestSeller: true,
     isSpicy: true,
   },
@@ -34,7 +35,7 @@ export const FEATURED_MENU_ITEMS: FeaturedMenuItem[] = [
     priceVnd: 250000,
     priceFormatted: '250.000 đ',
     description: 'Súp tôm chua cay nấu cùng sả, riềng non, lá chanh Thái (Kaffir Lime) và nấm rơm tươi.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg',
+    imageUrl: mediaUrl('uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg'),
     isBestSeller: true,
     isSpicy: true,
   },
@@ -46,7 +47,7 @@ export const FEATURED_MENU_ITEMS: FeaturedMenuItem[] = [
     priceVnd: 250000,
     priceFormatted: '250.000 đ',
     description: 'Sợi bánh phở Thái xào lửa lớn cùng tôm tươi, sốt me chua ngọt, đậu phộng rang và giá hẹ.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Pad%20Thai.jpg',
+    imageUrl: mediaUrl('uploads/images/Pad%20Thai.jpg'),
     isBestSeller: true,
     isSpicy: false,
   },
@@ -58,7 +59,7 @@ export const FEATURED_MENU_ITEMS: FeaturedMenuItem[] = [
     priceVnd: 250000,
     priceFormatted: '250.000 đ',
     description: 'Cơm chiên hải sản, hạt điều, nho khô và chà bông trình bày trong trái thơm chín mọng.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg',
+    imageUrl: mediaUrl('uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg'),
     isBestSeller: false,
     isSpicy: false,
   },
@@ -70,7 +71,7 @@ export const FEATURED_MENU_ITEMS: FeaturedMenuItem[] = [
     priceVnd: 95000,
     priceFormatted: '95.000 đ',
     description: 'Nếp Thái đồ dẻo thơm lá dứa, hòa quyện cốt dừa béo ngậy và xoài chín ngọt lịm.',
-    imageUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Cuon%20La%20Dua.jpg',
+    imageUrl: mediaUrl('uploads/images/Ca%20Cuon%20La%20Dua.jpg'),
     isBestSeller: true,
     isSpicy: false,
   },

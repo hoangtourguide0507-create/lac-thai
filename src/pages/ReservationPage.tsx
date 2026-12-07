@@ -3,10 +3,12 @@ import { ChevronDown } from 'lucide-react';
 import { BRANCHES } from '../data/branches.data';
 import { ReservationFormInput, ReservationRecord } from '../domain/models';
 import { defaultReservationService } from '../services/reservation.service';
+import { wasReservationDelivered } from '../services/reservation-transport.service';
 import { PageHero } from '../components/common/PageHero';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 import { getBookableTimes, groupTimesByMeal } from '../services/opening-hours.service';
+import { mediaUrl } from '../data/media';
 
 const QUICK_NOTE_TAGS = [
   'Khu vực riêng tư',
@@ -53,6 +55,10 @@ export const ReservationPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedRecord, setConfirmedRecord] =
     useState<ReservationRecord | null>(null);
+  const confirmedNeedsCall =
+    confirmedRecord !== null &&
+    confirmedRecord.status !== 'QUEUED_OFFLINE' &&
+    !wasReservationDelivered(confirmedRecord);
   const [history, setHistory] = useState<ReservationRecord[]>(() =>
     defaultReservationService.getReservationHistory()
   );
@@ -123,7 +129,7 @@ export const ReservationPage: React.FC = () => {
       <PageHero
         eyebrow="Table reservation"
         title="Đặt Bàn Trực Tuyến"
-        imageUrl="https://lacthai.vn/www/uploads/images/TOM_7590-HDR%20copy%20(1).jpg"
+        imageUrl={mediaUrl('uploads/images/TOM_7590-HDR%20copy%20(1).jpg')}
         intro={
           <p>
             Đặt chỗ trước để Nhà hàng Lạc Thái chuẩn bị không gian chu đáo nhất cho buổi tiệc của Quý khách.
@@ -420,7 +426,9 @@ export const ReservationPage: React.FC = () => {
                         <span className="text-[11px] uppercase tracking-[0.18em] text-[#F3EDE2]/50">
                           {rec.status === 'QUEUED_OFFLINE'
                             ? 'Chờ đồng bộ mạng'
-                            : 'Đã gửi Lễ tân'}
+                            : wasReservationDelivered(rec)
+                              ? 'Đã gửi Lễ tân'
+                              : 'Chưa gửi — vui lòng gọi Hotline'}
                         </span>
                       </div>
                       <p className="text-[#F3EDE2]">
@@ -447,9 +455,29 @@ export const ReservationPage: React.FC = () => {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A100E]/92 p-4 backdrop-blur-sm"
         >
           <div className="w-full max-w-lg border border-[#C9A96E]/40 bg-[#0F1714] px-8 py-12 text-center sm:px-12">
-            <span className="eyebrow">Phiếu xác nhận đặt bàn</span>
+            <span className="eyebrow">
+              {confirmedNeedsCall ? 'Thông tin đặt bàn' : 'Phiếu xác nhận đặt bàn'}
+            </span>
             <h3 className="mt-5 font-serif text-4xl text-[#F3EDE2]">{confirmedRecord.id}</h3>
             <span className="rule mx-auto mt-6" />
+
+            {confirmedNeedsCall && (
+              <p
+                data-testid="reservation-call-notice"
+                role="alert"
+                className="mt-8 border border-[#C9A96E]/50 px-5 py-4 text-left text-[14px] leading-relaxed text-[#F3EDE2]"
+              >
+                Yêu cầu của Quý khách <strong>chưa được chuyển tự động</strong> tới nhà hàng.
+                Vui lòng gọi Hotline{' '}
+                <a
+                  href={`tel:${confirmedRecord.branchHotline.replace(/\s+/g, '')}`}
+                  className="font-semibold text-[#C9A96E] underline"
+                >
+                  {confirmedRecord.branchHotline}
+                </a>{' '}
+                để Lễ tân giữ bàn cho Quý khách.
+              </p>
+            )}
 
             <dl className="mt-8 border-b border-[#F3EDE2]/12 text-left">
               <div className="info-row">

@@ -6,6 +6,7 @@ import {
 } from '../domain/models';
 import { BlogService, defaultBlogService } from './blog.service';
 import { removeVietnameseTones } from './menu.service';
+import { mediaUrl } from '../data/media';
 
 export const STANDARD_BLOG_IMAGE_SPEC: StandardizedImageMeta = {
   format: 'webp',
@@ -21,7 +22,7 @@ export const STANDARD_BLOG_IMAGE_SPEC: StandardizedImageMeta = {
 };
 
 const DEFAULT_BLOG_THUMBNAIL =
-  'https://lacthai.vn/www/uploads/images/TOM_7590-HDR%20copy(1).jpg';
+  mediaUrl('uploads/images/TOM_7590-HDR%20copy(1).jpg');
 
 export function slugifyVietnamese(text: string): string {
   const withoutTones = removeVietnameseTones(text.trim());

@@ -37,9 +37,11 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,json,woff2}'],
+        // Photos and menu pages in /media are cached when first viewed, not all at install.
+        globIgnores: ['media/**'],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/lacthai\.vn\/www\/(uploads|images)\/.*/i,
+            urlPattern: ({ url }) => url.pathname.includes('/media/'),
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'lacthai-media-cache',

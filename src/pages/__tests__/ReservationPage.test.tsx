@@ -110,6 +110,11 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
 
     expect(screen.getAllByText(/#LT-\d{6}/).length).toBeGreaterThanOrEqual(1);
 
+    // No booking webhook is configured in tests, so the guest must be told to call
+    // instead of being shown a confirmation nobody at the restaurant received.
+    expect(screen.getByTestId('reservation-call-notice')).toHaveTextContent(/gọi Hotline/i);
+    expect(screen.getByText('Thông tin đặt bàn')).toBeInTheDocument();
+
     const downloadIcsBtn = screen.getByRole('button', {
       name: /Tải lịch hẹn \(\.ics\)/i,
     });
@@ -121,6 +126,7 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     expect(
       screen.getByText(/Lịch sử đặt bàn trên thiết bị này/i)
     ).toBeInTheDocument();
+    expect(screen.getByText(/Chưa gửi — vui lòng gọi Hotline/i)).toBeInTheDocument();
   });
 
   it('restores saved draft from sessionStorage and displays offline queued status in history', async () => {

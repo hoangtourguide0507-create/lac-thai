@@ -1,4 +1,5 @@
 import { BlogPost } from '../domain/models';
+import { mediaUrl } from './media';
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [
   {
@@ -9,7 +10,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2026-03-27',
     excerpt:
       'Lễ hội Songkran – Tết cổ truyền của người Thái – không chỉ là những màn té nước sôi động mà còn là dịp để gia đình, bạn bè quây quần bên những mâm cơm nồng nàn hương vị xứ Chùa Vàng. Giữa lòng Sài Gòn nhộn nhịp, nếu bạn đang tìm kiếm một "tiểu Bangkok" thu nhỏ để tận hưởng trọn vẹn tinh thần Songkran, Lạc Thái chính là câu trả lời hoàn hảo nhất.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/image-20260327132619-1.jpeg',
+    thumbnailUrl: mediaUrl('uploads/images/image-20260327132619-1.jpeg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -17,7 +18,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'image',
-        imageUrl: 'https://lacthai.vn/www/uploads/images/image-20260327132619-1.jpeg',
+        imageUrl: mediaUrl('uploads/images/image-20260327132619-1.jpeg'),
         imageAlt: 'Không khí lễ hội Songkran rộn ràng tại nhà hàng Lạc Thái Sài Gòn',
       },
       {
@@ -40,7 +41,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2025-10-06',
     excerpt:
       'Lạc Thái nổi bật với hai khu vực chính: không gian trong nhà tinh tế và sân vườn xanh tươi, lý tưởng cho tiệc cưới ngoài trời dưới ánh đèn lung linh. Thiết kế kết hợp truyền thống Thái Lan và hiện đại, tạo nên bầu không khí ấm cúng, riêng tư – hoàn hảo cho tiệc cưới thân mật hoặc quy mô lớn.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7569-HDR%20copy(1).jpg',
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7569-HDR%20copy(1).jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -48,7 +49,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'image',
-        imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7569-HDR%20copy(1).jpg',
+        imageUrl: mediaUrl('uploads/images/TOM_7569-HDR%20copy(1).jpg'),
         imageAlt: 'Không gian tiệc cưới sân vườn lung linh tại Lạc Thái',
       },
       {
@@ -71,7 +72,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2025-03-31',
     excerpt:
       'Nhà hàng Lạc Thái - 48bis Xuân Thủy là địa điểm tổ chức tiệc cưới lý tưởng với không gian cao cấp, sân vườn xanh mát và phong cách ẩm thực Thái chuẩn vị. Thực đơn đa dạng, dịch vụ chuyên nghiệp và vị trí thuận tiện giúp tạo nên một ngày cưới trọn vẹn. Liên hệ ngay để đặt tiệc!',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/472713610_1180064604129028_2555607006823821743_n.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/472713610_1180064604129028_2555607006823821743_n.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -79,7 +80,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'image',
-        imageUrl: 'https://lacthai.vn/www/uploads/images/472713610_1180064604129028_2555607006823821743_n.jpg',
+        imageUrl: mediaUrl('uploads/images/472713610_1180064604129028_2555607006823821743_n.jpg'),
         imageAlt: 'Tiệc cưới cao cấp tại Lạc Thái Thảo Điền',
       },
     ],
@@ -97,7 +98,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2025-01-16',
     excerpt:
       'Khu vực Thảo Điền, đặc biệt là tuyến đường Xuân Thủy, là địa điểm quy tụ nhiều nhà hàng cao cấp và độc đáo, mang đến những trải nghiệm ẩm thực đặc sắc. Dưới đây là danh sách top 5 nhà hàng tại Xuân Thủy, Thảo Điền mà bạn nên thử qua.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7731-HDR%20copy.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7731-HDR%20copy.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -118,7 +119,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-11-19',
     excerpt:
       'Tri ân Ngày Nhà Giáo Việt Nam 20/11, Nhà hàng Lạc Thái dành tặng món tráng miệng Xôi Xoài Thái Lan trứ danh cho các bàn đặt trước đến thưởng thức ẩm thực cùng thầy cô và gia đình.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/20%20Thang%2011-01(1).png',
+    thumbnailUrl: mediaUrl('uploads/images/20%20Thang%2011-01(1).png'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -135,7 +136,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-11-11',
     excerpt:
       'Nếu bạn đang tìm kiếm một nhà hàng Thái với hương vị chuẩn Thái, thì Lạc Thái là lựa chọn hoàn hảo. Tại đây, chúng tôi mang đến những món ăn đặc trưng như Tom Yum, Pad Thai, Som Tam, và Green Curry, được chế biến từ nguyên liệu tươi ngon và công thức truyền thống.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7590-HDR%20copy(1).jpg',
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7590-HDR%20copy(1).jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -143,7 +144,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'image',
-        imageUrl: 'https://lacthai.vn/www/uploads/images/TOM_7587-HDR%20copy.jpg',
+        imageUrl: mediaUrl('uploads/images/TOM_7587-HDR%20copy.jpg'),
         imageAlt: 'Không gian sân vườn Lạc Thái Thảo Điền',
       },
       {
@@ -174,7 +175,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-09-15',
     excerpt:
       'Khám phá các gói Set Menu đa dạng tại Nhà hàng Lạc Thái được thiết kế cân bằng dinh dưỡng và trọn vẹn tứ vị Chua - Cay - Mặn - Ngọt cho nhóm từ 2 đến 10 thực khách.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Pad%20Thai.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/Pad%20Thai.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -191,7 +192,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-08-28',
     excerpt:
       'Dịch vụ tổ chức tiệc liên hoan công ty, tiệc sinh nhật và tiệc tất niên mang đậm phong cách Hoàng gia Thái Lan tại hệ thống nhà hàng Lạc Thái Quận 1 và Thảo Điền.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/TOM_7374-HDR%20copy(1).jpg',
+    thumbnailUrl: mediaUrl('uploads/images/TOM_7374-HDR%20copy(1).jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -208,7 +209,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-07-10',
     excerpt:
       'Bí quyết đồ xôi nếp Thái hạt bóng mẩy, dẻo thơm hương lá dứa quyện cùng sốt cốt dừa sánh mịn và xoài cát chín vàng ngọt lịm như tại Bangkok.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Cuon%20La%20Dua.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/Ca%20Cuon%20La%20Dua.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -225,7 +226,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-04-12',
     excerpt:
       'Tìm hiểu nguồn gốc và ý nghĩa văn hóa tốt đẹp của Lễ hội té nước Songkran – dịp lễ đón năm mới truyền thống thiêng liêng và rộn ràng nhất tại Thái Lan.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/56.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/56.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -242,7 +243,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-02-20',
     excerpt:
       'Gà cuốn lá dứa (Gai Hor Bai Toey) với lớp thịt gà mềm mọng thấm đẫm gia vị thảo mộc, bọc trong lá dứa thơm lừng dùng kèm sốt tương ngọt mè rang đặc trưng.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Cuon%20La%20Dua.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/Ca%20Cuon%20La%20Dua.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -259,7 +260,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2024-01-05',
     excerpt:
       'Hành trình kiến tạo không gian kiến trúc đậm chất nghệ thuật Đông Dương giao thoa văn hóa Thái Lan của thương hiệu nhà hàng Lạc Thái.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/DSC00676(1).JPG',
+    thumbnailUrl: mediaUrl('uploads/images/DSC00676(1).JPG'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -276,7 +277,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2023-11-18',
     excerpt:
       'Ra đời từ năm 1999, Nhà hàng Lạc Thái tự hào là một trong những nhà hàng Thái Lan đầu tiên và lâu đời bậc nhất tại Sài Gòn, giữ vững tôn chỉ "Vị Thái chuẩn cho người sành".',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Goi%20Ca%20Tre.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/Goi%20Ca%20Tre.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -293,7 +294,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2023-10-02',
     excerpt:
       'Từ Gỏi đu đủ Som Tam giòn sần sật đến Gỏi cá trê chiên xù Yam Plaa Dook Foo – khám phá thế giới gỏi Thái đầy mê hoặc tại Nhà hàng Lạc Thái.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
@@ -310,7 +311,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     publishedIso: '2023-08-15',
     excerpt:
       'Sự giao hòa tinh tế giữa vị ngọt thanh của xoài chín, độ dẻo thơm của nếp mới và vị béo ngậy của nước cốt dừa tạo nên món tráng miệng trứ danh tại Lạc Thái.',
-    thumbnailUrl: 'https://lacthai.vn/www/uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg',
+    thumbnailUrl: mediaUrl('uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg'),
     contentParagraphs: [
       {
         type: 'paragraph',
