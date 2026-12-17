@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { BRANCHES } from '../data/branches.data';
 import { defaultMenuService } from '../services/menu.service';
 import { BranchId, BranchMenuPageItem, MenuBookSection } from '../domain/models';
 import { getBranchMenuCategories } from '../data/branch-menu-categories.data';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
+import { MenuBookViewer } from '../components/common/MenuBookViewer';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export interface BranchMenuPageProps {
@@ -34,53 +35,57 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   const pagesOf = (sections: MenuBookSection[]) =>
     allPages.filter((p) => sections.includes(p.section));
 
-  // Card whose pages are open in the viewer (?muc=<id> opens it straight away).
+  // Menu book being read (?muc=<id> opens it straight away, e.g. from a Facebook post).
   const openCategory = hasCategories
     ? categories.find((c) => c.id === searchParams.get('muc'))
     : undefined;
+  const bookPages = openCategory ? pagesOf(openCategory.sections) : [];
+  const readyCategories = categories.filter((c) => pagesOf(c.sections).length > 0);
+  const nextCategory = openCategory
+    ? readyCategories[
+        (readyCategories.findIndex((c) => c.id === openCategory.id) + 1) % readyCategories.length
+      ]
+    : undefined;
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Opening a book adds a history step, so the phone's Back button closes it.
+  const openedHere = (location.state as { menuBook?: boolean } | null)?.menuBook === true;
+
+  const openBook = (id: string) => {
+    setSearchParams(
+      { muc: id },
+      { replace: openedHere, state: { menuBook: true }, preventScrollReset: true }
+    );
+  };
+
+  const closeBook = () => {
+    if (openedHere) {
+      navigate(-1);
+    } else {
+      setSearchParams({}, { replace: true, preventScrollReset: true });
+    }
+  };
 
   const [section, setSection] = useState<MenuBookSection | 'all'>('all');
-  const filteredPages: BranchMenuPageItem[] = openCategory
-    ? pagesOf(openCategory.sections)
-    : defaultMenuService.getBranchMenuPages(branchId, section);
+  const filteredPages: BranchMenuPageItem[] = defaultMenuService.getBranchMenuPages(
+    branchId,
+    section
+  );
 
   useDocumentMeta({
     title: `Thực đơn ${branch.name} (${allPages.length} trang) | Nhà hàng Lạc Thái`,
     description: `Xem chi tiết ${allPages.length} trang thực đơn món ăn và thức uống tại ${branch.name} (${branch.address}).`,
   });
 
-  const lightboxItems = filteredPages.map((p, i) => ({
+  const lightboxItems = filteredPages.map((p) => ({
     id: p.id,
     imageUrl: p.imageUrl,
-    title: openCategory
-      ? `${openCategory.title} — Trang ${i + 1}`
-      : `${branch.shortName} — Trang ${p.pageNumber}`,
+    title: `${branch.shortName} — Trang ${p.pageNumber}`,
     caption: p.title,
   }));
 
   const lightbox = useLightbox(lightboxItems);
-  const { openAt } = lightbox;
-
-  const openCategoryId = openCategory?.id;
-  const openCategoryHasPages = filteredPages.length > 0;
-  useEffect(() => {
-    if (openCategoryId && openCategoryHasPages) openAt(0);
-  }, [openCategoryId, openCategoryHasPages, openAt]);
-
-  const openBook = (id: string) => {
-    if (openCategoryId === id) {
-      openAt(0);
-      return;
-    }
-    setSearchParams({ muc: id }, { replace: true, preventScrollReset: true });
-  };
-
-  const closeViewer = () => {
-    lightbox.close();
-    if (openCategory) {
-      setSearchParams({}, { replace: true, preventScrollReset: true });
-    }
-  };
 
   return (
     <div>
@@ -209,12 +214,28 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
         </section>
       )}
 
+      {openCategory && bookPages.length > 0 && (
+        <MenuBookViewer
+          key={openCategory.id}
+          title={openCategory.title}
+          pages={bookPages}
+          onClose={closeBook}
+          nextBook={
+            nextCategory && nextCategory.id !== openCategory.id
+              ? { title: nextCategory.title, onOpen: () => openBook(nextCategory.id) }
+              : undefined
+          }
+          hotline={branch.hotline}
+          hotlineTel={branch.hotlineTel}
+        />
+      )}
+
       <LightboxModal
         isOpen={lightbox.isOpen}
         items={lightboxItems}
         currentIndex={lightbox.currentIndex}
         isZoomed={lightbox.isZoomed}
-        onClose={closeViewer}
+        onClose={lightbox.close}
         onNext={lightbox.next}
         onPrev={lightbox.prev}
         onToggleZoom={lightbox.toggleZoom}
