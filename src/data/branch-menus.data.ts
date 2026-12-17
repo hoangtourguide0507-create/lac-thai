@@ -86,14 +86,22 @@ const XUAN_THUY_LOST_ART_TITLES = [
 ];
 
 const XUAN_THUY_RAW_URLS: RawMenuEntry[] = [
-  ...Array.from({ length: 35 }, (_, idx) => {
-    const fileNum = String(idx + 2).padStart(2, '0'); // 02..36
+  // MÓN THÁI, updated on lacthai.vn 2026-12-17 (A-01..A-30 + B, files menu/xuan-thuy/mon-thai/01..31.webp)
+  ...Array.from({ length: 30 }, (_, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
     return {
-      url: mediaUrl(`uploads/images/Lac%207%20Menu%2025Jul25-${fileNum}(1).png`),
+      url: mediaUrl(`menu/xuan-thuy/mon-thai/${num}.webp`),
+      thumbnailUrl: mediaUrl(`menu/xuan-thuy/mon-thai/${num}-thumb.webp`),
       section: 'food' as const,
-      title: `Thực đơn Món ăn Xuân Thủy - Trang ${idx + 1}`,
+      title: `Thực đơn Món Thái Xuân Thủy - Trang ${idx + 1}`,
     };
   }),
+  {
+    url: mediaUrl('menu/xuan-thuy/mon-thai/31.webp'),
+    thumbnailUrl: mediaUrl('menu/xuan-thuy/mon-thai/31-thumb.webp'),
+    section: 'promo',
+    title: 'Thực đơn Thuần Chay Xuân Thủy',
+  },
   // BY THE LOST ART dinner menu, sent 2026-12-17
   ...XUAN_THUY_LOST_ART_TITLES.map((title, idx) => {
     const num = String(idx + 1).padStart(2, '0');
@@ -114,16 +122,6 @@ const XUAN_THUY_RAW_URLS: RawMenuEntry[] = [
       title: `Drink List Xuân Thủy - ${title}`,
     };
   }),
-  {
-    url: mediaUrl('uploads/images/Lac%207%20Menu%2025Jul25-37(1).png'),
-    section: 'food',
-    title: 'Thực đơn Món ăn Xuân Thủy - Trang 36',
-  },
-  {
-    url: mediaUrl('uploads/images/image-20260330213451-1.png'),
-    section: 'promo',
-    title: 'Thực đơn Đặc biệt & Ưu đãi Xuân Thủy',
-  },
 ];
 
 export const INITIAL_BRANCH_MENUS: Record<BranchId, BranchMenuPageItem[]> = {

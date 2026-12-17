@@ -37,10 +37,14 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     await user.click(card(/^Món Thái/));
     let dialog = screen.getByRole('dialog');
     expect(dialog).toHaveTextContent('Món Thái — Trang 1');
-    expect(dialog).toHaveTextContent('1 / 37');
+    expect(dialog).toHaveTextContent('1 / 31');
+    expect(screen.getByRole('img', { name: /Món Thái — Trang 1/ })).toHaveAttribute(
+      'src',
+      expect.stringMatching(/mon-thai\/01\.webp$/)
+    );
 
     await user.click(screen.getByRole('button', { name: 'Ảnh tiếp theo' }));
-    expect(screen.getByRole('dialog')).toHaveTextContent('2 / 37');
+    expect(screen.getByRole('dialog')).toHaveTextContent('2 / 31');
 
     await user.click(screen.getByRole('button', { name: 'Đóng' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
