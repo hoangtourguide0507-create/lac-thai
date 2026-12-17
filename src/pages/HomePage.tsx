@@ -1,17 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { BRAND_INFO, BRANCHES } from '../data/branches.data';
-import { defaultMenuService } from '../services/menu.service';
 import { defaultBlogService } from '../services/blog.service';
 import { GALLERY_IMAGES } from '../data/galleries.data';
-import { FeaturedItemCategory } from '../domain/models';
+import { getBranchMenuCategories } from '../data/branch-menu-categories.data';
 import { ParallaxSection } from '../components/parallax/ParallaxSection';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { mediaUrl } from '../data/media';
-
-const tabClass = (active: boolean) => `filter-tab ${active ? 'is-active' : ''}`;
 
 export const HomePage: React.FC = () => {
   useDocumentMeta({
@@ -20,9 +17,9 @@ export const HomePage: React.FC = () => {
       'Nhà hàng Lạc Thái phục vụ ẩm thực Thái Lan chính thống tại TP.HCM. Khám phá thực đơn đặc sắc và đặt bàn trực tuyến tại Quận 1 & Thảo Điền.',
   });
 
-  const [activeCategory, setActiveCategory] =
-    useState<FeaturedItemCategory>('signature');
-  const featuredItems = defaultMenuService.getFeaturedItems(activeCategory);
+  const xuanThuy = BRANCHES.find((b) => b.id === 'xuan-thuy') ?? BRANCHES[0];
+  const macThiBuoi = BRANCHES.find((b) => b.id === 'mac-thi-buoi') ?? BRANCHES[0];
+  const homeMenuBooks = getBranchMenuCategories('xuan-thuy');
   const latestPosts = defaultBlogService.getPaginatedPosts(1, 3).items;
   const homeGalleryItems = GALLERY_IMAGES.filter(
     (img) => img.category === 'home-featured'
@@ -118,66 +115,44 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Featured menu — set like a printed menu card */}
-      <section className="section bg-[#F3EDE2] text-[#1A211D]">
-        <div className="container-narrow">
-          <div className="text-center">
+      {/* 3. Menu books — the three menus of Xuân Thủy, opened straight into the reader */}
+      <section className="section bg-[#F3EDE2] text-[#1A211D]" aria-labelledby="home-menu-title">
+        <div className="container-wide">
+          <div className="mx-auto max-w-2xl text-center">
             <span className="eyebrow !text-[#8A6D3B]">Thực đơn</span>
-            <h2 className="mt-6 font-serif text-4xl text-[#0F1714] sm:text-6xl">
-              Món Ngon Đặc Sắc & Thức Uống
+            <h2
+              id="home-menu-title"
+              className="mt-6 font-serif text-4xl text-[#0F1714] [text-wrap:balance] sm:text-6xl"
+            >
+              Một Buổi Tối, Ba Cuốn Thực Đơn
             </h2>
-            <p className="mx-auto mt-6 max-w-md text-[15px] leading-[1.8] text-[#1A211D]/60">
-              Chua thanh, cay nồng, mặn đậm và ngọt dịu — năm vị cân bằng trong từng món.
+            <p className="mx-auto mt-6 max-w-lg text-[15px] leading-[1.8] text-[#1A211D]/60">
+              Bắt đầu với những món Thái chuẩn vị, nán lại cùng bữa tối của By The Lost Art
+              và khép lại bằng một ly cocktail — mỗi cuốn thực đơn mở ra một nhịp riêng của buổi
+              hẹn.
             </p>
-
-            <div className="mt-12 flex items-center justify-center gap-12 text-[#0F1714]">
-              <button
-                type="button"
-                aria-pressed={activeCategory === 'signature'}
-                onClick={() => setActiveCategory('signature')}
-                className={tabClass(activeCategory === 'signature')}
-              >
-                Món đặc sắc
-              </button>
-              <button
-                type="button"
-                aria-pressed={activeCategory === 'drinks'}
-                onClick={() => setActiveCategory('drinks')}
-                className={tabClass(activeCategory === 'drinks')}
-              >
-                Thức uống
-              </button>
-            </div>
           </div>
 
-          <ul className="mt-16 divide-y divide-[#1A211D]/10 border-y border-[#1A211D]/10">
-            {featuredItems.map((item) => (
-              <li key={item.id} className="py-8">
-                <div className="flex items-baseline gap-4">
-                  <h3 className="dish-name font-serif text-2xl text-[#0F1714]">{item.nameVi}</h3>
-                  <span aria-hidden="true" className="menu-leader hidden sm:block" />
-                  <span className="ml-auto shrink-0 text-[15px] tabular-nums text-[#0F1714] sm:ml-0">
-                    {item.priceFormatted}
-                  </span>
-                </div>
-                {item.nameEnOrThai && (
-                  <p className="mt-1 font-serif text-base italic text-[#8A6D3B]">
-                    {item.nameEnOrThai}
-                  </p>
-                )}
-                <p className="mt-3 max-w-2xl text-[14px] leading-[1.8] text-[#1A211D]/60">
-                  {item.description}
-                </p>
-              </li>
+          <div className="mt-14 grid gap-5 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-8">
+            {homeMenuBooks.map((book) => (
+              <Link
+                key={book.id}
+                to={`${xuanThuy.menuRoute}?muc=${book.id}`}
+                data-testid="home-menu-book"
+                className="menu-book-card group"
+              >
+                <img src={book.coverImageUrl} alt="" loading="lazy" className="menu-book-card__image" />
+                <span className="menu-book-card__shade" aria-hidden="true" />
+                <span className="menu-book-card__title">{book.title}</span>
+                <span className="menu-book-card__cta">{book.ctaLabel}</span>
+              </Link>
             ))}
-          </ul>
+          </div>
 
-          <div className="mt-14 flex flex-col items-center gap-6 text-[#0F1714] sm:flex-row sm:justify-center sm:gap-14">
-            <Link to="/thuc-don-lac-thai-mac-thi-buoi" className="link-line">
-              Xem 42 trang Thực đơn Quận 1
-            </Link>
-            <Link to="/thuc-don-lac-thai-xuan-thuy" className="link-line">
-              Xem 53 trang Thực đơn Thảo Điền
+          <div className="mt-12 flex flex-col items-center gap-4 text-center text-[13px] text-[#1A211D]/55 sm:flex-row sm:justify-center sm:gap-3">
+            <span>Ba thực đơn trên phục vụ tại {xuanThuy.shortName}.</span>
+            <Link to={macThiBuoi.menuRoute} className="link-line text-[#0F1714]">
+              Xem thực đơn {macThiBuoi.shortName}
             </Link>
           </div>
         </div>
