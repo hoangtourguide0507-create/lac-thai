@@ -78,6 +78,13 @@ const XUAN_THUY_DRINK_LIST_TITLES = [
   'Wine, Softdrink & Beer',
 ];
 
+/** Page order of the Xuân Thủy BY THE LOST ART menu (files menu/xuan-thuy/lost-art/01..03.webp). */
+const XUAN_THUY_LOST_ART_TITLES = [
+  'Dinner Menu · Starter',
+  'Dinner Menu · Starter (tiếp)',
+  'Dinner Menu · Main Course & Dessert',
+];
+
 const XUAN_THUY_RAW_URLS: RawMenuEntry[] = [
   ...Array.from({ length: 35 }, (_, idx) => {
     const fileNum = String(idx + 2).padStart(2, '0'); // 02..36
@@ -85,6 +92,16 @@ const XUAN_THUY_RAW_URLS: RawMenuEntry[] = [
       url: mediaUrl(`uploads/images/Lac%207%20Menu%2025Jul25-${fileNum}(1).png`),
       section: 'food' as const,
       title: `Thực đơn Món ăn Xuân Thủy - Trang ${idx + 1}`,
+    };
+  }),
+  // BY THE LOST ART dinner menu, sent 2026-12-17
+  ...XUAN_THUY_LOST_ART_TITLES.map((title, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    return {
+      url: mediaUrl(`menu/xuan-thuy/lost-art/${num}.webp`),
+      thumbnailUrl: mediaUrl(`menu/xuan-thuy/lost-art/${num}-thumb.webp`),
+      section: 'lost-art' as const,
+      title: `By The Lost Art Xuân Thủy - ${title}`,
     };
   }),
   // DRINK LIST (By The Lost Art beverage menu), sent 2026-12-17

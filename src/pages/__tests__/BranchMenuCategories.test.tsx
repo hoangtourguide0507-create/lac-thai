@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { BranchMenuPage } from '../BranchMenuPage';
 import { MenuOptimizationService } from '../../services/menu-optimization.service';
-import { MenuService } from '../../services/menu.service';
+import { MenuService, defaultMenuService } from '../../services/menu.service';
 
 const renderXuanThuy = (url = '/thuc-don-lac-thai-xuan-thuy') =>
   render(
@@ -33,7 +33,7 @@ describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards'
     expect(screen.queryByText('Thức uống')).not.toBeInTheDocument();
   });
 
-  it('switches to DRINK LIST and to the coming-soon BY THE LOST ART card', async () => {
+  it('switches to DRINK LIST and to BY THE LOST ART', async () => {
     const user = userEvent.setup();
     const scrollSpy = vi.fn();
     Element.prototype.scrollIntoView = scrollSpy;
@@ -48,12 +48,36 @@ describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards'
     expect(scrollSpy).toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: /By The Lost Art Xem thực đơn/i }));
-    expect(screen.queryAllByTestId('menu-page-card')).toHaveLength(0);
-    expect(screen.getByText('Sắp ra mắt')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Gọi 0909 89 80 64/i })).toHaveAttribute(
-      'href',
-      'tel:0909898064'
+    const lostArtPages = screen.getAllByTestId('menu-page-card');
+    expect(lostArtPages).toHaveLength(3);
+    expect(within(lostArtPages[0]).getByRole('img')).toHaveAttribute(
+      'src',
+      expect.stringMatching(/lost-art\/01-thumb\.webp$/)
     );
+    expect(within(lostArtPages[0]).getByText('Lost Art')).toBeInTheDocument();
+  });
+
+  it('shows a coming-soon note with the hotline while a card has no pages', async () => {
+    const user = userEvent.setup();
+    const saved = defaultMenuService.getBranchMenuPages('xuan-thuy', 'all');
+    const version = defaultMenuService.getMenuVersion('xuan-thuy');
+    defaultMenuService.setBranchMenuPages(
+      'xuan-thuy',
+      saved.filter((p) => p.section !== 'lost-art'),
+      version
+    );
+    try {
+      renderXuanThuy();
+      await user.click(screen.getByRole('button', { name: /By The Lost Art Xem thực đơn/i }));
+      expect(screen.queryAllByTestId('menu-page-card')).toHaveLength(0);
+      expect(screen.getByText('Sắp ra mắt')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /Gọi 0909 89 80 64/i })).toHaveAttribute(
+        'href',
+        'tel:0909898064'
+      );
+    } finally {
+      defaultMenuService.setBranchMenuPages('xuan-thuy', saved, version);
+    }
   });
 
   it('opens the card named in ?muc= and the lightbox titles use the card name', async () => {
@@ -91,12 +115,13 @@ describe('MenuOptimizationService — lost-art section', () => {
     expect(optimizer.inferMenuSection('/media/lost-art-01.png')).toBe('lost-art');
 
     const before = menu.getBranchMenuPages('xuan-thuy', 'all').length;
+    const lostArtBefore = menu.getBranchMenuPages('xuan-thuy', 'lost-art').length;
     const result = optimizer.replaceBranchMenu(
       'xuan-thuy',
       [{ sourceUrlOrPath: '/media/la-01.png' }, { sourceUrlOrPath: '/media/la-02.png' }],
       { mode: 'section', targetSection: 'lost-art' }
     );
-    expect(result.totalPages).toBe(before + 2);
+    expect(result.totalPages).toBe(before - lostArtBefore + 2);
     const lostArt = result.pages.filter((p) => p.section === 'lost-art');
     expect(lostArt).toHaveLength(2);
     expect(lostArt[0].title).toMatch(/By The Lost Art Xuân Thủy/);
