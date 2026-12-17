@@ -308,8 +308,15 @@
       border-radius: 32px;
     }
   }
-  .menu-book-card:hover {
+  .menu-book-card:hover:not(:disabled) {
     transform: translateY(-4px);
+  }
+  .menu-book-card:disabled {
+    cursor: default;
+  }
+  .menu-book-card:disabled .menu-book-card__cta {
+    background: color-mix(in srgb, var(--color-ivory) 18%, transparent);
+    color: var(--color-ivory);
   }
   .menu-book-card.is-active {
     outline: 2px solid var(--color-gold);
@@ -378,7 +385,7 @@
       min-height: 52px;
     }
   }
-  .menu-book-card:hover .menu-book-card__cta {
+  .menu-book-card:hover:not(:disabled) .menu-book-card__cta {
     background: var(--color-ivory);
   }
 

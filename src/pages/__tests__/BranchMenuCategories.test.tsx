@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { BranchMenuPage } from '../BranchMenuPage';
@@ -13,8 +13,10 @@ const renderXuanThuy = (url = '/thuc-don-lac-thai-xuan-thuy') =>
     </MemoryRouter>
   );
 
-describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards', () => {
-  it('shows three menu cards in order and opens MÓN THÁI by default', () => {
+const card = (name: RegExp) => screen.getByRole('button', { name });
+
+describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST ART / DRINK LIST', () => {
+  it('shows just the three cards, no page grid and no section heading', () => {
     renderXuanThuy();
 
     const cards = screen.getAllByTestId('menu-category-card');
@@ -23,42 +25,70 @@ describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards'
       'By The Lost ArtXem thực đơn',
       'Drink ListXem thực đơn',
     ]);
-    expect(cards[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('heading', { level: 2, name: /Món Thái/i })).toBeInTheDocument();
-
-    // 36 food pages + 1 vegetarian promo page, no drink pages
-    const pages = screen.getAllByTestId('menu-page-card');
-    expect(pages).toHaveLength(37);
-    expect(within(pages[0]).getByText('Trang 1')).toBeInTheDocument();
-    expect(screen.queryByText('Thức uống')).not.toBeInTheDocument();
+    expect(screen.queryAllByTestId('menu-page-card')).toHaveLength(0);
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('switches to DRINK LIST and to BY THE LOST ART', async () => {
+  it('opens each card as a page-by-page viewer and closes it again', async () => {
     const user = userEvent.setup();
-    const scrollSpy = vi.fn();
-    Element.prototype.scrollIntoView = scrollSpy;
     renderXuanThuy();
 
-    await user.click(screen.getByRole('button', { name: /Drink List Xem thực đơn/i }));
-    expect(screen.getByRole('button', { name: /Drink List Xem thực đơn/i })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(11);
-    expect(scrollSpy).toHaveBeenCalled();
+    await user.click(card(/^Món Thái/));
+    let dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('Món Thái — Trang 1');
+    expect(dialog).toHaveTextContent('1 / 37');
 
-    await user.click(screen.getByRole('button', { name: /By The Lost Art Xem thực đơn/i }));
-    const lostArtPages = screen.getAllByTestId('menu-page-card');
-    expect(lostArtPages).toHaveLength(3);
-    expect(within(lostArtPages[0]).getByRole('img')).toHaveAttribute(
+    await user.click(screen.getByRole('button', { name: 'Ảnh tiếp theo' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent('2 / 37');
+
+    await user.click(screen.getByRole('button', { name: 'Đóng' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.click(card(/^By The Lost Art/));
+    dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('By The Lost Art — Trang 1');
+    expect(dialog).toHaveTextContent('1 / 3');
+    expect(screen.getByRole('img', { name: /By The Lost Art — Trang 1/ })).toHaveAttribute(
       'src',
-      expect.stringMatching(/lost-art\/01-thumb\.webp$/)
+      expect.stringMatching(/lost-art\/01\.webp$/)
     );
-    expect(within(lostArtPages[0]).getByText('Lost Art')).toBeInTheDocument();
+
+    // Escape closes; the same card opens again
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await user.click(card(/^By The Lost Art/));
+    expect(screen.getByRole('dialog')).toHaveTextContent('1 / 3');
+    await user.click(screen.getByRole('button', { name: 'Đóng' }));
+
+    await user.click(card(/^Drink List/));
+    expect(screen.getByRole('dialog')).toHaveTextContent('1 / 11');
   });
 
-  it('shows a coming-soon note with the hotline while a card has no pages', async () => {
-    const user = userEvent.setup();
+  it('turns pages with a swipe on phones', async () => {
+    renderXuanThuy('/thuc-don-lac-thai-xuan-thuy?muc=drink-list');
+    const stage = screen.getByTestId('lightbox-stage');
+
+    fireEvent.touchStart(stage, { touches: [{ clientX: 300 }] });
+    fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 150 }] });
+    expect(screen.getByRole('dialog')).toHaveTextContent('2 / 11');
+
+    fireEvent.touchStart(stage, { touches: [{ clientX: 150 }] });
+    fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 300 }] });
+    expect(screen.getByRole('dialog')).toHaveTextContent('1 / 11');
+
+    // a short movement is not a swipe
+    fireEvent.touchStart(stage, { touches: [{ clientX: 150 }] });
+    fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 170 }] });
+    expect(screen.getByRole('dialog')).toHaveTextContent('1 / 11');
+  });
+
+  it('opens the card named in ?muc= straight away (for links in posts)', () => {
+    renderXuanThuy('/thuc-don-lac-thai-xuan-thuy?muc=lost-art');
+    expect(screen.getByRole('dialog')).toHaveTextContent('By The Lost Art — Trang 1');
+  });
+
+  it('marks a card with no pages yet as coming soon and keeps it closed', () => {
     const saved = defaultMenuService.getBranchMenuPages('xuan-thuy', 'all');
     const version = defaultMenuService.getMenuVersion('xuan-thuy');
     defaultMenuService.setBranchMenuPages(
@@ -68,36 +98,15 @@ describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards'
     );
     try {
       renderXuanThuy();
-      await user.click(screen.getByRole('button', { name: /By The Lost Art Xem thực đơn/i }));
-      expect(screen.queryAllByTestId('menu-page-card')).toHaveLength(0);
-      expect(screen.getByText('Sắp ra mắt')).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /Gọi 0909 89 80 64/i })).toHaveAttribute(
-        'href',
-        'tel:0909898064'
-      );
+      const lostArt = card(/^By The Lost Art/);
+      expect(lostArt).toHaveTextContent('Sắp ra mắt');
+      expect(lostArt).toBeDisabled();
     } finally {
       defaultMenuService.setBranchMenuPages('xuan-thuy', saved, version);
     }
   });
 
-  it('opens the card named in ?muc= and the lightbox titles use the card name', async () => {
-    const user = userEvent.setup();
-    renderXuanThuy('/thuc-don-lac-thai-xuan-thuy?muc=drink-list');
-
-    expect(screen.getByRole('button', { name: /Drink List Xem thực đơn/i })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-    const firstPage = screen.getAllByTestId('menu-page-card')[0];
-    expect(within(firstPage).getByRole('img')).toHaveAttribute(
-      'src',
-      expect.stringMatching(/drink-list\/01-thumb\.webp$/)
-    );
-    await user.click(firstPage);
-    expect(screen.getByRole('dialog')).toHaveTextContent(/Drink List — Trang 1/i);
-  });
-
-  it('keeps the plain filter (no cards) for Mạc Thị Bưởi', () => {
+  it('keeps the plain page grid with filters for Mạc Thị Bưởi', () => {
     render(
       <MemoryRouter>
         <BranchMenuPage branchId="mac-thi-buoi" />
@@ -105,6 +114,7 @@ describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards'
     );
     expect(screen.queryAllByTestId('menu-category-card')).toHaveLength(0);
     expect(screen.getByRole('button', { name: /Món ăn chính/i })).toBeInTheDocument();
+    expect(screen.getAllByTestId('menu-page-card').length).toBe(42);
   });
 });
 

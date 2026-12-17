@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BRANCHES } from '../data/branches.data';
 import { defaultMenuService } from '../services/menu.service';
@@ -31,23 +31,18 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   const categories = getBranchMenuCategories(branchId);
   const hasCategories = categories.length > 0;
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeCategory = hasCategories
-    ? (categories.find((c) => c.id === searchParams.get('muc')) ?? categories[0])
+  const pagesOf = (sections: MenuBookSection[]) =>
+    allPages.filter((p) => sections.includes(p.section));
+
+  // Card whose pages are open in the viewer (?muc=<id> opens it straight away).
+  const openCategory = hasCategories
+    ? categories.find((c) => c.id === searchParams.get('muc'))
     : undefined;
-  const gridRef = useRef<HTMLDivElement>(null);
 
   const [section, setSection] = useState<MenuBookSection | 'all'>('all');
-  const filteredPages: BranchMenuPageItem[] = activeCategory
-    ? allPages.filter((p) => activeCategory.sections.includes(p.section))
+  const filteredPages: BranchMenuPageItem[] = openCategory
+    ? pagesOf(openCategory.sections)
     : defaultMenuService.getBranchMenuPages(branchId, section);
-
-  const chooseCategory = (id: string) => {
-    setSearchParams({ muc: id }, { replace: true, preventScrollReset: true });
-    gridRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-  };
-
-  const pageLabel = (page: BranchMenuPageItem, index: number) =>
-    activeCategory ? index + 1 : page.pageNumber;
 
   useDocumentMeta({
     title: `Thực đơn ${branch.name} (${allPages.length} trang) | Nhà hàng Lạc Thái`,
@@ -57,13 +52,35 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   const lightboxItems = filteredPages.map((p, i) => ({
     id: p.id,
     imageUrl: p.imageUrl,
-    title: activeCategory
-      ? `${activeCategory.title} — Trang ${i + 1}`
+    title: openCategory
+      ? `${openCategory.title} — Trang ${i + 1}`
       : `${branch.shortName} — Trang ${p.pageNumber}`,
     caption: p.title,
   }));
 
   const lightbox = useLightbox(lightboxItems);
+  const { openAt } = lightbox;
+
+  const openCategoryId = openCategory?.id;
+  const openCategoryHasPages = filteredPages.length > 0;
+  useEffect(() => {
+    if (openCategoryId && openCategoryHasPages) openAt(0);
+  }, [openCategoryId, openCategoryHasPages, openAt]);
+
+  const openBook = (id: string) => {
+    if (openCategoryId === id) {
+      openAt(0);
+      return;
+    }
+    setSearchParams({ muc: id }, { replace: true, preventScrollReset: true });
+  };
+
+  const closeViewer = () => {
+    lightbox.close();
+    if (openCategory) {
+      setSearchParams({}, { replace: true, preventScrollReset: true });
+    }
+  };
 
   return (
     <div>
@@ -100,55 +117,42 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
         </div>
       </section>
 
-      {activeCategory && (
-        <section className="section !pb-0 !pt-14" aria-label="Chọn thực đơn">
+      {hasCategories ? (
+        <section className="section !pt-14" aria-label="Chọn thực đơn">
           <div className="container-wide">
             <div className="grid gap-5 md:grid-cols-3 md:gap-6 lg:gap-8">
               {categories.map((cat) => {
-                const isActive = cat.id === activeCategory.id;
+                const pageCount = pagesOf(cat.sections).length;
+                const ready = pageCount > 0;
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     data-testid="menu-category-card"
-                    aria-pressed={isActive}
-                    onClick={() => chooseCategory(cat.id)}
-                    className={`menu-book-card group ${isActive ? 'is-active' : ''}`}
+                    disabled={!ready}
+                    onClick={() => openBook(cat.id)}
+                    className="menu-book-card group"
                   >
                     <img
                       src={cat.coverImageUrl}
-                      alt={cat.coverAlt}
+                      alt=""
                       loading="lazy"
                       className="menu-book-card__image"
                     />
                     <span className="menu-book-card__shade" aria-hidden="true" />
                     <span className="menu-book-card__title">{cat.title}</span>
-                    <span className="menu-book-card__cta">{cat.ctaLabel}</span>
+                    <span className="menu-book-card__cta">
+                      {ready ? cat.ctaLabel : 'Sắp ra mắt'}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
         </section>
-      )}
-
-      <section className="section !pt-14">
-        <div ref={gridRef} className="container-wide scroll-mt-32">
-          {activeCategory ? (
-            <div className="flex flex-col gap-4 border-b border-[#F3EDE2]/10 pb-8 md:flex-row md:items-end md:justify-between">
-              <div>
-                <span className="eyebrow">{branch.shortName}</span>
-                <h2 className="mt-4 font-serif text-[34px] uppercase leading-[1.1] tracking-[0.06em] text-[#F3EDE2] sm:text-[42px]">
-                  {activeCategory.title}
-                </h2>
-              </div>
-              {filteredPages.length > 0 && (
-                <p className="text-[13px] text-[#F3EDE2]/45">
-                  {filteredPages.length} trang — nhấn vào một trang để xem ảnh lớn, rõ nét.
-                </p>
-              )}
-            </div>
-          ) : (
+      ) : (
+        <section className="section !pt-14">
+          <div className="container-wide">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="flex flex-wrap gap-x-10 gap-y-3 text-[#F3EDE2]">
                 <button
@@ -177,24 +181,6 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
                 Nhấn vào một trang để xem ảnh lớn, rõ nét.
               </p>
             </div>
-          )}
-
-          {filteredPages.length === 0 ? (
-            <div className="mx-auto max-w-xl py-20 text-center">
-              <p className="font-serif text-2xl italic text-[#F3EDE2]/80">Sắp ra mắt</p>
-              <p className="mt-5 text-[14px] leading-[1.8] text-[#F3EDE2]/55">
-                {activeCategory?.comingSoonNote ?? 'Thực đơn đang được cập nhật.'}
-              </p>
-              <div className="mt-9 flex flex-wrap justify-center gap-4">
-                <a href={`tel:${branch.hotlineTel}`} className="btn-line">
-                  Gọi {branch.hotline}
-                </a>
-                <Link to="/dat-ban" className="btn-gold">
-                  Đặt bàn
-                </Link>
-              </div>
-            </div>
-          ) : (
             <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14">
               {filteredPages.map((page, index) => (
                 <button
@@ -213,22 +199,22 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
                     />
                   </div>
                   <div className="mt-4 flex items-baseline justify-between text-[11px] font-semibold uppercase tracking-[0.22em]">
-                    <span className="text-[#F3EDE2]">Trang {pageLabel(page, index)}</span>
+                    <span className="text-[#F3EDE2]">Trang {page.pageNumber}</span>
                     <span className="text-[#F3EDE2]/40">{sectionLabel(page.section)}</span>
                   </div>
                 </button>
               ))}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <LightboxModal
         isOpen={lightbox.isOpen}
         items={lightboxItems}
         currentIndex={lightbox.currentIndex}
         isZoomed={lightbox.isZoomed}
-        onClose={lightbox.close}
+        onClose={closeViewer}
         onNext={lightbox.next}
         onPrev={lightbox.prev}
         onToggleZoom={lightbox.toggleZoom}

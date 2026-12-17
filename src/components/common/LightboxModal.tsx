@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 import { LightboxItem } from '../../hooks/useLightbox';
 
@@ -23,13 +24,28 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   onPrev,
   onToggleZoom,
 }) => {
+  // Swipe left / right on phones to turn the page (not while zoomed in).
+  const touchStartX = useRef<number | null>(null);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartX.current;
+    touchStartX.current = null;
+    if (start === null || isZoomed) return;
+    const dx = (e.changedTouches[0]?.clientX ?? start) - start;
+    if (dx <= -50) onNext();
+    else if (dx >= 50) onPrev();
+  };
+
   if (!isOpen || items.length === 0) {
     return null;
   }
 
   const current = items[currentIndex] ?? items[0];
 
-  return (
+  // Rendered on <body> so no page section (animations, sticky header) can sit on top of it.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -45,7 +61,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="mr-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3EDE2]/50">
+          <span className="mr-3 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3EDE2]/50">
             {currentIndex + 1} / {items.length}
           </span>
           <button
@@ -71,7 +87,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </div>
       </div>
 
-      <div className="relative flex w-full max-w-6xl flex-1 items-center justify-center overflow-auto py-6">
+      <div
+        data-testid="lightbox-stage"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative flex w-full max-w-6xl flex-1 items-center justify-center overflow-auto py-6"
+      >
         <button
           type="button"
           aria-label="Ảnh trước"
@@ -99,6 +120,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           <ChevronRight className="h-8 w-8" strokeWidth={1} />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
