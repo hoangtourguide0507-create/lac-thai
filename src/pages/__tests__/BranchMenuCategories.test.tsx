@@ -55,7 +55,7 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     expect(dialog).toHaveTextContent('1 / 3');
     expect(screen.getByRole('img', { name: /By The Lost Art — Trang 1/ })).toHaveAttribute(
       'src',
-      expect.stringMatching(/lost-art\/01\.webp$/)
+      expect.stringMatching(/lost-art\/01-v2\.webp$/)
     );
 
     // Escape closes; the same card opens again

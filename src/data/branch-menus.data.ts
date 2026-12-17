@@ -78,7 +78,7 @@ const XUAN_THUY_DRINK_LIST_TITLES = [
   'Wine, Softdrink & Beer',
 ];
 
-/** Page order of the Xuân Thủy BY THE LOST ART menu (files menu/xuan-thuy/lost-art/01..03.webp). */
+/** Page order of the Xuân Thủy BY THE LOST ART menu (files menu/xuan-thuy/lost-art/01..03-v2.webp). */
 const XUAN_THUY_LOST_ART_TITLES = [
   'Dinner Menu · Starter',
   'Dinner Menu · Starter (tiếp)',
@@ -102,12 +102,12 @@ const XUAN_THUY_RAW_URLS: RawMenuEntry[] = [
     section: 'promo',
     title: 'Thực đơn Thuần Chay Xuân Thủy',
   },
-  // BY THE LOST ART dinner menu, sent 2026-12-17
+  // BY THE LOST ART dinner menu, updated 2026-12-17 (Wagyu MB5 steak)
   ...XUAN_THUY_LOST_ART_TITLES.map((title, idx) => {
     const num = String(idx + 1).padStart(2, '0');
     return {
-      url: mediaUrl(`menu/xuan-thuy/lost-art/${num}.webp`),
-      thumbnailUrl: mediaUrl(`menu/xuan-thuy/lost-art/${num}-thumb.webp`),
+      url: mediaUrl(`menu/xuan-thuy/lost-art/${num}-v2.webp`),
+      thumbnailUrl: mediaUrl(`menu/xuan-thuy/lost-art/${num}-v2-thumb.webp`),
       section: 'lost-art' as const,
       title: `By The Lost Art Xuân Thủy - ${title}`,
     };
