@@ -25,6 +25,9 @@ export class MenuOptimizationService {
       return explicitSection;
     }
     const lower = sourceUrlOrPath.toLowerCase();
+    if (lower.includes('lost-art') || lower.includes('lost%20art') || lower.includes('lostart')) {
+      return 'lost-art';
+    }
     if (
       lower.includes('drink') ||
       lower.includes('untitled') ||
@@ -72,7 +75,9 @@ export class MenuOptimizationService {
         ? 'Món ăn'
         : section === 'drinks'
           ? 'Thức uống'
-          : 'Đặc biệt & Ưu đãi';
+          : section === 'lost-art'
+            ? 'By The Lost Art'
+            : 'Đặc biệt & Ưu đãi';
 
     const item: BranchMenuPageItem = {
       id: `${branchId}-opt-page-${pageNumber}`,
@@ -117,20 +122,12 @@ export class MenuOptimizationService {
 
     if (mode === 'section' && options.targetSection) {
       const existing = this.menuService.getBranchMenuPages(branchId, 'all');
-      const foodPages =
-        options.targetSection === 'food'
+      const sectionOrder: MenuBookSection[] = ['food', 'lost-art', 'drinks', 'promo'];
+      combinedPages = sectionOrder.flatMap((sec) =>
+        sec === options.targetSection
           ? optimizedNewPages
-          : existing.filter((p) => p.section === 'food');
-      const drinkPages =
-        options.targetSection === 'drinks'
-          ? optimizedNewPages
-          : existing.filter((p) => p.section === 'drinks');
-      const promoPages =
-        options.targetSection === 'promo'
-          ? optimizedNewPages
-          : existing.filter((p) => p.section === 'promo');
-
-      combinedPages = [...foodPages, ...drinkPages, ...promoPages];
+          : existing.filter((p) => p.section === sec)
+      );
     } else {
       combinedPages = optimizedNewPages;
     }

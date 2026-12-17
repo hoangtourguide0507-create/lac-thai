@@ -42,7 +42,24 @@ export interface FeaturedMenuItem {
   isBestSeller?: boolean;
 }
 
-export type MenuBookSection = 'food' | 'drinks' | 'promo';
+export type MenuBookSection = 'food' | 'drinks' | 'promo' | 'lost-art';
+
+/**
+ * A "book" of a branch's menu shown as a photo card (e.g. MÓN THÁI, BY THE LOST ART,
+ * DRINK LIST at Xuân Thủy). Each card groups one or more page sections.
+ */
+export interface BranchMenuCategory {
+  /** Used in the address bar: ?muc=<id> */
+  id: string;
+  title: string;
+  /** Text on the card's button. */
+  ctaLabel: string;
+  coverImageUrl: string;
+  coverAlt: string;
+  sections: MenuBookSection[];
+  /** Shown while the category has no pages yet. */
+  comingSoonNote?: string;
+}
 
 export interface StandardizedImageMeta {
   format: 'webp' | 'jpeg' | 'png';
