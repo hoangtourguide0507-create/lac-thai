@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { BRAND_INFO, BRANCHES } from '../data/branches.data';
 import { defaultBlogService } from '../services/blog.service';
 import { GALLERY_IMAGES } from '../data/galleries.data';
-import { getBranchMenuCategories } from '../data/branch-menu-categories.data';
 import { ParallaxSection } from '../components/parallax/ParallaxSection';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
@@ -17,9 +16,6 @@ export const HomePage: React.FC = () => {
       'Nhà hàng Lạc Thái phục vụ ẩm thực Thái Lan chính thống tại TP.HCM. Khám phá thực đơn đặc sắc và đặt bàn trực tuyến tại Quận 1 & Thảo Điền.',
   });
 
-  const xuanThuy = BRANCHES.find((b) => b.id === 'xuan-thuy') ?? BRANCHES[0];
-  const macThiBuoi = BRANCHES.find((b) => b.id === 'mac-thi-buoi') ?? BRANCHES[0];
-  const homeMenuBooks = getBranchMenuCategories('xuan-thuy');
   const latestPosts = defaultBlogService.getPaginatedPosts(1, 3).items;
   const homeGalleryItems = GALLERY_IMAGES.filter(
     (img) => img.category === 'home-featured'
@@ -115,51 +111,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Menu books — the three menus of Xuân Thủy, opened straight into the reader */}
-      <section className="section bg-[#F3EDE2] text-[#1A211D]" aria-labelledby="home-menu-title">
-        <div className="container-wide">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow !text-[#8A6D3B]">Thực đơn</span>
-            <h2
-              id="home-menu-title"
-              className="mt-6 font-serif text-4xl text-[#0F1714] [text-wrap:balance] sm:text-6xl"
-            >
-              Một Buổi Tối, Ba Cuốn Thực Đơn
-            </h2>
-            <p className="mx-auto mt-6 max-w-lg text-[15px] leading-[1.8] text-[#1A211D]/60">
-              Bắt đầu với những món Thái chuẩn vị, nán lại cùng bữa tối của By The Lost Art
-              và khép lại bằng một ly cocktail — mỗi cuốn thực đơn mở ra một nhịp riêng của buổi
-              hẹn.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-5 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-8">
-            {homeMenuBooks.map((book) => (
-              <Link
-                key={book.id}
-                to={`${xuanThuy.menuRoute}?muc=${book.id}`}
-                data-testid="home-menu-book"
-                className="menu-book-card group"
-              >
-                <img src={book.coverImageUrl} alt="" loading="lazy" className="menu-book-card__image" />
-                <span className="menu-book-card__shade" aria-hidden="true" />
-                <span className="menu-book-card__title">{book.title}</span>
-                <span className="menu-book-card__cta">{book.ctaLabel}</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-12 flex flex-col items-center gap-4 text-center text-[13px] text-[#1A211D]/55 sm:flex-row sm:justify-center sm:gap-3">
-            <span>Ba thực đơn trên phục vụ tại {xuanThuy.shortName}.</span>
-            <Link to={macThiBuoi.menuRoute} className="link-line text-[#0F1714]">
-              Xem thực đơn {macThiBuoi.shortName}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. The two houses */}
-      <section className="section">
+      {/* 3. The two houses */}
+      <section className="section border-t border-[#F3EDE2]/8">
         <div className="container-wide">
           <div className="max-w-2xl">
             <span className="eyebrow">Không gian</span>
@@ -190,7 +143,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Gallery */}
+      {/* 4. Gallery */}
       <section className="section border-t border-[#F3EDE2]/8 bg-[#0A100E]">
         <div className="container-wide">
           <span className="eyebrow">Hình ảnh</span>
@@ -227,7 +180,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. Journal */}
+      {/* 5. Journal */}
       <section className="section">
         <div className="container-wide">
           <div className="flex items-end justify-between gap-6">

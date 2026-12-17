@@ -21,28 +21,13 @@ describe('HomePage — Hero Parallax, Brand Story, Featured Menu Tabs, Space Gal
       screen.getAllByText(/Best Thai food in Viet Nam/i).length
     ).toBeGreaterThan(0);
 
-    // The old text price list is gone…
+    // The old text price list is gone
     expect(screen.queryByText(/Món Ngon Đặc Sắc/i)).not.toBeInTheDocument();
     expect(screen.queryByText('CÁ TRÊ CHIÊN XÙ VÀ SỐT GỎI XOÀI')).not.toBeInTheDocument();
 
-    // …replaced by the three menu books, each opening the Xuân Thủy reader directly
-    expect(
-      screen.getByRole('heading', { name: 'Một Buổi Tối, Ba Cuốn Thực Đơn' })
-    ).toBeInTheDocument();
-    const books = screen.getAllByTestId('home-menu-book');
-    expect(books.map((b) => b.textContent)).toEqual([
-      'Món TháiXem thực đơn',
-      'By The Lost ArtXem thực đơn',
-      'Drink ListXem thực đơn',
-    ]);
-    expect(books.map((b) => b.getAttribute('href'))).toEqual([
-      '/thuc-don-lac-thai-xuan-thuy?muc=mon-thai',
-      '/thuc-don-lac-thai-xuan-thuy?muc=lost-art',
-      '/thuc-don-lac-thai-xuan-thuy?muc=drink-list',
-    ]);
-    expect(
-      screen.getByRole('link', { name: 'Xem thực đơn Mạc Thị Bưởi (Quận 1)' })
-    ).toHaveAttribute('href', '/thuc-don-lac-thai-mac-thi-buoi');
+    // The menu cards live only on the Xuân Thủy menu page, not on the homepage
+    expect(screen.queryAllByTestId('menu-category-card')).toHaveLength(0);
+    expect(screen.queryByText(/Ba Cuốn Thực Đơn/i)).not.toBeInTheDocument();
   });
 
   it('opens Lightbox when clicking a gallery photo', async () => {
