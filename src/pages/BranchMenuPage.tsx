@@ -94,7 +94,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           <div className="hero-copy flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <span className="eyebrow">
-                {allPages.length} trang thực đơn — Phiên bản {defaultMenuService.getMenuVersion(branchId)}
+                {allPages.length} trang thực đơn
               </span>
               <h1 className="mt-6 font-serif text-[44px] leading-[1.05] text-[#F3EDE2] sm:text-6xl">
                 Thực đơn {branch.name}

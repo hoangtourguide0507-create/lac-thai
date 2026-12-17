@@ -14,7 +14,7 @@ export const MenuHubPage: React.FC = () => {
   useDocumentMeta({
     title: 'Thực Đơn Nhà Hàng Lạc Thái | Mạc Thị Bưởi (Q.1) & Xuân Thủy (Thảo Điền)',
     description:
-      'Khám phá các món ăn đặc sắc và trọn bộ thực đơn chi nhánh Mạc Thị Bưởi (42 trang) & Xuân Thủy Thảo Điền (53 trang) tại Nhà hàng Lạc Thái.',
+      `Khám phá các món ăn đặc sắc và trọn bộ thực đơn chi nhánh Mạc Thị Bưởi (${defaultMenuService.getBranchMenuPages('mac-thi-buoi').length} trang) & Xuân Thủy Thảo Điền (${defaultMenuService.getBranchMenuPages('xuan-thuy').length} trang) tại Nhà hàng Lạc Thái.`,
   });
 
   const [category, setCategory] = useState<FeaturedItemCategory | undefined>(

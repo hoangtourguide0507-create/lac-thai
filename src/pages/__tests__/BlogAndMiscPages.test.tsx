@@ -103,7 +103,7 @@ describe('BlogListPage, BlogDetailPage, ContactPage, LegalPage & NotFoundPage (T
       screen.getByRole('heading', { name: /Liên Hệ & Hệ Thống Chi Nhánh/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/71\/2 Mạc Thị Bưởi, Bến Nghé, quận 1/i)
+      screen.getByText('71/1 Mạc Thị Bưởi, Phường Sài Gòn, TP.HCM (Phường Bến Nghé, Quận 1 cũ)')
     ).toBeInTheDocument();
     unmount();
 

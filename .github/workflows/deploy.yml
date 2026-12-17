@@ -48,6 +48,8 @@ jobs:
           npx tsc -b --force
           npx vite build --base="${{ steps.pages.outputs.base_path }}/"
           cp dist/index.html dist/404.html
+          # One HTML file per page (status 200 instead of 404), sitemap.xml, robots.txt
+          node scripts/postbuild-pages.mjs dist "${{ steps.pages.outputs.base_url }}"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
