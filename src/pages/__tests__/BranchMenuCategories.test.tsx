@@ -59,7 +59,7 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     expect(screen.getByTestId('book-counter')).toHaveTextContent('Trang 1 / 3');
     expect(screen.getAllByRole('img', { name: /^By The Lost Art — Trang/ })[0]).toHaveAttribute(
       'src',
-      expect.stringMatching(/lost-art\/01-v2\.webp$/)
+      expect.stringMatching(/lost-art\/01-v3\.webp$/)
     );
 
     await user.click(screen.getByRole('button', { name: /Xem tiếp: Drink List/ }));
