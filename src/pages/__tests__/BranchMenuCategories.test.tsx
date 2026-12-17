@@ -39,15 +39,15 @@ describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards'
     Element.prototype.scrollIntoView = scrollSpy;
     renderXuanThuy();
 
-    await user.click(screen.getByRole('button', { name: /Drink List/i }));
-    expect(screen.getByRole('button', { name: /Drink List/i })).toHaveAttribute(
+    await user.click(screen.getByRole('button', { name: /Drink List Xem thực đơn/i }));
+    expect(screen.getByRole('button', { name: /Drink List Xem thực đơn/i })).toHaveAttribute(
       'aria-pressed',
       'true'
     );
-    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(16);
+    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(11);
     expect(scrollSpy).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: /By The Lost Art/i }));
+    await user.click(screen.getByRole('button', { name: /By The Lost Art Xem thực đơn/i }));
     expect(screen.queryAllByTestId('menu-page-card')).toHaveLength(0);
     expect(screen.getByText('Sắp ra mắt')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Gọi 0909 89 80 64/i })).toHaveAttribute(
@@ -60,11 +60,16 @@ describe('Xuân Thủy menu — MÓN THÁI / BY THE LOST ART / DRINK LIST cards'
     const user = userEvent.setup();
     renderXuanThuy('/thuc-don-lac-thai-xuan-thuy?muc=drink-list');
 
-    expect(screen.getByRole('button', { name: /Drink List/i })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Drink List Xem thực đơn/i })).toHaveAttribute(
       'aria-pressed',
       'true'
     );
-    await user.click(screen.getAllByTestId('menu-page-card')[0]);
+    const firstPage = screen.getAllByTestId('menu-page-card')[0];
+    expect(within(firstPage).getByRole('img')).toHaveAttribute(
+      'src',
+      expect.stringMatching(/drink-list\/01-thumb\.webp$/)
+    );
+    await user.click(firstPage);
     expect(screen.getByRole('dialog')).toHaveTextContent(/Drink List — Trang 1/i);
   });
 

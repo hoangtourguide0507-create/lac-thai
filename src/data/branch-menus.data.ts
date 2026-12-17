@@ -56,7 +56,29 @@ const MAC_THI_BUOI_RAW_URLS: Array<{ url: string; section: 'food' | 'drinks' | '
   },
 ];
 
-const XUAN_THUY_RAW_URLS: Array<{ url: string; section: 'food' | 'drinks' | 'promo'; title: string }> = [
+type RawMenuEntry = {
+  url: string;
+  thumbnailUrl?: string;
+  section: 'food' | 'drinks' | 'promo' | 'lost-art';
+  title: string;
+};
+
+/** Page order of the Xuân Thủy DRINK LIST (files menu/xuan-thuy/drink-list/01..11.webp). */
+const XUAN_THUY_DRINK_LIST_TITLES = [
+  'Cocktails & Refreshments',
+  'Cocktails & Refreshments (tiếp)',
+  'Spirits Collection',
+  'Spirits Collection (tiếp)',
+  'Whisky Collection',
+  'Whisky Collection (tiếp 1)',
+  'Whisky Collection (tiếp 2)',
+  'Whisky Collection (tiếp 3)',
+  'Wine Collection',
+  'Wine Collection (tiếp)',
+  'Wine, Softdrink & Beer',
+];
+
+const XUAN_THUY_RAW_URLS: RawMenuEntry[] = [
   ...Array.from({ length: 35 }, (_, idx) => {
     const fileNum = String(idx + 2).padStart(2, '0'); // 02..36
     return {
@@ -65,13 +87,14 @@ const XUAN_THUY_RAW_URLS: Array<{ url: string; section: 'food' | 'drinks' | 'pro
       title: `Thực đơn Món ăn Xuân Thủy - Trang ${idx + 1}`,
     };
   }),
-  ...Array.from({ length: 16 }, (_, idx) => {
+  // DRINK LIST (By The Lost Art beverage menu), sent 2026-12-17
+  ...XUAN_THUY_DRINK_LIST_TITLES.map((title, idx) => {
     const num = String(idx + 1).padStart(2, '0');
-    const suffix = idx + 1 === 2 ? '(2)' : idx + 1 >= 15 ? '(1)' : '(3)';
     return {
-      url: mediaUrl(`uploads/images/Untitled-1-${num}${suffix}.png`),
+      url: mediaUrl(`menu/xuan-thuy/drink-list/${num}.webp`),
+      thumbnailUrl: mediaUrl(`menu/xuan-thuy/drink-list/${num}-thumb.webp`),
       section: 'drinks' as const,
-      title: `Thực đơn Thức uống Xuân Thủy - Trang ${idx + 1}`,
+      title: `Drink List Xuân Thủy - ${title}`,
     };
   }),
   {
@@ -104,7 +127,7 @@ export const INITIAL_BRANCH_MENUS: Record<BranchId, BranchMenuPageItem[]> = {
     section: entry.section,
     title: entry.title,
     imageUrl: entry.url,
-    thumbnailUrl: entry.url,
+    thumbnailUrl: entry.thumbnailUrl ?? entry.url,
     imageMeta: { ...STANDARD_MENU_IMAGE_SPEC },
   })),
 };

@@ -32,7 +32,7 @@ describe('MenuService & MenuOptimizationService — Multi-branch Menu & AI Agent
     expect(somTam[0].nameVi).toContain('GỎI ĐU ĐỦ');
   });
 
-  it('returns branch menu pages for Mac Thi Buoi (42 pages) and Xuan Thuy (53 pages) and filters by section', () => {
+  it('returns branch menu pages for Mac Thi Buoi (42 pages) and Xuan Thuy (48 pages) and filters by section', () => {
     const mtbAll = menuService.getBranchMenuPages('mac-thi-buoi', 'all');
     const mtbFood = menuService.getBranchMenuPages('mac-thi-buoi', 'food');
     const mtbDrinks = menuService.getBranchMenuPages('mac-thi-buoi', 'drinks');
@@ -44,7 +44,8 @@ describe('MenuService & MenuOptimizationService — Multi-branch Menu & AI Agent
     expect(mtbPromo).toHaveLength(1);
 
     const xtAll = menuService.getBranchMenuPages('xuan-thuy');
-    expect(xtAll).toHaveLength(53);
+    expect(xtAll).toHaveLength(48);
+    expect(menuService.getBranchMenuPages('xuan-thuy', 'drinks')).toHaveLength(11);
   });
 
   it('infers menu section automatically from file path or uses explicit section', () => {

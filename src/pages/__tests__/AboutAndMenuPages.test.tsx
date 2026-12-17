@@ -59,7 +59,7 @@ describe('AboutPage, MenuHubPage & BranchMenuPage (TDD)', () => {
     expect(screen.queryByText('XÔI XOÀI')).not.toBeInTheDocument();
   });
 
-  it('renders BranchMenuPage for Mạc Thị Bưởi (42 pages) and Xuân Thủy (53 pages) with section filter and Lightbox', async () => {
+  it('renders BranchMenuPage for Mạc Thị Bưởi (42 pages) and Xuân Thủy (48 pages) with section filter and Lightbox', async () => {
     const user = userEvent.setup();
     const { unmount } = render(
       <MemoryRouter>
@@ -99,7 +99,7 @@ describe('AboutPage, MenuHubPage & BranchMenuPage (TDD)', () => {
 
     unmount();
 
-    // Render Xuan Thuy (53 pages)
+    // Render Xuan Thuy (48 pages)
     render(
       <MemoryRouter>
         <BranchMenuPage branchId="xuan-thuy" />
@@ -110,6 +110,6 @@ describe('AboutPage, MenuHubPage & BranchMenuPage (TDD)', () => {
         name: /Thực đơn Chi nhánh Xuân Thuỷ - HCM/i,
       })
     ).toBeInTheDocument();
-    expect(screen.getByText(/53 trang thực đơn/i)).toBeInTheDocument();
+    expect(screen.getByText(/48 trang thực đơn/i)).toBeInTheDocument();
   });
 });
