@@ -125,20 +125,6 @@ export const ReservationPage: React.FC = () => {
     }
   };
 
-  const handleDownloadIcs = (record: ReservationRecord) => {
-    const blob = new Blob([record.calendarIcsContent], {
-      type: 'text/calendar;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `LacThai-${record.id.replace('#', '')}.ics`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div>
       <PageHero
@@ -541,13 +527,6 @@ export const ReservationPage: React.FC = () => {
             </dl>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <button
-                type="button"
-                onClick={() => handleDownloadIcs(confirmedRecord)}
-                className="btn-line"
-              >
-                Tải lịch hẹn (.ics)
-              </button>
               <button
                 type="button"
                 onClick={() => {

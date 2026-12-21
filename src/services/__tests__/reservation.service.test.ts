@@ -149,6 +149,24 @@ describe('ReservationTransportService & ReservationService — End-to-End Delive
     expect(reservationService.getOfflineQueue()).toHaveLength(0);
   });
 
+  it('sends the booking even when the browser wrongly reports offline', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ ok: true })));
+    const service = new ReservationService(
+      new ReservationTransportService({ webhookUrl: 'https://script.google.com/macros/s/mock/exec' }),
+      securityGuard,
+      analyticsService
+    );
+    const record = await service.submitReservation(validInput, {
+      isOnline: false,
+      referenceDate: new Date('2026-10-17T08:00:00+07:00'),
+      nowMs: 1_005_000,
+    });
+    expect(record.status).toBe('SUBMITTED_ONLINE');
+    expect(record.deliveryReceipts?.[0].delivered).toBe(true);
+    expect(service.getOfflineQueue()).toHaveLength(0);
+    vi.restoreAllMocks();
+  });
+
   it('auto-saves and restores form draft in sessionStorage', () => {
     reservationService.saveDraft({
       fullname: 'Khách Đang Nhập',
