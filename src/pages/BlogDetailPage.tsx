@@ -3,6 +3,37 @@ import { Link, useParams } from 'react-router-dom';
 import { defaultBlogService } from '../services/blog.service';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
+/**
+ * Turns `[chữ](đường-dẫn)` inside a paragraph or list item into a link.
+ * Paths starting with "/" stay inside the site; other addresses open in a new tab.
+ */
+const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const linkClass = 'text-[#C9A96E] underline decoration-[#C9A96E]/40 underline-offset-4 hover:decoration-[#C9A96E]';
+
+export const renderInlineLinks = (text: string): React.ReactNode[] => {
+  const nodes: React.ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE_LINK)) {
+    const [whole, label, href] = match;
+    const start = match.index ?? 0;
+    if (start > last) nodes.push(text.slice(last, start));
+    nodes.push(
+      href.startsWith('/') ? (
+        <Link key={start} to={href} className={linkClass}>
+          {label}
+        </Link>
+      ) : (
+        <a key={start} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {label}
+        </a>
+      )
+    );
+    last = start + whole.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+};
+
 export const BlogDetailPage: React.FC = () => {
   const { slug = '' } = useParams<{ slug: string }>();
   const post = defaultBlogService.getPostBySlug(slug);
@@ -92,13 +123,13 @@ export const BlogDetailPage: React.FC = () => {
                 <ul key={index} className="space-y-3">
                   {block.items.map((li, idx) => (
                     <li key={idx} className="border-l border-[#C9A96E]/50 pl-5">
-                      {li}
+                      {renderInlineLinks(li)}
                     </li>
                   ))}
                 </ul>
               );
             }
-            return <p key={index}>{block.text}</p>;
+            return <p key={index}>{renderInlineLinks(block.text ?? '')}</p>;
           })}
         </div>
 

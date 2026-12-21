@@ -93,6 +93,31 @@ describe('BlogListPage, BlogDetailPage, ContactPage, LegalPage & NotFoundPage (T
     expect(screen.getByText(/Không tìm thấy bài viết/i)).toBeInTheDocument();
   });
 
+  it('turns [chữ](đường-dẫn) in paragraphs and list items into links', () => {
+    const linkedPost = defaultBlogIngestionService.ingestNewBlogPost({
+      title: 'Bài viết có liên kết nội bộ Lạc Thái',
+      rawContent: [
+        { type: 'paragraph', text: 'Xem thêm [set menu tiệc](/tin-tuc/set-menu-tiec-thao-dien) nhé.' },
+        { type: 'list', items: ['Đọc [trang ngoài](https://example.com/a) để tham khảo'] },
+      ],
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/tin-tuc/${linkedPost.slug}`]}>
+        <Routes>
+          <Route path="/tin-tuc/:slug" element={<BlogDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const internal = screen.getByRole('link', { name: 'set menu tiệc' });
+    expect(internal).toHaveAttribute('href', '/tin-tuc/set-menu-tiec-thao-dien');
+    const external = screen.getByRole('link', { name: 'trang ngoài' });
+    expect(external).toHaveAttribute('href', 'https://example.com/a');
+    expect(external).toHaveAttribute('target', '_blank');
+    expect(internal.closest('p')).toHaveTextContent('Xem thêm set menu tiệc nhé.');
+  });
+
   it('renders ContactPage (/lien-he), LegalPage (/chinh-sach & /quy-dinh), and NotFoundPage', () => {
     const { unmount } = render(
       <MemoryRouter>
