@@ -1,8 +1,8 @@
 {
   "googleSheet": {
     "sheetName": "Sổ Đặt Bàn Lạc Thái",
-    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/THAY_ID_GOOGLE_SHEET_TAI_DAY/edit",
-    "webhookUrl": ""
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1s4JjbO-lJDSE5Fg2XFBWcNKlWcXdIcNFBcOKthttlv4/edit",
+    "webhookUrl": "https://script.google.com/macros/s/AKfycbxpEvScWdu6frHqhIvdgowB4_IHJllxDcoGRUFEnlEswCvjOVmrcO-cBf-P4tTFtCkCRw/exec"
   },
   "emails": {
     "generalManager": "marketinglacthai@gmail.com",

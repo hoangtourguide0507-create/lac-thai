@@ -17,6 +17,8 @@ var NHAN_DON = 'marketinglacthai@gmail.com';
 
 /** Gửi email xác nhận cho khách khi khách có nhập email. */
 var GUI_XAC_NHAN_CHO_KHACH = false;
+// ID Google Sheet lưu đơn. Để trống nếu script được tạo từ trong Sheet (Tiện ích mở rộng → Apps Script).
+var SHEET_ID = '1s4JjbO-lJDSE5Fg2XFBWcNKlWcXdIcNFBcOKthttlv4';
 
 var COT = ['Thời gian nhận', 'Mã đơn', 'Chi nhánh', 'Họ tên', 'Điện thoại', 'Email', 'Ngày', 'Giờ', 'Số khách', 'Ghi chú'];
 
@@ -38,7 +40,7 @@ function doPost(e) {
     };
     if (!don.hoTen || !don.dienThoai) return ketQua({ ok: false, error: 'Thiếu họ tên hoặc số điện thoại' });
 
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var sheet = (SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet()).getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(COT);
     sheet.appendRow([new Date(), don.id, don.chiNhanh, don.hoTen, "'" + don.dienThoai, don.email, ngayVN(don.ngay), don.gio, don.soKhach, don.ghiChu]);
 
