@@ -148,16 +148,16 @@ export const ReservationPage: React.FC = () => {
         intro={<p>{page.heroIntro}</p>}
       />
 
-      <section className="section">
+      <section className="section surface-light">
         <div className="container-wide grid grid-cols-1 gap-20 lg:grid-cols-12 lg:gap-12">
           {/* Booking Form */}
           <div className="lg:col-span-7">
             <span className="eyebrow">{page.formEyebrow}</span>
-            <h2 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
+            <h2 className="mt-6 font-serif text-4xl text-[#1A211D] sm:text-5xl">
               {page.formTitle}
             </h2>
-            <div className="mt-8 border-l border-[#C9A96E]/50 pl-5 text-[13px] text-[#F3EDE2]/70">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A96E]">
+            <div className="mt-8 border-l border-[#8A6D3B]/50 pl-5 text-[13px] text-[#1A211D]/70">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A6D3B]">
                 Giờ phục vụ tại {activeBranch.shortName}
               </p>
               <OpeningHours schedule={activeBranch.openingSchedule} />
@@ -166,7 +166,7 @@ export const ReservationPage: React.FC = () => {
             {errorMessage && (
               <div
                 role="alert"
-                className="mt-10 border-l-2 border-[#C25B4A] bg-[#C25B4A]/10 px-5 py-4 text-[14px] text-[#F3EDE2]"
+                className="mt-10 border-l-2 border-[#C25B4A] bg-[#C25B4A]/10 px-5 py-4 text-[14px] text-[#1A211D]"
               >
                 {errorMessage}
               </div>
@@ -273,7 +273,7 @@ export const ReservationPage: React.FC = () => {
                     </select>
                     <ChevronDown
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F3EDE2]/50"
+                      className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1A211D]/50"
                     />
                   </div>
                 </div>
@@ -292,7 +292,7 @@ export const ReservationPage: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, date: e.target.value })
                     }
-                    className="field [color-scheme:dark]"
+                    className="field [color-scheme:light]"
                   />
                 </div>
 
@@ -327,7 +327,7 @@ export const ReservationPage: React.FC = () => {
                     </select>
                     <ChevronDown
                       aria-hidden="true"
-                      className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F3EDE2]/50"
+                      className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1A211D]/50"
                     />
                   </div>
                 </div>
@@ -365,7 +365,7 @@ export const ReservationPage: React.FC = () => {
                       key={tag}
                       type="button"
                       onClick={() => handleAppendQuickNote(tag)}
-                      className="border border-[#F3EDE2]/20 px-4 py-2 text-[13px] text-[#F3EDE2]/80 transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+                      className="border border-[#1A211D]/20 px-4 py-2 text-[13px] text-[#1A211D]/80 transition hover:border-[#8A6D3B] hover:text-[#8A6D3B]"
                     >
                       + {tag}
                     </button>
@@ -394,29 +394,29 @@ export const ReservationPage: React.FC = () => {
           <aside className="space-y-16 lg:col-span-4 lg:col-start-9">
             <div>
               <span className="eyebrow">Chi nhánh đang chọn</span>
-              <h3 className="mt-6 font-serif text-3xl text-[#F3EDE2]">{activeBranch.name}</h3>
-              <dl className="mt-8 border-b border-[#F3EDE2]/12">
+              <h3 className="mt-6 font-serif text-3xl text-[#1A211D]">{activeBranch.name}</h3>
+              <dl className="mt-8 border-b border-[#1A211D]/12">
                 <div className="info-row">
                   <dt>Địa chỉ</dt>
-                  <dd className="text-[#F3EDE2]/80">{activeBranch.address}</dd>
+                  <dd className="text-[#1A211D]/80">{activeBranch.address}</dd>
                 </div>
                 <div className="info-row">
                   <dt>Lễ tân</dt>
-                  <dd className="text-[#F3EDE2]/80">Hotline Lễ tân: {activeBranch.hotline}</dd>
+                  <dd className="text-[#1A211D]/80">Hotline Lễ tân: {activeBranch.hotline}</dd>
                 </div>
                 <div className="info-row">
                   <dt>Giờ mở cửa</dt>
-                  <dd className="text-[#F3EDE2]/80">
+                  <dd className="text-[#1A211D]/80">
                     <OpeningHours schedule={activeBranch.openingSchedule} />
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-8 h-72 overflow-hidden bg-[#141E1A]">
+              <div className="mt-8 h-72 overflow-hidden bg-[#E7E0D2]">
                 <iframe
                   title={`Bản đồ ${activeBranch.name}`}
                   src={activeBranch.mapEmbedUrl}
-                  className="h-full w-full border-0 grayscale-[0.85] contrast-[1.05]"
+                  className="h-full w-full border-0 grayscale-[0.3]"
                   loading="lazy"
                 />
               </div>
@@ -426,15 +426,15 @@ export const ReservationPage: React.FC = () => {
             {history.length > 0 && (
               <div>
                 <h3 className="eyebrow">Lịch sử đặt bàn trên thiết bị này</h3>
-                <ul className="mt-6 border-b border-[#F3EDE2]/12">
+                <ul className="mt-6 border-b border-[#1A211D]/12">
                   {history.slice(0, 3).map((rec) => (
                     <li
                       key={rec.id}
-                      className="space-y-1 border-t border-[#F3EDE2]/12 py-5 text-[13px]"
+                      className="space-y-1 border-t border-[#1A211D]/12 py-5 text-[13px]"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[#C9A96E]">{rec.id}</span>
-                        <span className="text-[11px] uppercase tracking-[0.18em] text-[#F3EDE2]/50">
+                        <span className="font-semibold text-[#8A6D3B]">{rec.id}</span>
+                        <span className="text-[11px] uppercase tracking-[0.18em] text-[#1A211D]/50">
                           {rec.status === 'QUEUED_OFFLINE'
                             ? 'Chờ đồng bộ mạng'
                             : wasReservationDelivered(rec)
@@ -442,10 +442,10 @@ export const ReservationPage: React.FC = () => {
                               : 'Chưa gửi — vui lòng gọi Hotline'}
                         </span>
                       </div>
-                      <p className="text-[#F3EDE2]">
+                      <p className="text-[#1A211D]">
                         {rec.fullname} — {rec.quantity} khách
                       </p>
-                      <p className="text-[#F3EDE2]/55">
+                      <p className="text-[#1A211D]/55">
                         {rec.date} lúc {rec.time} — {rec.title}
                       </p>
                     </li>

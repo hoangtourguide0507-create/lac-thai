@@ -257,6 +257,27 @@
     border-bottom-color: var(--color-ink);
   }
 
+  /* Light (ivory) band on a dark page, e.g. the booking form: easier to read and fill in.
+     Re-points the theme colours so fields, labels, eyebrows and info rows follow. */
+  .surface-light {
+    --color-ivory: var(--color-ink);
+    --color-gold: #8a6d3b;
+    background-color: #f3ede2;
+    color: var(--color-ink);
+  }
+  .surface-light select.field option,
+  .surface-light select.field optgroup {
+    background: #f3ede2;
+    color: var(--color-ink);
+  }
+  .surface-light .btn-gold {
+    background: var(--color-lacquer);
+    color: #f3ede2;
+  }
+  .surface-light .btn-gold:hover {
+    background: #8a6d3b;
+  }
+
   /* Small definition rows: label left, value right */
   .info-row {
     display: grid;
