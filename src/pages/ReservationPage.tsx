@@ -49,7 +49,8 @@ export const ReservationPage: React.FC = () => {
       title: draft?.title ?? BRANCHES[0].reservationOptionValue,
       date: draft?.date ?? getTodayDateString(),
       time: draft?.time ?? '19:00',
-      quantity: draft?.quantity ?? 4,
+      // Left empty on purpose: the guest types the party size themselves.
+      quantity: '',
       message: draft?.message ?? '',
       honeypot: '',
       formOpenedAtMs: Date.now() - 2500,
@@ -326,13 +327,16 @@ export const ReservationPage: React.FC = () => {
                     id="quantity"
                     name="quantity"
                     type="number"
+                    inputMode="numeric"
                     min={1}
-                    max={50}
+                    max={200}
+                    required
+                    placeholder="Nhập số khách"
                     value={formData.quantity}
                     onChange={(e) =>
                       setFormData({
                         ...formData,
-                        quantity: Number(e.target.value),
+                        quantity: e.target.value,
                       })
                     }
                     className="field"

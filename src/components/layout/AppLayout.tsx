@@ -97,7 +97,7 @@ export const AppLayout: React.FC = () => {
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0F1714] text-[#F3EDE2] font-sans">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#0F1714] text-[#F3EDE2] font-sans">
       <ScrollToTop />
 
       {/* Offline PWA Status Banner */}

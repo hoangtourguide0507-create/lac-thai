@@ -92,7 +92,9 @@ export function validateReservationInput(
     typeof input.quantity === 'number'
       ? input.quantity
       : Number(input.quantity.trim());
-  if (!Number.isInteger(parsedQty) || parsedQty < 1 || parsedQty > 200) {
+  if (typeof input.quantity === 'string' && input.quantity.trim() === '') {
+    fieldErrors.quantity = 'Vui lòng nhập số lượng khách.';
+  } else if (!Number.isInteger(parsedQty) || parsedQty < 1 || parsedQty > 200) {
     fieldErrors.quantity = 'Số lượng khách phải từ 1 đến 200 người.';
   }
 
