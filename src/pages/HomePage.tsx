@@ -6,14 +6,14 @@ import { GALLERY_IMAGES } from '../data/galleries.data';
 import { ParallaxSection } from '../components/parallax/ParallaxSection';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
+import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { mediaUrl } from '../data/media';
 
 export const HomePage: React.FC = () => {
+  const page = SITE_PAGES.home;
   useDocumentMeta({
-    title: 'Nhà hàng Lạc Thái | Vị Thái Chuẩn Cho Người Sành - Ẩm Thực Thái Lan Từ 1999',
-    description:
-      'Nhà hàng Lạc Thái phục vụ ẩm thực Thái Lan chính thống tại TP.HCM. Khám phá thực đơn đặc sắc và đặt bàn trực tuyến tại Quận 1 & Thảo Điền.',
+    title: page.metaTitle,
+    description: page.metaDescription,
   });
 
   const latestPosts = defaultBlogService.getPaginatedPosts(1, 3).items;
@@ -30,7 +30,7 @@ export const HomePage: React.FC = () => {
     <div>
       {/* 1. Hero */}
       <ParallaxSection
-        backgroundImageUrl={mediaUrl('uploads/images/Cover%20website.jpg')}
+        backgroundImageUrl={page.heroImage}
         speedFactor={0.18}
         overlayClassName="bg-gradient-to-b from-[#0A100E]/70 via-[#0A100E]/45 to-[#0F1714]"
         className="flex min-h-[calc(100svh-81px)] items-center"
@@ -46,10 +46,10 @@ export const HomePage: React.FC = () => {
             </p>
             <div className="mt-12 flex w-full max-w-xs flex-col gap-4 sm:w-auto sm:max-w-none sm:flex-row">
               <Link to="/dat-ban" className="btn-gold">
-                Đặt bàn ngay
+                {page.heroPrimaryCta}
               </Link>
               <Link to="/thuc-don" className="btn-line">
-                Khám phá Thực đơn
+                {page.heroSecondaryCta}
               </Link>
             </div>
           </div>
@@ -74,12 +74,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <span className="eyebrow">Câu chuyện</span>
+            <span className="eyebrow">{page.storyEyebrow}</span>
             <p className="mt-8 font-serif text-5xl italic leading-[1.05] text-[#C9A96E] sm:text-6xl">
               {BRAND_INFO.philosophyQuote}
             </p>
             <h2 className="mt-10 font-serif text-3xl text-[#F3EDE2] sm:text-4xl">
-              Đánh thức ngũ vị Thái Lan giữa lòng Sài Gòn
+              {page.storyTitle}
             </h2>
             <div className="mt-8 space-y-5">
               {BRAND_INFO.aboutParagraphs.slice(0, 2).map((paragraph, idx) => (
@@ -90,22 +90,18 @@ export const HomePage: React.FC = () => {
             </div>
 
             <dl className="mt-12 grid grid-cols-2 gap-8 border-t border-[#F3EDE2]/12 pt-8">
-              <div>
-                <dt className="font-serif text-4xl text-[#F3EDE2]">1999</dt>
-                <dd className="mt-2 text-[13px] leading-relaxed text-[#F3EDE2]/55">
-                  Năm Lạc Thái đón những thực khách đầu tiên
-                </dd>
-              </div>
-              <div>
-                <dt className="font-serif text-4xl text-[#F3EDE2]">25+</dt>
-                <dd className="mt-2 text-[13px] leading-relaxed text-[#F3EDE2]/55">
-                  Năm danh tiếng, cùng đầu bếp Thái bản xứ — Best Thai food in Viet Nam
-                </dd>
-              </div>
+              {page.stats.map((stat) => (
+                <div key={stat.value}>
+                  <dt className="font-serif text-4xl text-[#F3EDE2]">{stat.value}</dt>
+                  <dd className="mt-2 text-[13px] leading-relaxed text-[#F3EDE2]/55">
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
             </dl>
 
             <Link to="/ve-chung-toi" className="link-line mt-12 text-[#F3EDE2]">
-              Câu chuyện Lạc Thái
+              {page.storyLinkLabel}
             </Link>
           </div>
         </div>
@@ -115,9 +111,9 @@ export const HomePage: React.FC = () => {
       <section className="section border-t border-[#F3EDE2]/8">
         <div className="container-wide">
           <div className="max-w-2xl">
-            <span className="eyebrow">Không gian</span>
+            <span className="eyebrow">{page.spacesEyebrow}</span>
             <h2 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-6xl">
-              Hai Điểm Đến Sang Trọng Tại Sài Gòn
+              {page.spacesTitle}
             </h2>
           </div>
 
@@ -135,7 +131,7 @@ export const HomePage: React.FC = () => {
                 <h3 className="mt-8 font-serif text-3xl text-[#F3EDE2]">{branch.shortName}</h3>
                 <p className="mt-3 text-[14px] text-[#F3EDE2]/55">{branch.address}</p>
                 <span className="link-line mt-6 text-[#F3EDE2] group-hover:text-[#C9A96E]">
-                  Xem không gian
+                  {page.spacesLinkLabel}
                 </span>
               </Link>
             ))}
@@ -146,9 +142,9 @@ export const HomePage: React.FC = () => {
       {/* 4. Gallery */}
       <section className="section border-t border-[#F3EDE2]/8 bg-[#0A100E]">
         <div className="container-wide">
-          <span className="eyebrow">Hình ảnh</span>
+          <span className="eyebrow">{page.galleryEyebrow}</span>
           <h2 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
-            Từ gian bếp Lạc Thái
+            {page.galleryTitle}
           </h2>
 
           <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
@@ -185,13 +181,13 @@ export const HomePage: React.FC = () => {
         <div className="container-wide">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <span className="eyebrow">Tạp chí</span>
+              <span className="eyebrow">{page.journalEyebrow}</span>
               <h2 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
-                Tin Tức & Văn Hóa Ẩm Thực Thái
+                {page.journalTitle}
               </h2>
             </div>
             <Link to="/blog" className="link-line hidden shrink-0 text-[#F3EDE2] sm:inline-block">
-              Tất cả bài viết
+              {page.journalLinkLabel}
             </Link>
           </div>
 

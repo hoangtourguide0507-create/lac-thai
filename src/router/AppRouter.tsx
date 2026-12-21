@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AppLayout } from '../components/layout/AppLayout';
 import { HomePage } from '../pages/HomePage';
@@ -13,9 +13,20 @@ import { ContactPage } from '../pages/ContactPage';
 import { LegalPage } from '../pages/LegalPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
+// The content admin is loaded only when /admin is opened, so visitors never download it.
+const AdminApp = lazy(() => import('../admin/AdminApp'));
+
 export const AppRoutes: React.FC = () => {
   return (
     <Routes>
+      <Route
+        path="admin/*"
+        element={
+          <Suspense fallback={<p style={{ padding: 32 }}>Đang tải trang quản trị…</p>}>
+            <AdminApp />
+          </Suspense>
+        }
+      />
       <Route element={<AppLayout />}>
         <Route index element={<HomePage />} />
         <Route path="ve-chung-toi" element={<AboutPage />} />

@@ -33,16 +33,25 @@ describe('scripts/postbuild-pages.mjs (GitHub Pages: one HTML file per page)', (
       'content="https://hoangtourguide0507-create.github.io/lac-thai/og-image.jpg"'
     );
 
-    const post = readFileSync(join(dist, 'tin-tuc/set-menu-nha-hang-lac-thai.html'), 'utf8');
-    expect(post).toContain('<title>Set Menu - Nhà Hàng Lạc Thái | Blog Nhà hàng Lạc Thái</title>');
+    // Posts come from the live content file, which is edited from /admin.
+    const posts: Array<{ slug: string; title: string }> = JSON.parse(
+      readFileSync('src/content/blog-posts.json', 'utf8')
+    );
+    for (const { slug, title } of posts) {
+      const post = readFileSync(join(dist, `tin-tuc/${slug}.html`), 'utf8');
+      const escaped = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      expect(post).toContain(`<title>${escaped} | Blog Nhà hàng Lạc Thái</title>`);
+    }
+
+    const admin = readFileSync(join(dist, 'admin.html'), 'utf8');
+    expect(admin).toContain('<meta name="robots" content="noindex, nofollow" />');
 
     for (const page of ['ve-chung-toi', 'thuc-don', 'dat-ban', 'blog', 'lien-he', 'quy-dinh']) {
       expect(existsSync(join(dist, `${page}.html`))).toBe(true);
     }
 
     const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
-    const blogCount = readFileSync('src/data/blog-posts.data.ts', 'utf8').match(/\bslug:/g)?.length ?? 0;
-    expect(sitemap.match(/<url>/g)).toHaveLength(12 + blogCount);
+    expect(sitemap.match(/<url>/g)).toHaveLength(12 + posts.length);
     expect(sitemap).toContain('<loc>https://hoangtourguide0507-create.github.io/lac-thai/</loc>');
     expect(readFileSync(join(dist, 'robots.txt'), 'utf8')).toContain(
       'Sitemap: https://hoangtourguide0507-create.github.io/lac-thai/sitemap.xml'

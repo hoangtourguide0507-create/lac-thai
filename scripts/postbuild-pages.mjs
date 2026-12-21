@@ -39,13 +39,11 @@ const STATIC_PAGES = [
   ['quy-dinh', `Quy Định Chung | ${BRAND}`],
 ];
 
-// Blog posts: read slug + title pairs from the data file.
-const blogSource = readFileSync(join(here, '../src/data/blog-posts.data.ts'), 'utf8');
-const blogPages = [...blogSource.matchAll(/slug:\s*'([^']+)',\s*\n\s*title:\s*'((?:[^'\\]|\\.)*)'/g)].map(
-  ([, slug, title]) => [`tin-tuc/${slug}`, `${title.replace(/\\'/g, "'")} | Blog ${BRAND}`]
-);
+// Blog posts: read slug + title pairs from the content file edited in /admin.
+const blogPosts = JSON.parse(readFileSync(join(here, '../src/content/blog-posts.json'), 'utf8'));
+const blogPages = blogPosts.map(({ slug, title }) => [`tin-tuc/${slug}`, `${title} | Blog ${BRAND}`]);
 if (blogPages.length === 0) {
-  console.error('postbuild-pages: no blog posts found — check the slug/title pattern.');
+  console.error('postbuild-pages: no blog posts found — check src/content/blog-posts.json.');
   process.exit(1);
 }
 
@@ -70,6 +68,15 @@ for (const [path, title] of pages) {
   writeFileSync(file, pageHtml(path, title));
 }
 
+// The content admin (/admin): served with status 200, kept out of search engines.
+writeFileSync(
+  join(dist, 'admin.html'),
+  pageHtml('admin', `Quản trị nội dung | ${BRAND}`).replace(
+    '</head>',
+    '  <meta name="robots" content="noindex, nofollow" />\n  </head>'
+  )
+);
+
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -79,6 +86,6 @@ ${pages
 </urlset>
 `;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${site}/sitemap.xml\n`);
 
 console.log(`postbuild-pages: ${pages.length} pages, sitemap.xml and robots.txt written for ${site}`);

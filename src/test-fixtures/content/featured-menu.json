@@ -1,0 +1,148 @@
+[
+  {
+    "id": "sig-1",
+    "category": "signature",
+    "nameVi": "CÁ TRÊ CHIÊN XÙ VÀ SỐT GỎI XOÀI",
+    "nameEnOrThai": "Yam Plaa Dook Foo",
+    "priceVnd": 220000,
+    "priceFormatted": "220.000 đ",
+    "description": "Cá trê đánh bông chiên giòn rụm dùng kèm sốt gỏi xoài xanh chua cay chuẩn vị Bangkok.",
+    "imageUrl": "media/uploads/images/Goi%20Ca%20Tre.jpg",
+    "isBestSeller": true,
+    "isSpicy": true
+  },
+  {
+    "id": "sig-2",
+    "category": "signature",
+    "nameVi": "GỎI ĐU ĐỦ TÔM KHÔ & BA KHÍA",
+    "nameEnOrThai": "Som Tam Thai or Som Tam Puu",
+    "priceVnd": 195000,
+    "priceFormatted": "195.000 đ",
+    "description": "Món gỏi quốc hồn quốc túy Thái Lan giã tay thấm đẫm vị chua thanh của chanh, ngọt dịu đường thốt nốt.",
+    "imageUrl": "media/uploads/images/56.jpg",
+    "isBestSeller": true,
+    "isSpicy": true
+  },
+  {
+    "id": "sig-3",
+    "category": "signature",
+    "nameVi": "CANH CHUA TÔM",
+    "nameEnOrThai": "Tom Yam Koong",
+    "priceVnd": 250000,
+    "priceFormatted": "250.000 đ",
+    "description": "Súp tôm chua cay nấu cùng sả, riềng non, lá chanh Thái (Kaffir Lime) và nấm rơm tươi.",
+    "imageUrl": "media/uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg",
+    "isBestSeller": true,
+    "isSpicy": true
+  },
+  {
+    "id": "sig-4",
+    "category": "signature",
+    "nameVi": "HỦ TIẾU XÀO KIỂU THÁI",
+    "nameEnOrThai": "Pad Thai Koong Sod",
+    "priceVnd": 250000,
+    "priceFormatted": "250.000 đ",
+    "description": "Sợi bánh phở Thái xào lửa lớn cùng tôm tươi, sốt me chua ngọt, đậu phộng rang và giá hẹ.",
+    "imageUrl": "media/uploads/images/Pad%20Thai.jpg",
+    "isBestSeller": true,
+    "isSpicy": false
+  },
+  {
+    "id": "sig-5",
+    "category": "signature",
+    "nameVi": "CƠM CHIÊN TRÁI THƠM",
+    "nameEnOrThai": "Khao Phad Sapparos",
+    "priceVnd": 250000,
+    "priceFormatted": "250.000 đ",
+    "description": "Cơm chiên hải sản, hạt điều, nho khô và chà bông trình bày trong trái thơm chín mọng.",
+    "imageUrl": "media/uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg",
+    "isBestSeller": false,
+    "isSpicy": false
+  },
+  {
+    "id": "sig-6",
+    "category": "signature",
+    "nameVi": "XÔI XOÀI",
+    "nameEnOrThai": "Sticky Rice With Mango & Coconut Milk",
+    "priceVnd": 95000,
+    "priceFormatted": "95.000 đ",
+    "description": "Nếp Thái đồ dẻo thơm lá dứa, hòa quyện cốt dừa béo ngậy và xoài chín ngọt lịm.",
+    "imageUrl": "media/uploads/images/Ca%20Cuon%20La%20Dua.jpg",
+    "isBestSeller": true,
+    "isSpicy": false
+  },
+  {
+    "id": "drk-1",
+    "category": "drinks",
+    "nameVi": "HIGHBALL OOLONG",
+    "nameEnOrThai": "Signature Cocktail",
+    "priceVnd": 90000,
+    "priceFormatted": "90.000 đ",
+    "description": "Sự kết hợp sảng khoái giữa Whisky và hương trà Oolong thanh tao."
+  },
+  {
+    "id": "drk-2",
+    "category": "drinks",
+    "nameVi": "GIN KAFFIR TONIC",
+    "nameEnOrThai": "Thai Herbal Gin",
+    "priceVnd": 95000,
+    "priceFormatted": "95.000 đ",
+    "description": "Gin ủ lá chanh Thái Kaffir thơm nồng nàn kết hợp nước Tonic mát lạnh.",
+    "isBestSeller": true
+  },
+  {
+    "id": "drk-3",
+    "category": "drinks",
+    "nameVi": "VODKA THAI LEMONADE",
+    "nameEnOrThai": "Refreshing Citrus Cocktail",
+    "priceVnd": 95000,
+    "priceFormatted": "95.000 đ",
+    "description": "Vodka pha cùng chanh tươi và thảo mộc Thái Lan giải nhiệt tuyệt hảo."
+  },
+  {
+    "id": "drk-4",
+    "category": "drinks",
+    "nameVi": "THAI TEA",
+    "nameEnOrThai": "Cha Yen - Trà sữa Thái truyền thống",
+    "priceVnd": 55000,
+    "priceFormatted": "55.000 đ",
+    "description": "Trà sữa Thái đỏ/xanh ủ thủ công đậm vị trà, béo dịu sữa đặc.",
+    "isBestSeller": true
+  },
+  {
+    "id": "drk-5",
+    "category": "drinks",
+    "nameVi": "CHANG",
+    "nameEnOrThai": "Thai Classic Beer",
+    "priceVnd": 55000,
+    "priceFormatted": "55.000 đ",
+    "description": "Bia Chang nhập khẩu chính hãng từ Thái Lan."
+  },
+  {
+    "id": "drk-6",
+    "category": "drinks",
+    "nameVi": "WOOLSHED SAUVIGNON BLANC",
+    "nameEnOrThai": "White Wine Selection",
+    "priceVnd": 90000,
+    "priceFormatted": "90.000 đ",
+    "description": "Rượu vang trắng thanh mát, cực kỳ hợp với các món gỏi và hải sản Thái."
+  },
+  {
+    "id": "drk-7",
+    "category": "drinks",
+    "nameVi": "WHISKY SOUR",
+    "nameEnOrThai": "Classic Cocktail",
+    "priceVnd": 125000,
+    "priceFormatted": "125.000 đ",
+    "description": "Cocktail cổ điển cân bằng vị chua thanh của chanh và hậu vị Whisky êm mượt."
+  },
+  {
+    "id": "drk-8",
+    "category": "drinks",
+    "nameVi": "MOJITO",
+    "nameEnOrThai": "Fresh Mint & Rum",
+    "priceVnd": 125000,
+    "priceFormatted": "125.000 đ",
+    "description": "Rum trắng, lá bạc hà tươi, chanh xanh và soda sảng khoái."
+  }
+]

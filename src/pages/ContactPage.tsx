@@ -1,27 +1,28 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BRANCHES, BRAND_INFO } from '../data/branches.data';
+import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 
 export const ContactPage: React.FC = () => {
+  const page = SITE_PAGES.contact;
   useDocumentMeta({
-    title: 'Liên Hệ & Hệ Thống Chi Nhánh | Nhà hàng Lạc Thái',
-    description:
-      'Thông tin liên hệ, địa chỉ, bản đồ và hotline đặt bàn của hệ thống Nhà hàng Lạc Thái tại Quận 1 và Thảo Điền TP.HCM.',
+    title: page.metaTitle,
+    description: page.metaDescription,
   });
 
   return (
     <div>
       <section className="pb-16 pt-20 lg:pb-24 lg:pt-28">
         <div className="container-narrow hero-copy text-center">
-          <span className="eyebrow">Contact & Locations</span>
+          <span className="eyebrow">{page.eyebrow}</span>
           <h1 className="mt-6 font-serif text-[44px] leading-[1.05] text-[#F3EDE2] sm:text-6xl">
-            Liên Hệ & Hệ Thống Chi Nhánh
+            {page.title}
           </h1>
           <span className="rule mx-auto mt-8" />
           <p className="mx-auto mt-8 max-w-xl text-[15px] leading-[1.85] text-[#F3EDE2]/65">
-            {BRAND_INFO.name} luôn sẵn sàng lắng nghe và đón tiếp Quý thực khách tại 2 chi nhánh TP. Hồ Chí Minh.
+            {page.intro}
           </p>
         </div>
       </section>
@@ -62,7 +63,7 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div className="info-row">
                   <dt>Email</dt>
-                  <dd className="text-[#F3EDE2]/80">info@lacthai.com.vn</dd>
+                  <dd className="text-[#F3EDE2]/80">{BRAND_INFO.email}</dd>
                 </div>
               </dl>
               <div className="mt-10 flex flex-wrap gap-4">

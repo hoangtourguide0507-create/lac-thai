@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { fileURLToPath } from 'node:url';
+
+const fixturesDir = fileURLToPath(new URL('./src/test-fixtures/content/', import.meta.url));
 
 export default defineConfig({
   plugins: [
@@ -57,6 +60,15 @@ export default defineConfig({
   ],
   test: {
     globals: true,
+    // Page and service tests run on a frozen copy of the site content, so that
+    // editing the live content from /admin never breaks the deploy's test step.
+    // The live files in src/content are checked by src/content/__tests__.
+    alias: [
+      {
+        find: /^\.\.\/content\/(.+)\.json$/,
+        replacement: `${fixturesDir}$1.json`,
+      },
+    ],
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     coverage: {
@@ -69,6 +81,7 @@ export default defineConfig({
         'src/**/__tests__/**',
         'src/test-setup.ts',
         'src/main.tsx',
+        'src/test-fixtures/**',
         'src/domain/models/**',
       ],
       thresholds: {

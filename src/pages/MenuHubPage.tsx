@@ -4,15 +4,16 @@ import { BRANCHES } from '../data/branches.data';
 import { GALLERY_IMAGES } from '../data/galleries.data';
 import { defaultMenuService } from '../services/menu.service';
 import { FeaturedItemCategory } from '../domain/models';
+import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { PageHero } from '../components/common/PageHero';
-import { mediaUrl } from '../data/media';
 
 const filterClass = (active: boolean) => `filter-tab ${active ? 'is-active' : ''}`;
 
 export const MenuHubPage: React.FC = () => {
+  const page = SITE_PAGES.menu;
   useDocumentMeta({
-    title: 'Thực Đơn Nhà Hàng Lạc Thái | Mạc Thị Bưởi (Q.1) & Xuân Thủy (Thảo Điền)',
+    title: page.metaTitle,
     description:
       `Khám phá các món ăn đặc sắc và trọn bộ thực đơn chi nhánh Mạc Thị Bưởi (${defaultMenuService.getBranchMenuPages('mac-thi-buoi').length} trang) & Xuân Thủy Thảo Điền (${defaultMenuService.getBranchMenuPages('xuan-thuy').length} trang) tại Nhà hàng Lạc Thái.`,
   });
@@ -27,14 +28,10 @@ export const MenuHubPage: React.FC = () => {
   return (
     <div>
       <PageHero
-        eyebrow="Royal Thai Cuisine"
-        title="Thực Đơn Nhà Hàng Lạc Thái"
-        imageUrl={mediaUrl('uploads/images/Goi%20Ca%20Tre.jpg')}
-        intro={
-          <p>
-            Thưởng thức hơn 100 mỹ vị Thái Lan chính thống tại hai chi nhánh Quận 1 và Thảo Điền.
-          </p>
-        }
+        eyebrow={page.heroEyebrow}
+        title={page.heroTitle}
+        imageUrl={page.heroImage}
+        intro={<p>{page.heroIntro}</p>}
       />
 
       {/* Branch menu books */}
@@ -74,12 +71,12 @@ export const MenuHubPage: React.FC = () => {
       <section className="section bg-[#F3EDE2] text-[#1A211D]">
         <div className="container-narrow">
           <div className="text-center">
-            <span className="eyebrow !text-[#8A6D3B]">Tra cứu</span>
+            <span className="eyebrow !text-[#8A6D3B]">{page.searchEyebrow}</span>
             <h2 className="mt-6 font-serif text-4xl text-[#0F1714] sm:text-5xl">
-              Tra Cứu Nhanh Món Đặc Sắc & Thức Uống
+              {page.searchTitle}
             </h2>
             <p className="mx-auto mt-5 max-w-lg text-[14px] leading-[1.8] text-[#1A211D]/55">
-              Hỗ trợ tìm kiếm tiếng Việt có dấu hoặc không dấu (VD: “ca tre”, “tom yum”, “thai tea”)
+              {page.searchHint}
             </p>
           </div>
 

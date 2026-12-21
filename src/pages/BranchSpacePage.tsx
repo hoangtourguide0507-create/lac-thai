@@ -5,6 +5,7 @@ import { GALLERY_IMAGES } from '../data/galleries.data';
 import { BranchId } from '../domain/models';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
+import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 import { PageHero } from '../components/common/PageHero';
@@ -33,7 +34,7 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
   return (
     <div>
       <PageHero
-        eyebrow="Kiến trúc & Không gian"
+        eyebrow={SITE_PAGES.space.heroEyebrow}
         title={`Không gian ${branch.name}`}
         imageUrl={spacePhotos[0].imageUrl}
         intro={<p>{branch.address}</p>}
@@ -42,7 +43,7 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
       <section className="section">
         <div className="container-wide grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <span className="eyebrow">Điểm nhấn</span>
+            <span className="eyebrow">{SITE_PAGES.space.highlightsEyebrow}</span>
             <h2 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
               Không gian {branch.shortName}
             </h2>

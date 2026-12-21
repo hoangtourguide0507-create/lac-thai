@@ -1,0 +1,37 @@
+{
+  "xuan-thuy": [
+    {
+      "id": "mon-thai",
+      "title": "Món Thái",
+      "ctaLabel": "Xem thực đơn",
+      "coverImageUrl": "media/menu-cards/mon-thai.webp",
+      "coverAlt": "Bàn tiệc món Thái tại Lạc Thái",
+      "sections": [
+        "food",
+        "promo"
+      ]
+    },
+    {
+      "id": "lost-art",
+      "title": "By The Lost Art",
+      "ctaLabel": "Xem thực đơn",
+      "coverImageUrl": "media/menu-cards/lost-art.webp",
+      "coverAlt": "Quầy bar sân vườn Lạc Thái Xuân Thủy",
+      "sections": [
+        "lost-art"
+      ],
+      "comingSoonNote": "Thực đơn By The Lost Art đang được hoàn thiện và sẽ sớm có mặt tại đây. Quý khách vui lòng liên hệ hotline để được giới thiệu trực tiếp."
+    },
+    {
+      "id": "drink-list",
+      "title": "Drink List",
+      "ctaLabel": "Xem thực đơn",
+      "coverImageUrl": "media/menu-cards/drink-list.webp",
+      "coverAlt": "Cocktail Tomyum đặc trưng của Lạc Thái",
+      "sections": [
+        "drinks"
+      ],
+      "comingSoonNote": "Drink List đang được cập nhật và sẽ sớm có mặt tại đây. Quý khách vui lòng liên hệ hotline để được giới thiệu trực tiếp."
+    }
+  ]
+}
