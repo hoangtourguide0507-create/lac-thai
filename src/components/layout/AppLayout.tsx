@@ -13,16 +13,15 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 const MOBILE_NAV_LINKS = [
   { to: '/', label: 'Trang chủ', indent: false },
   { to: '/ve-chung-toi', label: 'Về chúng tôi', indent: false },
-  { to: '/thuc-don', label: 'Thực đơn Tổng hợp', indent: false },
   {
     to: '/thuc-don-lac-thai-mac-thi-buoi',
     label: 'Thực đơn Mạc Thị Bưởi (Q.1)',
-    indent: true,
+    indent: false,
   },
   {
     to: '/thuc-don-lac-thai-xuan-thuy',
     label: 'Thực đơn Xuân Thủy (Thảo Điền)',
-    indent: true,
+    indent: false,
   },
   {
     to: '/khong-gian-lac-thai-mac-thi-buoi',
