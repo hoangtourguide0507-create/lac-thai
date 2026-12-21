@@ -293,8 +293,8 @@ export const AppLayout: React.FC = () => {
                 className="h-24 w-auto"
               />
               <p className="mt-6 text-[13px]">
-                <a href="mailto:info@lacthai.com.vn" className="hover:text-[#C9A96E]">
-                  Email: info@lacthai.com.vn
+                <a href={`mailto:${BRAND_INFO.email}`} className="hover:text-[#C9A96E]">
+                  Email: {BRAND_INFO.email}
                 </a>
               </p>
             </div>
