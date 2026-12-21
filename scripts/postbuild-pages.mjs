@@ -68,6 +68,15 @@ for (const [path, title] of pages) {
   writeFileSync(file, pageHtml(path, title));
 }
 
+// The content admin (/admin): served with status 200, kept out of search engines.
+writeFileSync(
+  join(dist, 'admin.html'),
+  pageHtml('admin', `Quản trị nội dung | ${BRAND}`).replace(
+    '</head>',
+    '  <meta name="robots" content="noindex, nofollow" />\n  </head>'
+  )
+);
+
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -77,6 +86,6 @@ ${pages
 </urlset>
 `;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${site}/sitemap.xml\n`);
 
 console.log(`postbuild-pages: ${pages.length} pages, sitemap.xml and robots.txt written for ${site}`);
