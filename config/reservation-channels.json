@@ -5,10 +5,10 @@
     "webhookUrl": ""
   },
   "emails": {
-    "generalManager": "info@lacthai.com.vn",
+    "generalManager": "marketinglacthai@gmail.com",
     "branchMacThiBuoi": "letan.q1@lacthai.com.vn",
     "branchXuanThuy": "letan.thaodien@lacthai.com.vn",
-    "sendGuestConfirmation": true
+    "sendGuestConfirmation": false
   },
   "legacyEndpoint": {
     "enableLegacyPost": false

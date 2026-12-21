@@ -21,86 +21,21 @@ Anh chỉ cần sửa trực tiếp trong file [`config/reservation-channels.jso
 
 ---
 
-## 2. Mã Google Apps Script (Đọc Email Động Từ App Gửi Lên)
+## 2. Mã Google Apps Script (gửi email "Đặt bàn" + lưu Sheet)
 
-Vì ứng dụng đã đọc danh sách Email từ `.env` và đính kèm thẳng vào gói tin `payload.recipients`, đoạn mã Google Apps Script trong Google Sheet hoàn toàn **không cần sửa lại mỗi khi anh đổi Email**:
+Mã nằm ở [`scripts/google-apps-script/dat-ban.gs`](../scripts/google-apps-script/dat-ban.gs). Mỗi đơn đặt bàn:
+- gửi một email tiêu đề **Đặt bàn** (mẫu giống email cũ: Họ tên, Email, Phone, Chi nhánh, Thời gian, Số lượng, Ghi chú) về địa chỉ `NHAN_DON` ghi cố định trong script (`marketinglacthai@gmail.com`); bấm Trả lời là trả lời thẳng cho khách;
+- thêm một dòng vào Google Sheet chứa script (tự tạo dòng tiêu đề nếu Sheet trống).
 
-### Hướng dẫn cài đặt 1 lần duy nhất trên Google Sheet:
-1. Mở Google Sheet **Sổ Đặt Bàn Lạc Thái** $\rightarrow$ tạo tiêu đề cột ở dòng 1 (`A1:J1`):
-   `Thời gian tạo` | `Mã đặt bàn` | `Chi nhánh` | `Họ tên khách` | `Số điện thoại` | `Email khách` | `Ngày đến` | `Giờ đến` | `Số khách` | `Ghi chú`
-2. Vào menu **Tiện ích mở rộng (Extensions)** $\rightarrow$ **Apps Script**, dán đoạn mã sau:
+Script **không** gửi thư tới địa chỉ do web gửi lên (`payload.recipients` bị bỏ qua) để webhook không bị lợi dụng gửi thư đi nơi khác. Muốn đổi email nhận đơn: sửa `NHAN_DON` trong script rồi Triển khai lại (Quản lý tác vụ triển khai → Chỉnh sửa → Phiên bản mới, URL giữ nguyên).
 
-```javascript
-function doPost(e) {
-  const payload = JSON.parse(e.postData.contents);
-  const r = payload.record;
-  const subject = payload.subject;
-  const recipientsConfig = payload.recipients || {};
-
-  // 1. Ghi dòng mới vào Google Sheet
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  sheet.appendRow([
-    r.createdAtIso,
-    r.id,
-    r.title,
-    r.fullname,
-    "'" + r.phone,
-    r.email || '',
-    r.date,
-    r.time,
-    r.quantity,
-    r.message || '',
-  ]);
-
-  // 2. Gửi Email tới Quản lý & Lễ tân chi nhánh (đọc tự động từ cấu hình .env của App)
-  const targetEmails = [
-    recipientsConfig.managerEmail,
-    recipientsConfig.branchEmail,
-  ]
-    .filter(Boolean)
-    .join(',');
-
-  const body = [
-    'PHIẾU ĐẶT BÀN MỚI TỪ WEBSITE LACTHAI.VN',
-    '----------------------------------------',
-    '• Mã đặt bàn: ' + r.id,
-    '• Chi nhánh: ' + r.title,
-    '• Khách hàng: ' + r.fullname,
-    '• Số điện thoại: ' + r.phone,
-    '• Email khách: ' + (r.email || 'Không cung cấp'),
-    '• Thời gian đến: ' + r.time + ' ngày ' + r.date,
-    '• Số lượng khách: ' + r.quantity + ' người',
-    '• Ghi chú: ' + (r.message || 'Không có'),
-  ].join('\n');
-
-  if (targetEmails) {
-    MailApp.sendEmail(targetEmails, subject, body);
-  }
-
-  // 3. Gửi Email xác nhận cho khách hàng (nếu bật sendGuestConfirmation và khách có nhập email)
-  if (recipientsConfig.sendGuestConfirmation && r.email) {
-    MailApp.sendEmail(
-      r.email,
-      '[Nhà hàng Lạc Thái] Xác nhận yêu cầu đặt bàn ' + r.id,
-      'Cảm ơn Quý khách ' +
-        r.fullname +
-        ' đã đặt bàn tại Nhà hàng Lạc Thái!\n\n' +
-        body +
-        '\n\nBộ phận Lễ tân (Hotline: ' +
-        r.branchHotline +
-        ') sẽ liên hệ xác nhận trong ít phút.'
-    );
-  }
-
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
-    ContentService.MimeType.JSON
-  );
-}
-```
-
-3. Bấm **Triển khai (Deploy)** $\rightarrow$ **Tạo mục triển khai mới (New deployment)** $\rightarrow$ chọn **Ứng dụng web (Web app)**:
+### Cài đặt 1 lần (đăng nhập bằng tài khoản Gmail nhận đơn)
+1. Tạo một Google Sheet mới (ví dụ **Sổ Đặt Bàn Lạc Thái**).
+2. Vào **Tiện ích mở rộng (Extensions)** → **Apps Script**, xoá mã có sẵn, dán toàn bộ `dat-ban.gs`, bấm Lưu.
+3. Bấm **Triển khai (Deploy)** → **Tạo mục triển khai mới (New deployment)** → chọn **Ứng dụng web (Web app)**:
    - **Execute as:** `Me`
    - **Who has access:** `Anyone`
+   Cho phép quyền gửi email và sửa Sheet khi Google hỏi.
 4. Copy URL `https://script.google.com/macros/s/.../exec` dán vào trường `"webhookUrl"` trong [`config/reservation-channels.json`](../config/reservation-channels.json) rồi commit/push lên GitHub.
 
 ---
