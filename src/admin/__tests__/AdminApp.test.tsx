@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import AdminApp, { TOKEN_KEY } from '../AdminApp';
+import { CLASSIC_TOKEN_ERROR, REMEMBER_DAYS, tokenStore } from '../lib/tokenStore';
 import { FakeClient } from './fakeClient';
 
 vi.mock('../lib/images', async (importOriginal) => {
@@ -18,7 +19,7 @@ vi.mock('../lib/images', async (importOriginal) => {
 const photo = (name = 'Gỏi cá.jpg') => new File(['x'], name, { type: 'image/jpeg' });
 
 async function signIn(fake = new FakeClient()) {
-  localStorage.setItem(TOKEN_KEY, 'github_pat_ok');
+  sessionStorage.setItem(TOKEN_KEY, 'github_pat_ok');
   const user = userEvent.setup();
   render(<AdminApp createClient={() => fake.asClient()} />);
   await screen.findByRole('heading', { name: 'Tạp chí' });
@@ -27,10 +28,13 @@ async function signIn(fake = new FakeClient()) {
 
 const nav = (name: string) => within(screen.getByRole('navigation', { name: 'Mục quản trị' })).getByRole('button', { name });
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+});
 
 describe('AdminApp sign-in', () => {
-  it('asks for a token, signs in and remembers it; signs out', async () => {
+  it('asks for a token, keeps it only for this browser session; signs out', async () => {
     const fake = new FakeClient();
     const user = userEvent.setup();
     render(<AdminApp createClient={() => fake.asClient()} />);
@@ -40,20 +44,58 @@ describe('AdminApp sign-in', () => {
     await user.type(screen.getByLabelText(/Mã truy cập/), 'github_pat_ok');
     await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
     expect(await screen.findByText('hoang')).toBeInTheDocument();
-    expect(localStorage.getItem(TOKEN_KEY)).toBe('github_pat_ok');
+    expect(sessionStorage.getItem(TOKEN_KEY)).toBe('github_pat_ok');
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
 
     await user.click(screen.getByRole('button', { name: 'Đăng xuất' }));
-    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
+    expect(sessionStorage.getItem(TOKEN_KEY)).toBeNull();
     expect(screen.getByRole('button', { name: 'Đăng nhập' })).toBeDisabled();
   });
 
   it('shows why a token was refused', async () => {
     const fake = new FakeClient();
     fake.verifyResult = Promise.reject(new Error('Mã truy cập không đúng'));
-    localStorage.setItem(TOKEN_KEY, 'old');
+    tokenStore.save('github_pat_old', true);
     render(<AdminApp createClient={() => fake.asClient()} />);
     expect(await screen.findByRole('alert')).toHaveTextContent('Mã truy cập không đúng');
     expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
+  });
+
+  it('remembers the token on this device only when asked, for a limited time', async () => {
+    const fake = new FakeClient();
+    const user = userEvent.setup();
+    const { unmount } = render(<AdminApp createClient={() => fake.asClient()} />);
+    await user.type(screen.getByLabelText(/Mã truy cập/), 'github_pat_ok');
+    await user.click(screen.getByLabelText(new RegExp(`Ghi nhớ ${REMEMBER_DAYS} ngày`)));
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
+    expect(await screen.findByText('hoang')).toBeInTheDocument();
+    expect(sessionStorage.getItem(TOKEN_KEY)).toBeNull();
+    expect(tokenStore.read()).toEqual({ token: 'github_pat_ok', remembered: true });
+    unmount();
+
+    render(<AdminApp createClient={() => fake.asClient()} />);
+    expect(await screen.findByText('hoang')).toBeInTheDocument();
+
+    const later = Date.now() + (REMEMBER_DAYS + 1) * 24 * 60 * 60 * 1000;
+    expect(tokenStore.read(later)).toBeNull();
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
+  });
+
+  it('forgets a token saved by an older version', () => {
+    localStorage.setItem(TOKEN_KEY, 'github_pat_bare');
+    expect(tokenStore.read()).toBeNull();
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
+  });
+
+  it('refuses classic tokens that open every repository of the account', async () => {
+    const fake = new FakeClient();
+    const user = userEvent.setup();
+    render(<AdminApp createClient={() => fake.asClient()} />);
+    await user.type(screen.getByLabelText(/Mã truy cập/), 'ghp_classic');
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(CLASSIC_TOKEN_ERROR);
+    expect(fake.verify).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem(TOKEN_KEY)).toBeNull();
   });
 
   it('works with the real GitHub client by default', () => {
@@ -169,7 +211,7 @@ describe('Tạp chí (journal)', () => {
 });
 
 async function signInExpectingError(fake: FakeClient) {
-  localStorage.setItem(TOKEN_KEY, 'ok');
+  sessionStorage.setItem(TOKEN_KEY, 'ok');
   const user = userEvent.setup();
   render(<AdminApp createClient={() => fake.asClient()} />);
   expect(await screen.findByText('Không tải được')).toBeInTheDocument();

@@ -103,6 +103,18 @@ export function wasReservationDelivered(record: { deliveryReceipts?: Reservation
   return (record.deliveryReceipts ?? []).some((r) => r.delivered);
 }
 
+async function readRefusal(response: Response): Promise<string | null> {
+  try {
+    const body = (await response.json()) as { ok?: unknown; error?: unknown };
+    if (body && body.ok === false) {
+      return typeof body.error === 'string' && body.error ? body.error : 'Hệ thống nhận đặt bàn từ chối đơn này.';
+    }
+  } catch {
+    // Not JSON: the request still reached the webhook.
+  }
+  return null;
+}
+
 export class ReservationTransportService {
   private readonly config: ReservationTransportConfig;
 
@@ -139,7 +151,7 @@ export class ReservationTransportService {
     let webhookError: string | undefined;
     if (this.config.webhookUrl) {
       try {
-        await fetch(this.config.webhookUrl, {
+        const response = await fetch(this.config.webhookUrl, {
           method: 'POST',
           // text/plain avoids a CORS preflight, which Google Apps Script web apps reject.
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -154,7 +166,14 @@ export class ReservationTransportService {
             record,
           }),
         });
-        webhookDelivered = true;
+        // The Apps Script answers {ok:false,error} when it refuses a booking (invalid
+        // data, too many bookings from one phone). Anything else counts as received.
+        const refusal = await readRefusal(response);
+        if (refusal) {
+          webhookError = refusal;
+        } else {
+          webhookDelivered = true;
+        }
       } catch {
         webhookError = 'Không kết nối được tới hệ thống nhận đặt bàn.';
       }

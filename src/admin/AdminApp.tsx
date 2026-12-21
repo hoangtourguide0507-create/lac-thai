@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CONTENT_FILES, ContentKey } from '../content/content-schemas';
 import { GitHubClient } from './lib/github';
+import { CLASSIC_TOKEN_ERROR, tokenStore } from './lib/tokenStore';
 import { AdminProvider } from './AdminContext';
 import { LoginScreen } from './components/LoginScreen';
 import { DeployStatus } from './components/DeployStatus';
@@ -8,7 +9,7 @@ import { ContentEditor } from './components/ContentEditor';
 import { BlogManager } from './components/BlogManager';
 import './admin.css';
 
-export const TOKEN_KEY = 'lacthai-admin-token';
+export { TOKEN_KEY } from './lib/tokenStore';
 
 type Session = { status: 'out' | 'checking'; error: string } | { status: 'in'; login: string };
 
@@ -20,7 +21,9 @@ const defaultCreateClient = (token: string) => new GitHubClient(token);
 
 /** /admin: edit every text and photo of the website, and publish journal posts. */
 const AdminApp: React.FC<AdminAppProps> = ({ createClient = defaultCreateClient }) => {
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY));
+  const [stored] = useState(() => tokenStore.read());
+  const [token, setToken] = useState<string | null>(stored?.token ?? null);
+  const [remember, setRemember] = useState(stored?.remembered ?? false);
   const [session, setSession] = useState<Session>(() => (token ? { status: 'checking', error: '' } : { status: 'out', error: '' }));
   const [section, setSection] = useState<ContentKey>('blog-posts');
   const [lastSaveSha, setLastSaveSha] = useState<string | null>(null);
@@ -45,18 +48,19 @@ const AdminApp: React.FC<AdminAppProps> = ({ createClient = defaultCreateClient 
       .verify()
       .then((login) => {
         if (cancelled) return;
-        localStorage.setItem(TOKEN_KEY, token!);
+        tokenStore.save(token!, remember);
         setSession({ status: 'in', login });
       })
       .catch((e: Error) => {
         if (cancelled) return;
-        localStorage.removeItem(TOKEN_KEY);
+        tokenStore.clear();
         setToken(null);
         setSession({ status: 'out', error: e.message });
       });
     return () => {
       cancelled = true;
     };
+    // `remember` is read when the token is checked; it only changes together with a new token.
   }, [client, token]);
 
   const onSaved = useCallback((sha: string) => setLastSaveSha(sha), []);
@@ -67,7 +71,14 @@ const AdminApp: React.FC<AdminAppProps> = ({ createClient = defaultCreateClient 
         <LoginScreen
           checking={session.status === 'checking'}
           error={session.status === 'in' ? '' : session.error}
-          onSubmit={(t) => setToken(t)}
+          onSubmit={(t, keep) => {
+            if (!t.startsWith('github_pat_')) {
+              setSession({ status: 'out', error: CLASSIC_TOKEN_ERROR });
+              return;
+            }
+            setRemember(keep);
+            setToken(t);
+          }}
         />
       </div>
     );
@@ -75,7 +86,7 @@ const AdminApp: React.FC<AdminAppProps> = ({ createClient = defaultCreateClient 
 
   const spec = CONTENT_FILES.find((s) => s.key === section)!;
   const logout = () => {
-    localStorage.removeItem(TOKEN_KEY);
+    tokenStore.clear();
     setToken(null);
     setSession({ status: 'out', error: '' });
   };

@@ -10,6 +10,17 @@
  * Mỗi đơn: ghi một dòng vào Sheet và gửi email "Đặt bàn" (mẫu như website cũ) tới NHAN_DON.
  * Người nhận cố định trong tệp này, website không thể đổi, nên link /exec không bị lợi dụng
  * để gửi thư tới địa chỉ khác.
+ *
+ * Chống đơn rác (link /exec là công khai, ai cũng gửi được):
+ *   - Đơn thiếu hoặc sai thông tin (tên, số điện thoại, ngày giờ, số khách) bị từ chối.
+ *   - Cùng số điện thoại, cùng ngày giờ trong 30 phút: chỉ tính một đơn.
+ *   - Một số điện thoại tối đa GIOI_HAN_MOI_SDT đơn mỗi giờ.
+ *   - Quá GIOI_HAN_EMAIL_MOI_GIO đơn trong một giờ, hoặc hạn mức email trong ngày còn ít hơn
+ *     DU_PHONG_EMAIL: đơn vẫn được ghi vào Sheet (cột Trạng thái) nhưng không gửi email,
+ *     để kẻ xấu không làm cạn hạn mức gửi thư (~100 email/ngày với Gmail cá nhân).
+ *
+ * Sửa tệp này xong phải Triển khai lại: Triển khai → Quản lý tác vụ triển khai → biểu tượng bút
+ * → Phiên bản: Phiên bản mới → Triển khai. Link /exec giữ nguyên.
  */
 
 /** Hộp thư nhận đơn. Nhiều địa chỉ thì cách nhau bằng dấu phẩy. */
@@ -20,7 +31,16 @@ var GUI_XAC_NHAN_CHO_KHACH = false;
 // ID Google Sheet lưu đơn. Để trống nếu script được tạo từ trong Sheet (Tiện ích mở rộng → Apps Script).
 var SHEET_ID = '1s4JjbO-lJDSE5Fg2XFBWcNKlWcXdIcNFBcOKthttlv4';
 
-var COT = ['Thời gian nhận', 'Mã đơn', 'Chi nhánh', 'Họ tên', 'Điện thoại', 'Email', 'Ngày', 'Giờ', 'Số khách', 'Ghi chú'];
+/** Số đơn tối đa của một số điện thoại trong một giờ. */
+var GIOI_HAN_MOI_SDT = 3;
+/** Số email báo đơn tối đa trong một giờ; đơn vượt mức chỉ được ghi vào Sheet. */
+var GIOI_HAN_EMAIL_MOI_GIO = 20;
+/** Quá số đơn này trong một giờ thì không ghi thêm vào Sheet nữa (chắc chắn là spam). */
+var GIOI_HAN_GHI_MOI_GIO = 200;
+/** Giữ lại bấy nhiêu email trong hạn mức ngày, không dùng cho email báo đơn. */
+var DU_PHONG_EMAIL = 5;
+
+var COT = ['Thời gian nhận', 'Mã đơn', 'Chi nhánh', 'Họ tên', 'Điện thoại', 'Email', 'Ngày', 'Giờ', 'Số khách', 'Ghi chú', 'Trạng thái'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -38,11 +58,36 @@ function doPost(e) {
       soKhach: chu(r.quantity, 3),
       ghiChu: chu(r.message, 1000),
     };
-    if (!don.hoTen || !don.dienThoai) return ketQua({ ok: false, error: 'Thiếu họ tên hoặc số điện thoại' });
+    don.dienThoai = don.dienThoai.replace(/[\s.\-()]/g, '');
+    var loi = kiemTra(don, new Date());
+    if (loi) return ketQua({ ok: false, error: loi });
+
+    var cache = CacheService.getScriptCache();
+    var khoaTrung = 'trung:' + don.dienThoai + ':' + don.ngay + ':' + don.gio;
+    if (cache.get(khoaTrung)) return ketQua({ ok: true, id: cache.get(khoaTrung), trung: true });
+    var gio = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMddHH');
+    if (dem(cache, 'sdt:' + don.dienThoai + ':' + gio) > GIOI_HAN_MOI_SDT) {
+      return ketQua({ ok: false, error: 'Số điện thoại này đã đặt quá nhiều đơn, vui lòng gọi hotline.' });
+    }
+    var soDonTrongGio = dem(cache, 'tong:' + gio);
+    if (soDonTrongGio > GIOI_HAN_GHI_MOI_GIO) return ketQua({ ok: false, error: 'Hệ thống đang bận, vui lòng gọi hotline.' });
+    cache.put(khoaTrung, don.id || 'ok', 30 * 60);
+
+    var guiEmail = true;
+    var trangThai = 'Đã gửi email';
+    if (soDonTrongGio > GIOI_HAN_EMAIL_MOI_GIO) {
+      guiEmail = false;
+      trangThai = 'CHƯA GỬI EMAIL: quá ' + GIOI_HAN_EMAIL_MOI_GIO + ' đơn trong 1 giờ, kiểm tra spam';
+    } else if (MailApp.getRemainingDailyQuota() <= DU_PHONG_EMAIL) {
+      guiEmail = false;
+      trangThai = 'CHƯA GỬI EMAIL: hết hạn mức email trong ngày';
+    }
 
     var sheet = (SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet()).getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(COT);
-    sheet.appendRow([new Date(), don.id, don.chiNhanh, don.hoTen, "'" + don.dienThoai, don.email, ngayVN(don.ngay), don.gio, don.soKhach, don.ghiChu]);
+    else if (!sheet.getRange(1, COT.length).getValue()) sheet.getRange(1, COT.length).setValue(COT[COT.length - 1]);
+    sheet.appendRow([new Date(), don.id, don.chiNhanh, don.hoTen, "'" + don.dienThoai, don.email, ngayVN(don.ngay), don.gio, don.soKhach, don.ghiChu, trangThai]);
+    if (!guiEmail) return ketQua({ ok: true, id: don.id, email: false });
 
     MailApp.sendEmail({
       to: NHAN_DON,
@@ -53,7 +98,7 @@ function doPost(e) {
       body: banChu(don),
     });
 
-    if (GUI_XAC_NHAN_CHO_KHACH && laEmail(don.email)) {
+    if (GUI_XAC_NHAN_CHO_KHACH && laEmail(don.email) && MailApp.getRemainingDailyQuota() > DU_PHONG_EMAIL) {
       MailApp.sendEmail({
         to: don.email,
         subject: 'Nhà hàng Lạc Thái đã nhận yêu cầu đặt bàn ' + don.id,
@@ -73,6 +118,29 @@ function doPost(e) {
 /** Mở link /exec trên trình duyệt để kiểm tra script đang chạy. */
 function doGet() {
   return ketQua({ ok: true, service: 'Đặt bàn Lạc Thái' });
+}
+
+/** Trả về lý do từ chối, hoặc '' khi đơn hợp lệ. Cùng quy tắc với form trên website. */
+function kiemTra(d, bayGio) {
+  if (d.hoTen.length < 2) return 'Họ tên không hợp lệ';
+  if (!/^(0|\+84)[0-9]{8,10}$/.test(d.dienThoai)) return 'Số điện thoại không hợp lệ';
+  if (d.email && !laEmail(d.email)) return 'Email không hợp lệ';
+  if (!d.chiNhanh) return 'Thiếu chi nhánh';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.ngay)) return 'Ngày không hợp lệ';
+  var homNay = Utilities.formatDate(bayGio, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  var xaNhat = Utilities.formatDate(new Date(bayGio.getTime() + 366 * 24 * 3600 * 1000), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  if (d.ngay < homNay || d.ngay > xaNhat) return 'Ngày đặt bàn không hợp lệ';
+  if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(d.gio)) return 'Giờ không hợp lệ';
+  var n = Number(d.soKhach);
+  if (!(n >= 1 && n <= 500 && Math.floor(n) === n)) return 'Số khách không hợp lệ';
+  return '';
+}
+
+/** Tăng bộ đếm trong một giờ và trả về giá trị mới. */
+function dem(cache, khoa) {
+  var n = Number(cache.get(khoa) || 0) + 1;
+  cache.put(khoa, String(n), 3600);
+  return n;
 }
 
 function mauEmail(loiMo, d) {

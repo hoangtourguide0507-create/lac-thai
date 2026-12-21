@@ -27,6 +27,8 @@ Mã nằm ở [`scripts/google-apps-script/dat-ban.gs`](../scripts/google-apps-s
 - gửi một email tiêu đề **Đặt bàn** (mẫu giống email cũ: Họ tên, Email, Phone, Chi nhánh, Thời gian, Số lượng, Ghi chú) về địa chỉ `NHAN_DON` ghi cố định trong script (`marketinglacthai@gmail.com`); bấm Trả lời là trả lời thẳng cho khách;
 - thêm một dòng vào Google Sheet chứa script (tự tạo dòng tiêu đề nếu Sheet trống).
 
+Chống đơn rác (link `/exec` công khai nên ai cũng gửi được): script từ chối đơn sai thông tin, bỏ qua đơn trùng (cùng số điện thoại, ngày, giờ trong 30 phút), giới hạn 3 đơn mỗi giờ cho một số điện thoại, và khi có quá 20 đơn trong một giờ hoặc hạn mức email trong ngày sắp hết thì chỉ ghi đơn vào Sheet (cột **Trạng thái** ghi "CHƯA GỬI EMAIL") để không làm cạn hạn mức ~100 email/ngày của Gmail. Khi script từ chối đơn, website báo khách gọi hotline thay vì báo đặt thành công. Các con số chỉnh ở đầu tệp script.
+
 Script **không** gửi thư tới địa chỉ do web gửi lên (`payload.recipients` bị bỏ qua) để webhook không bị lợi dụng gửi thư đi nơi khác. Muốn đổi email nhận đơn: sửa `NHAN_DON` trong script rồi Triển khai lại (Quản lý tác vụ triển khai → Chỉnh sửa → Phiên bản mới, URL giữ nguyên).
 
 ### Cài đặt 1 lần (đăng nhập bằng tài khoản Gmail nhận đơn)
