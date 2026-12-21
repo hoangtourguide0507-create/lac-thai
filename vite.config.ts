@@ -69,6 +69,9 @@ export default defineConfig({
         replacement: `${fixturesDir}$1.json`,
       },
     ],
+    // Tests must never post to the real booking webhook (it emails the
+    // restaurant), so the configured URL from .env is blanked here.
+    env: { VITE_RESERVATION_WEBHOOK_URL: '' },
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     coverage: {
