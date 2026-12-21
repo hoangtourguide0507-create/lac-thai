@@ -57,6 +57,25 @@ describe('Reservation delivery is reported honestly', () => {
     expect(receipts[0].errorMessage).toMatch(/Không kết nối/);
   });
 
+  it('reports not delivered when the webhook refuses the booking', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ ok: false, error: 'Số điện thoại không hợp lệ' }))
+    );
+    const transport = new ReservationTransportService({
+      webhookUrl: 'https://script.google.com/macros/s/test/exec',
+    });
+    const receipts = await transport.dispatchReservation(record);
+    expect(receipts.every((r) => r.delivered === false)).toBe(true);
+    expect(receipts[0].errorMessage).toBe('Số điện thoại không hợp lệ');
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ ok: false })));
+    const [first] = await transport.dispatchReservation(record);
+    expect(first.errorMessage).toMatch(/từ chối/);
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ ok: true, id: '#LT-123456' })));
+    expect(wasReservationDelivered({ deliveryReceipts: await transport.dispatchReservation(record) })).toBe(true);
+  });
+
   it('treats a record without receipts as not delivered', () => {
     expect(wasReservationDelivered({})).toBe(false);
   });

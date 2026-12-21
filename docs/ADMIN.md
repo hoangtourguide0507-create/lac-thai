@@ -9,12 +9,15 @@ Trang quản trị cho phép chủ nhà hàng tự sửa mọi chữ và ảnh t
 Trang quản trị lưu thay đổi thẳng vào kho GitHub `lac-thai`, nên cần một **mã truy cập GitHub** (fine-grained personal access token):
 
 1. Mở trang tạo mã: <https://github.com/settings/personal-access-tokens/new> bằng tài khoản chủ kho.
-2. **Expiration:** chọn thời hạn (ví dụ 1 năm). Hết hạn thì tạo mã mới.
+2. **Expiration:** chọn 90 ngày. Hết hạn thì tạo mã mới theo đúng các bước này.
 3. **Repository access:** *Only select repositories* → chọn `lac-thai`.
 4. **Permissions → Repository permissions:** `Contents` = **Read and write**, `Actions` = **Read-only**.
 5. Bấm **Generate token**, sao chép mã (`github_pat_...`) và dán vào ô đăng nhập ở `/admin`.
 
-Mã chỉ được lưu trong trình duyệt đã đăng nhập. Bấm **Đăng xuất** trên máy dùng chung. Nếu lộ mã, xóa nó ở trang Settings → Developer settings → Personal access tokens.
+Bảo vệ mã:
+- Chỉ chấp nhận mã loại Fine-grained (`github_pat_...`) giới hạn cho kho `lac-thai`. Mã loại cũ (`ghp_...`) mở quyền vào mọi kho của tài khoản nên bị từ chối.
+- Mặc định mã chỉ giữ trong phiên trình duyệt (đóng trình duyệt là phải đăng nhập lại). Ô **Ghi nhớ 30 ngày trên máy này** chỉ chọn trên máy riêng; sau 30 ngày mã tự bị xoá khỏi máy.
+- Bấm **Đăng xuất** trên máy dùng chung. Không gửi mã qua tin nhắn hay email. Nếu nghi lộ mã, xoá nó ngay ở https://github.com/settings/personal-access-tokens rồi tạo mã mới.
 
 ## 2. Các mục có thể sửa
 
