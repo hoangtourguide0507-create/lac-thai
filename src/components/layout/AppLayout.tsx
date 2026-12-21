@@ -136,9 +136,6 @@ export const AppLayout: React.FC = () => {
               </NavLink>
               <div className={DROPDOWN}>
                 <div className={DROPDOWN_PANEL}>
-                  <Link to="/thuc-don" className={DROPDOWN_LINK}>
-                    Tổng quan Thực đơn
-                  </Link>
                   <Link to="/thuc-don-lac-thai-mac-thi-buoi" className={DROPDOWN_LINK}>
                     Mạc Thị Bưởi (Q.1)
                   </Link>
