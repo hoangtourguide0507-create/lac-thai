@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import { useLightbox } from '../useLightbox';
 import { useNetworkStatus } from '../useNetworkStatus';
 import { useDocumentMeta } from '../useDocumentMeta';
@@ -85,6 +85,26 @@ describe('Custom Hooks — useLightbox, useNetworkStatus, useDocumentMeta, usePa
     });
     expect(result.current.isOnline).toBe(true);
     expect(onReconnect).toHaveBeenCalledTimes(1);
+  });
+
+  it('useNetworkStatus asks the server when the browser wrongly reports offline', async () => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('ok'));
+    const { result } = renderHook(() => useNetworkStatus());
+    expect(result.current.isOnline).toBe(false);
+    await waitFor(() => expect(result.current.isOnline).toBe(true));
+    expect(String(fetchSpy.mock.calls[0][0])).toMatch(/robots\.txt\?online=\d+/);
+
+    fetchSpy.mockRejectedValue(new TypeError('offline'));
+    const really = renderHook(() => useNetworkStatus());
+    await new Promise((r) => setTimeout(r, 0));
+    expect(really.result.current.isOnline).toBe(false);
+
+    fetchSpy.mockResolvedValue(new Response('', { status: 503 }));
+    const unmounted = renderHook(() => useNetworkStatus());
+    unmounted.unmount();
+    fetchSpy.mockRestore();
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
   });
 
   it('useDocumentMeta updates document.title and meta description tag dynamically', () => {

@@ -53,10 +53,8 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     expect(noteTextarea.value).toBe('Khu vực riêng tư, Bàn gần cửa sổ');
   });
 
-  it('validates invalid input, submits valid reservation, downloads .ics calendar, and records history', async () => {
+  it('validates invalid input, submits valid reservation and records history', async () => {
     const user = userEvent.setup();
-    URL.createObjectURL = vi.fn(() => 'blob:mock-ics-url');
-    URL.revokeObjectURL = vi.fn();
 
     render(
       <MemoryRouter>
@@ -142,11 +140,8 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     ).toBeInTheDocument();
     expect(screen.getByText('Thông tin đặt bàn')).toBeInTheDocument();
 
-    const downloadIcsBtn = screen.getByRole('button', {
-      name: /Tải lịch hẹn \(\.ics\)/i,
-    });
-    await user.click(downloadIcsBtn);
-    expect(URL.createObjectURL).toHaveBeenCalledTimes(1);
+    // The calendar download was removed at the owner's request.
+    expect(screen.queryByRole('button', { name: /Tải lịch hẹn/i })).not.toBeInTheDocument();
 
     // Close modal and check reservation history section
     await user.click(screen.getByRole('button', { name: /Hoàn tất & Đóng/i }));

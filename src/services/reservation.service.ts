@@ -10,6 +10,7 @@ import {
   defaultReservationTransportService,
   generateReservationIcsCalendar,
   ReservationTransportService,
+  wasReservationDelivered,
 } from './reservation-transport.service';
 import { SecurityGuardService } from './security-guard.service';
 
@@ -106,12 +107,15 @@ export class ReservationService {
     const record = this.createReservationRecord(
       validation.data,
       secCheck.idempotencyKey,
-      isOnline ? 'SUBMITTED_ONLINE' : 'QUEUED_OFFLINE',
+      'SUBMITTED_ONLINE',
       referenceDate
     );
 
-    if (isOnline) {
-      const receipts = await this.transportService.dispatchReservation(record);
+    // Browsers sometimes report "offline" while the network works (VPNs, some Macs),
+    // so the booking is always sent first; it is only queued if sending failed while
+    // the browser says it is offline.
+    const receipts = await this.transportService.dispatchReservation(record);
+    if (isOnline || wasReservationDelivered({ deliveryReceipts: receipts })) {
       record.deliveryReceipts = receipts;
       this.securityGuard.recordSuccessfulSubmission(secCheck.idempotencyKey, nowMs);
       this.appendToHistory(record);
@@ -121,6 +125,7 @@ export class ReservationService {
     }
 
     // Offline Mode -> Push to Bounded Offline Queue (max 5 items)
+    record.status = 'QUEUED_OFFLINE';
     const queue = this.getOfflineQueue();
     const maxQueue = this.securityGuard.getPolicy().maxOfflineQueueSize;
     if (queue.length >= maxQueue) {
