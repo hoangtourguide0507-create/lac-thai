@@ -7,7 +7,7 @@
     "priceVnd": 220000,
     "priceFormatted": "220.000 đ",
     "description": "Cá trê đánh bông chiên giòn rụm dùng kèm sốt gỏi xoài xanh chua cay chuẩn vị Bangkok.",
-    "imageUrl": "media/uploads/images/Goi%20Ca%20Tre.jpg",
+    "imageUrl": "media/uploads/images/Goi%20Ca%20Tre.webp",
     "isBestSeller": true,
     "isSpicy": true
   },
@@ -19,7 +19,7 @@
     "priceVnd": 195000,
     "priceFormatted": "195.000 đ",
     "description": "Món gỏi quốc hồn quốc túy Thái Lan giã tay thấm đẫm vị chua thanh của chanh, ngọt dịu đường thốt nốt.",
-    "imageUrl": "media/uploads/images/56.jpg",
+    "imageUrl": "media/uploads/images/56.webp",
     "isBestSeller": true,
     "isSpicy": true
   },
@@ -31,7 +31,7 @@
     "priceVnd": 250000,
     "priceFormatted": "250.000 đ",
     "description": "Súp tôm chua cay nấu cùng sả, riềng non, lá chanh Thái (Kaffir Lime) và nấm rơm tươi.",
-    "imageUrl": "media/uploads/images/Ca%20Ri%20Xanh%20-%20Tom.jpg",
+    "imageUrl": "media/uploads/images/Ca%20Ri%20Xanh%20-%20Tom.webp",
     "isBestSeller": true,
     "isSpicy": true
   },
@@ -43,7 +43,7 @@
     "priceVnd": 250000,
     "priceFormatted": "250.000 đ",
     "description": "Sợi bánh phở Thái xào lửa lớn cùng tôm tươi, sốt me chua ngọt, đậu phộng rang và giá hẹ.",
-    "imageUrl": "media/uploads/images/Pad%20Thai.jpg",
+    "imageUrl": "media/uploads/images/Pad%20Thai.webp",
     "isBestSeller": true,
     "isSpicy": false
   },
@@ -55,7 +55,7 @@
     "priceVnd": 250000,
     "priceFormatted": "250.000 đ",
     "description": "Cơm chiên hải sản, hạt điều, nho khô và chà bông trình bày trong trái thơm chín mọng.",
-    "imageUrl": "media/uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.jpg",
+    "imageUrl": "media/uploads/images/Ca%20Chem%20Chien%20Sot%20Xoai.webp",
     "isBestSeller": false,
     "isSpicy": false
   },
@@ -67,7 +67,7 @@
     "priceVnd": 95000,
     "priceFormatted": "95.000 đ",
     "description": "Nếp Thái đồ dẻo thơm lá dứa, hòa quyện cốt dừa béo ngậy và xoài chín ngọt lịm.",
-    "imageUrl": "media/uploads/images/Ca%20Cuon%20La%20Dua.jpg",
+    "imageUrl": "media/uploads/images/Ca%20Cuon%20La%20Dua.webp",
     "isBestSeller": true,
     "isSpicy": false
   },

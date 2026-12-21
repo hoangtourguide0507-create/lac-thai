@@ -2,14 +2,20 @@
   "home": {
     "metaTitle": "Nhà hàng Lạc Thái | Vị Thái Chuẩn Cho Người Sành - Ẩm Thực Thái Lan Từ 1999",
     "metaDescription": "Nhà hàng Lạc Thái phục vụ ẩm thực Thái Lan chính thống tại TP.HCM. Khám phá thực đơn đặc sắc và đặt bàn trực tuyến tại Quận 1 & Thảo Điền.",
-    "heroImage": "media/uploads/images/Cover%20website.jpg",
+    "heroImage": "media/uploads/images/Cover%20website.webp",
     "heroPrimaryCta": "Đặt bàn ngay",
     "heroSecondaryCta": "Khám phá Thực đơn",
     "storyEyebrow": "Câu chuyện",
     "storyTitle": "Đánh thức ngũ vị Thái Lan giữa lòng Sài Gòn",
     "stats": [
-      { "value": "1999", "label": "Năm Lạc Thái đón những thực khách đầu tiên" },
-      { "value": "25+", "label": "Năm danh tiếng, cùng đầu bếp Thái bản xứ — Best Thai food in Viet Nam" }
+      {
+        "value": "1999",
+        "label": "Năm Lạc Thái đón những thực khách đầu tiên"
+      },
+      {
+        "value": "25+",
+        "label": "Năm danh tiếng, cùng đầu bếp Thái bản xứ — Best Thai food in Viet Nam"
+      }
     ],
     "storyLinkLabel": "Câu chuyện Lạc Thái",
     "spacesEyebrow": "Không gian",
@@ -25,12 +31,18 @@
     "metaTitle": "Về Chúng Tôi | Nhà hàng Lạc Thái — Vị Thái Chuẩn Cho Người Sành",
     "metaDescription": "Khám phá câu chuyện thương hiệu Nhà hàng Lạc Thái từ năm 1999: hơn 25 năm phục vụ ẩm thực Thái Lan chuẩn vị tại Quận 1 và Thảo Điền.",
     "heroTitle": "Câu Chuyện Lạc Thái",
-    "heroImage": "media/uploads/images/DSC00676(1).JPG",
+    "heroImage": "media/uploads/images/DSC00676(1).webp",
     "storyEyebrow": "Tinh hoa xứ sở Chùa Vàng",
     "storyTitle": "Nơi Hội Tụ Của Những Người Sành Ẩm Thực Thái",
     "pillars": [
-      { "title": "Đầu Bếp Thái Bản Xứ", "text": "Chế biến tỉ mỉ từ nguyên liệu thảo mộc tươi ngon chuẩn vị Hoàng gia." },
-      { "title": "Kiến Trúc Nghệ Thuật", "text": "Giao thoa giữa nét cổ điển Đông Dương và văn hóa Thái Lan đương đại." }
+      {
+        "title": "Đầu Bếp Thái Bản Xứ",
+        "text": "Chế biến tỉ mỉ từ nguyên liệu thảo mộc tươi ngon chuẩn vị Hoàng gia."
+      },
+      {
+        "title": "Kiến Trúc Nghệ Thuật",
+        "text": "Giao thoa giữa nét cổ điển Đông Dương và văn hóa Thái Lan đương đại."
+      }
     ],
     "branchesEyebrow": "Hệ thống nhà hàng",
     "branchesTitle": "Hai Chi Nhánh Tại TP. Hồ Chí Minh"
@@ -39,7 +51,7 @@
     "metaTitle": "Thực Đơn Nhà Hàng Lạc Thái | Mạc Thị Bưởi (Q.1) & Xuân Thủy (Thảo Điền)",
     "heroEyebrow": "Royal Thai Cuisine",
     "heroTitle": "Thực Đơn Nhà Hàng Lạc Thái",
-    "heroImage": "media/uploads/images/Goi%20Ca%20Tre.jpg",
+    "heroImage": "media/uploads/images/Goi%20Ca%20Tre.webp",
     "heroIntro": "Thưởng thức hơn 100 mỹ vị Thái Lan chính thống tại hai chi nhánh Quận 1 và Thảo Điền.",
     "searchEyebrow": "Tra cứu",
     "searchTitle": "Tra Cứu Nhanh Món Đặc Sắc & Thức Uống",
@@ -50,7 +62,7 @@
     "metaDescription": "Khám phá văn hóa ẩm thực Thái Lan, bí quyết gia vị thảo mộc và tin tức sự kiện mới nhất tại Nhà hàng Lạc Thái.",
     "heroEyebrow": "Thai culinary stories",
     "heroTitle": "Blog & Cẩm Nang Ẩm Thực Thái",
-    "heroImage": "media/uploads/images/56.jpg",
+    "heroImage": "media/uploads/images/56.webp",
     "heroIntro": "Chuyện về nguyên liệu, văn hóa bàn tiệc xứ Chùa Vàng và các sự kiện đặc sắc tại Lạc Thái."
   },
   "contact": {
@@ -65,7 +77,7 @@
     "metaDescription": "Đặt bàn trực tuyến tại Nhà hàng Lạc Thái Quận 1 (71/1 Mạc Thị Bưởi) và Thảo Điền (48bis Xuân Thủy). Nhận mã xác nhận #LT-xxxxxx tức thì.",
     "heroEyebrow": "Table reservation",
     "heroTitle": "Đặt Bàn Trực Tuyến",
-    "heroImage": "media/uploads/images/TOM_7590-HDR%20copy%20(1).jpg",
+    "heroImage": "media/uploads/images/TOM_7590-HDR%20copy%20(1).webp",
     "heroIntro": "Đặt chỗ trước để Nhà hàng Lạc Thái chuẩn bị không gian chu đáo nhất cho buổi tiệc của Quý khách.",
     "formEyebrow": "Thông tin",
     "formTitle": "Thông Tin Đặt Bàn"
