@@ -5,6 +5,8 @@ description: Tự động xử lý, chuẩn hóa và xuất bản bài Blog mớ
 
 # Kỹ Năng Quản Lý Nội Dung & Thực Đơn Tự Động — Nhà Hàng Lạc Thái (`lacthai-content-manager`)
 
+> **Nội dung website nằm trong `src/content/*.json`** (bài Blog: `blog-posts.json`, trang thực đơn: `branch-menus.json`, …). Chủ nhà hàng sửa các tệp này qua trang quản trị `/admin` (xem `docs/ADMIN.md`). Khi Agent đăng bài hoặc thay thực đơn, ghi kết quả vào đúng tệp JSON đó (ảnh dạng `media/...`), rồi chạy `npm test`: `src/content/__tests__/live-content.test.ts` kiểm tra nội dung và ảnh.
+
 Kỹ năng này được kích hoạt tự động mỗi khi người dùng yêu cầu AI Agent:
 1. **Đăng bài Blog / Tin tức mới** (hoặc cập nhật bài viết).
 2. **Thay Thực đơn (Menu)** cho chi nhánh Mạc Thị Bưởi (`mac-thi-buoi`) hoặc chi nhánh Xuân Thủy (`xuan-thuy`).
