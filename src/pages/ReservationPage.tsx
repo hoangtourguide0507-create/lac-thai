@@ -10,10 +10,10 @@ import {
   wasReservationDelivered,
 } from '../services/reservation-transport.service';
 import { PageHero } from '../components/common/PageHero';
+import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 import { getBookableTimes, groupTimesByMeal } from '../services/opening-hours.service';
-import { mediaUrl } from '../data/media';
 
 const QUICK_NOTE_TAGS = [
   'Khu vực riêng tư',
@@ -32,10 +32,10 @@ function getTodayDateString(): string {
 }
 
 export const ReservationPage: React.FC = () => {
+  const page = SITE_PAGES.reservation;
   useDocumentMeta({
-    title: 'Đặt Bàn Trực Tuyến | Nhà hàng Lạc Thái — Mạc Thị Bưởi & Xuân Thủy',
-    description:
-      'Đặt bàn trực tuyến tại Nhà hàng Lạc Thái Quận 1 (71/1 Mạc Thị Bưởi) và Thảo Điền (48bis Xuân Thủy). Nhận mã xác nhận #LT-xxxxxx tức thì.',
+    title: page.metaTitle,
+    description: page.metaDescription,
   });
 
   const [formLoadedAt] = useState<number>(() => Date.now() - 2500);
@@ -142,23 +142,19 @@ export const ReservationPage: React.FC = () => {
   return (
     <div>
       <PageHero
-        eyebrow="Table reservation"
-        title="Đặt Bàn Trực Tuyến"
-        imageUrl={mediaUrl('uploads/images/TOM_7590-HDR%20copy%20(1).jpg')}
-        intro={
-          <p>
-            Đặt chỗ trước để Nhà hàng Lạc Thái chuẩn bị không gian chu đáo nhất cho buổi tiệc của Quý khách.
-          </p>
-        }
+        eyebrow={page.heroEyebrow}
+        title={page.heroTitle}
+        imageUrl={page.heroImage}
+        intro={<p>{page.heroIntro}</p>}
       />
 
       <section className="section">
         <div className="container-wide grid grid-cols-1 gap-20 lg:grid-cols-12 lg:gap-12">
           {/* Booking Form */}
           <div className="lg:col-span-7">
-            <span className="eyebrow">Thông tin</span>
+            <span className="eyebrow">{page.formEyebrow}</span>
             <h2 className="mt-6 font-serif text-4xl text-[#F3EDE2] sm:text-5xl">
-              Thông Tin Đặt Bàn
+              {page.formTitle}
             </h2>
             <div className="mt-8 border-l border-[#C9A96E]/50 pl-5 text-[13px] text-[#F3EDE2]/70">
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A96E]">

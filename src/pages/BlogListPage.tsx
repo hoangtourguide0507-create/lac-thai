@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { defaultBlogService } from '../services/blog.service';
+import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { PageHero } from '../components/common/PageHero';
-import { mediaUrl } from '../data/media';
 
 export const BlogListPage: React.FC = () => {
+  const copy = SITE_PAGES.blog;
   useDocumentMeta({
-    title: 'Blog & Cẩm Nang Ẩm Thực Thái Lan | Nhà hàng Lạc Thái',
-    description:
-      'Khám phá văn hóa ẩm thực Thái Lan, bí quyết gia vị thảo mộc và tin tức sự kiện mới nhất tại Nhà hàng Lạc Thái.',
+    title: copy.metaTitle,
+    description: copy.metaDescription,
   });
 
   const [page, setPage] = useState(1);
@@ -25,14 +25,10 @@ export const BlogListPage: React.FC = () => {
   return (
     <div>
       <PageHero
-        eyebrow="Thai culinary stories"
-        title="Blog & Cẩm Nang Ẩm Thực Thái"
-        imageUrl={mediaUrl('uploads/images/56.jpg')}
-        intro={
-          <p>
-            Chuyện về nguyên liệu, văn hóa bàn tiệc xứ Chùa Vàng và các sự kiện đặc sắc tại Lạc Thái.
-          </p>
-        }
+        eyebrow={copy.heroEyebrow}
+        title={copy.heroTitle}
+        imageUrl={copy.heroImage}
+        intro={<p>{copy.heroIntro}</p>}
       />
 
       <section className="section !pt-16">

@@ -41,7 +41,7 @@ describe('scripts/postbuild-pages.mjs (GitHub Pages: one HTML file per page)', (
     }
 
     const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
-    const blogCount = readFileSync('src/data/blog-posts.data.ts', 'utf8').match(/\bslug:/g)?.length ?? 0;
+    const blogCount = JSON.parse(readFileSync('src/content/blog-posts.json', 'utf8')).length;
     expect(sitemap.match(/<url>/g)).toHaveLength(12 + blogCount);
     expect(sitemap).toContain('<loc>https://hoangtourguide0507-create.github.io/lac-thai/</loc>');
     expect(readFileSync(join(dist, 'robots.txt'), 'utf8')).toContain(

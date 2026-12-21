@@ -39,13 +39,11 @@ const STATIC_PAGES = [
   ['quy-dinh', `Quy Định Chung | ${BRAND}`],
 ];
 
-// Blog posts: read slug + title pairs from the data file.
-const blogSource = readFileSync(join(here, '../src/data/blog-posts.data.ts'), 'utf8');
-const blogPages = [...blogSource.matchAll(/slug:\s*'([^']+)',\s*\n\s*title:\s*'((?:[^'\\]|\\.)*)'/g)].map(
-  ([, slug, title]) => [`tin-tuc/${slug}`, `${title.replace(/\\'/g, "'")} | Blog ${BRAND}`]
-);
+// Blog posts: read slug + title pairs from the content file edited in /admin.
+const blogPosts = JSON.parse(readFileSync(join(here, '../src/content/blog-posts.json'), 'utf8'));
+const blogPages = blogPosts.map(({ slug, title }) => [`tin-tuc/${slug}`, `${title} | Blog ${BRAND}`]);
 if (blogPages.length === 0) {
-  console.error('postbuild-pages: no blog posts found — check the slug/title pattern.');
+  console.error('postbuild-pages: no blog posts found — check src/content/blog-posts.json.');
   process.exit(1);
 }
 
