@@ -12,14 +12,14 @@ export interface OpeningHoursProps {
  */
 export const OpeningHours: React.FC<OpeningHoursProps> = ({ schedule, className }) => (
   <dl
-    className={['grid grid-cols-[auto_1fr] gap-x-5 gap-y-2', className]
+    className={['grid grid-cols-1 gap-x-5 gap-y-1 min-[400px]:grid-cols-[auto_minmax(0,1fr)] min-[400px]:gap-y-2', className]
       .filter(Boolean)
       .join(' ')}
   >
     {schedule.map((period) => (
       <React.Fragment key={period.days}>
         <dt className="whitespace-nowrap opacity-60">{period.days}</dt>
-        <dd className="tabular-nums">
+        <dd className="mb-2 tabular-nums min-[400px]:mb-0">
           {period.slots.map((slot) => (
             <span key={slot} className="block whitespace-nowrap">
               {slot}

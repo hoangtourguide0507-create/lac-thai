@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { Menu, X, WifiOff, ChevronDown } from 'lucide-react';
 import { BRANCHES, BRAND_INFO } from '../../data/branches.data';
 import { BRAND_ASSETS } from '../../data/brand-assets.data';
@@ -60,6 +61,21 @@ export const AppLayout: React.FC = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  // While the phone menu is open: keep the page behind still, close on Esc.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileMenuOpen]);
 
   const handleReconnect = useCallback(() => {
     void defaultReservationService.flushOfflineQueue();
@@ -158,6 +174,8 @@ export const AppLayout: React.FC = () => {
             <button
               type="button"
               aria-label="Mở menu điều hướng"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-drawer"
               onClick={() => setMobileMenuOpen(true)}
               className="-ml-2 p-2 text-[#F3EDE2]"
             >
@@ -186,18 +204,24 @@ export const AppLayout: React.FC = () => {
             </nav>
             <Link
               to="/dat-ban"
-              className="border border-[#C9A96E] px-4 py-2.5 text-[#C9A96E] transition-colors duration-300 hover:bg-[#C9A96E] hover:text-[#0A100E] lg:px-6 lg:py-3"
+              className="whitespace-nowrap border border-[#C9A96E] px-3 py-2.5 tracking-[0.18em] text-[#C9A96E] transition-colors duration-300 hover:bg-[#C9A96E] hover:text-[#0A100E] sm:px-4 sm:tracking-[0.24em] lg:px-6 lg:py-3"
             >
               Đặt bàn
             </Link>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
-        {mobileMenuOpen && (
+        {/* Mobile Drawer — rendered on <body>: the header's blur effect would otherwise
+            squeeze a full-screen layer into the header's own 80px height. */}
+        {mobileMenuOpen &&
+          createPortal(
           <div
+            id="mobile-drawer"
             data-testid="mobile-drawer"
-            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#0A100E] px-7 py-6 lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu điều hướng"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-[#0A100E] px-7 py-6 lg:hidden"
           >
             <div className="flex items-center justify-between">
               <img src={BRAND_ASSETS.logoFull} alt="Lạc Thái" className="h-12 w-auto" />
@@ -229,7 +253,8 @@ export const AppLayout: React.FC = () => {
                 Đặt bàn ngay
               </Link>
             </nav>
-          </div>
+          </div>,
+          document.body
         )}
       </header>
 

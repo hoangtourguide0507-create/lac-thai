@@ -1,9 +1,14 @@
+import { createPortal } from 'react-dom';
 import React, { useState, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { BRANCHES } from '../data/branches.data';
 import { ReservationFormInput, ReservationRecord } from '../domain/models';
 import { defaultReservationService } from '../services/reservation.service';
-import { wasReservationDelivered } from '../services/reservation-transport.service';
+import {
+  buildReservationContactLinks,
+  buildReservationMessage,
+  wasReservationDelivered,
+} from '../services/reservation-transport.service';
 import { PageHero } from '../components/common/PageHero';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
@@ -107,6 +112,16 @@ export const ReservationPage: React.FC = () => {
       );
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const [messageCopied, setMessageCopied] = useState(false);
+  const copyReservationMessage = async (record: ReservationRecord) => {
+    try {
+      await navigator.clipboard.writeText(buildReservationMessage(record));
+      setMessageCopied(true);
+    } catch {
+      setMessageCopied(false);
     }
   };
 
@@ -447,14 +462,15 @@ export const ReservationPage: React.FC = () => {
       </section>
 
       {/* Reservation Confirmation Modal */}
-      {confirmedRecord && (
+      {confirmedRecord &&
+        createPortal(
         <div
           data-testid="reservation-success-modal"
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A100E]/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex justify-center overflow-y-auto overscroll-contain bg-[#0A100E]/92 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-lg border border-[#C9A96E]/40 bg-[#0F1714] px-8 py-12 text-center sm:px-12">
+          <div className="my-auto w-full max-w-lg border border-[#C9A96E]/40 bg-[#0F1714] px-6 py-10 text-center sm:px-12 sm:py-12">
             <span className="eyebrow">
               {confirmedNeedsCall ? 'Thông tin đặt bàn' : 'Phiếu xác nhận đặt bàn'}
             </span>
@@ -462,21 +478,47 @@ export const ReservationPage: React.FC = () => {
             <span className="rule mx-auto mt-6" />
 
             {confirmedNeedsCall && (
-              <p
+              <div
                 data-testid="reservation-call-notice"
                 role="alert"
-                className="mt-8 border border-[#C9A96E]/50 px-5 py-4 text-left text-[14px] leading-relaxed text-[#F3EDE2]"
+                className="mt-8 border border-[#C9A96E]/50 px-5 py-5 text-left text-[14px] leading-relaxed text-[#F3EDE2]"
               >
-                Yêu cầu của Quý khách <strong>chưa được chuyển tự động</strong> tới nhà hàng.
-                Vui lòng gọi Hotline{' '}
-                <a
-                  href={`tel:${confirmedRecord.branchHotline.replace(/\s+/g, '')}`}
-                  className="font-semibold text-[#C9A96E] underline"
+                <p>
+                  Để Lễ tân giữ bàn, Quý khách vui lòng gửi thông tin bên dưới tới chi nhánh
+                  bằng một chạm — nội dung đã được soạn sẵn. Hoặc gọi Hotline{' '}
+                  <a
+                    href={buildReservationContactLinks(confirmedRecord).call}
+                    className="font-semibold text-[#C9A96E] underline"
+                  >
+                    {confirmedRecord.branchHotline}
+                  </a>
+                  .
+                </p>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <a
+                    href={buildReservationContactLinks(confirmedRecord).sms}
+                    className="btn-gold !w-full"
+                  >
+                    Gửi tin nhắn SMS
+                  </a>
+                  <a
+                    href={buildReservationContactLinks(confirmedRecord).zalo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => void copyReservationMessage(confirmedRecord)}
+                    className="btn-line !w-full"
+                  >
+                    Nhắn qua Zalo
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void copyReservationMessage(confirmedRecord)}
+                  className="mt-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#F3EDE2]/60 underline-offset-4 hover:text-[#C9A96E] hover:underline"
                 >
-                  {confirmedRecord.branchHotline}
-                </a>{' '}
-                để Lễ tân giữ bàn cho Quý khách.
-              </p>
+                  {messageCopied ? 'Đã sao chép nội dung — dán vào Zalo để gửi' : 'Sao chép nội dung đặt bàn'}
+                </button>
+              </div>
             )}
 
             <dl className="mt-8 border-b border-[#F3EDE2]/12 text-left">
@@ -512,14 +554,18 @@ export const ReservationPage: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setConfirmedRecord(null)}
+                onClick={() => {
+                  setConfirmedRecord(null);
+                  setMessageCopied(false);
+                }}
                 className="btn-gold"
               >
                 Hoàn tất & Đóng
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

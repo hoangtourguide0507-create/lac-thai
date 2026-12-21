@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, within, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { ReservationPage } from '../ReservationPage';
@@ -112,7 +112,34 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
 
     // No booking webhook is configured in tests, so the guest must be told to call
     // instead of being shown a confirmation nobody at the restaurant received.
-    expect(screen.getByTestId('reservation-call-notice')).toHaveTextContent(/gọi Hotline/i);
+    const notice = screen.getByTestId('reservation-call-notice');
+    expect(notice).toHaveTextContent(/gọi Hotline/i);
+
+    // …and can hand the booking to the branch in one tap, text written for them
+    const sms = within(notice).getByRole('link', { name: 'Gửi tin nhắn SMS' });
+    const smsHref = sms.getAttribute('href') ?? '';
+    expect(smsHref.startsWith('sms:0906678283?&body=')).toBe(true);
+    const smsBody = decodeURIComponent(smsHref.split('body=')[1]);
+    expect(smsBody).toContain('Đặt bàn Nhà hàng Lạc Thái');
+    expect(smsBody).toContain('Khách: Nguyễn Văn An - 0906678283');
+    expect(smsBody).toContain('Thời gian: 19:00 ngày 25/12/2026');
+    expect(smsBody).toContain('Số khách: 6');
+    expect(within(notice).getByRole('link', { name: 'Nhắn qua Zalo' })).toHaveAttribute(
+      'href',
+      'https://zalo.me/0906678283'
+    );
+    expect(within(notice).getByRole('link', { name: '0906 67 82 83' })).toHaveAttribute(
+      'href',
+      'tel:0906678283'
+    );
+
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    await user.click(within(notice).getByRole('button', { name: 'Sao chép nội dung đặt bàn' }));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Số khách: 6'));
+    expect(
+      await within(notice).findByRole('button', { name: /Đã sao chép nội dung/ })
+    ).toBeInTheDocument();
     expect(screen.getByText('Thông tin đặt bàn')).toBeInTheDocument();
 
     const downloadIcsBtn = screen.getByRole('button', {

@@ -25,6 +25,9 @@
 
   html {
     scroll-behavior: smooth;
+    /* iPhone Safari lets the page slide sideways unless html clips too.
+       clip (not hidden) keeps the sticky header working. */
+    overflow-x: clip;
   }
 
   body {
@@ -34,6 +37,7 @@
     font-weight: 500;
     letter-spacing: 0.01em;
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 

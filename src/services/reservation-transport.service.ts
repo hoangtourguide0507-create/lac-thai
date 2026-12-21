@@ -70,6 +70,34 @@ export function generateReservationIcsCalendar(record: ReservationRecord): strin
   ].join('\r\n');
 }
 
+/** The booking as a short text the guest can send to the branch by SMS or Zalo. */
+export function buildReservationMessage(record: ReservationRecord): string {
+  const [yyyy, mm, dd] = record.date.split('-');
+  return [
+    `Đặt bàn Nhà hàng Lạc Thái - ${record.title}`,
+    `Mã: ${record.id}`,
+    `Khách: ${record.fullname} - ${record.phone}`,
+    `Thời gian: ${record.time} ngày ${dd}/${mm}/${yyyy}`,
+    `Số khách: ${record.quantity}`,
+    ...(record.message?.trim() ? [`Ghi chú: ${record.message.trim()}`] : []),
+  ].join('\n');
+}
+
+/** Links that hand the booking to the branch hotline straight from the guest's phone. */
+export function buildReservationContactLinks(record: ReservationRecord): {
+  sms: string;
+  zalo: string;
+  call: string;
+} {
+  const phone = record.branchHotline.replace(/\s+/g, '');
+  return {
+    // "?&body=" is read correctly by both iPhone and Android messaging apps
+    sms: `sms:${phone}?&body=${encodeURIComponent(buildReservationMessage(record))}`,
+    zalo: `https://zalo.me/${phone}`,
+    call: `tel:${phone}`,
+  };
+}
+
 /** True when at least one channel actually passed the booking to the restaurant. */
 export function wasReservationDelivered(record: { deliveryReceipts?: ReservationDeliveryReceipt[] }): boolean {
   return (record.deliveryReceipts ?? []).some((r) => r.delivered);

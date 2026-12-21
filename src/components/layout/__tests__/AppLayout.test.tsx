@@ -37,9 +37,16 @@ describe('AppLayout — Header, MobileDrawer, Footer, OfflineBanner (TDD)', () =
     );
 
     const openBtn = screen.getByRole('button', { name: /Mở menu điều hướng/i });
+    expect(openBtn).toHaveAttribute('aria-expanded', 'false');
     await user.click(openBtn);
 
-    expect(screen.getByTestId('mobile-drawer')).toBeInTheDocument();
+    // Full-screen layer lives on <body>, outside the blurred header that used to
+    // squeeze it into the header's 80px height on phones.
+    const drawer = screen.getByTestId('mobile-drawer');
+    expect(drawer.parentElement).toBe(document.body);
+    expect(screen.getByTestId('site-header')).not.toContainElement(drawer);
+    expect(openBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(document.body.style.overflow).toBe('hidden');
     expect(
       screen.getByRole('link', { name: /Không gian Mạc Thị Bưởi/i })
     ).toBeInTheDocument();
@@ -47,6 +54,12 @@ describe('AppLayout — Header, MobileDrawer, Footer, OfflineBanner (TDD)', () =
     const closeBtn = screen.getByRole('button', { name: /Đóng menu/i });
     await user.click(closeBtn);
 
+    expect(screen.queryByTestId('mobile-drawer')).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
+
+    // Esc closes it too
+    await user.click(openBtn);
+    await user.keyboard('{Escape}');
     expect(screen.queryByTestId('mobile-drawer')).not.toBeInTheDocument();
   });
 
