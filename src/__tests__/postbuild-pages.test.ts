@@ -1,17 +1,52 @@
 import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
+import sharp from 'sharp';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const TEMPLATE = `<!DOCTYPE html><html><head>
+<meta name="description" content="Nhà hàng chuyên phục vụ các món ăn Thái Lan." />
 <meta property="og:url" content="https://lacthai.vn/" />
+<meta property="og:type" content="website" />
+<meta property="og:description" content="Nhà hàng chuyên phục vụ các món ăn Thái Lan." />
 <meta property="og:title" content="Nhà hàng Lạc Thái | Best Thai food in Viet Nam" />
 <meta property="og:image" content="https://lacthai.vn/og-image.jpg" />
 <title>Nhà hàng Lạc Thái | Best Thai food in Viet Nam</title>
 </head><body><div id="root"></div></body></html>`;
 
 describe('scripts/postbuild-pages.mjs (GitHub Pages: one HTML file per page)', () => {
+  it('gives each blog post its own 1200x630 JPG share picture and description', async () => {
+    const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
+    writeFileSync(join(dist, 'index.html'), TEMPLATE);
+    const posts: Array<{ slug: string; excerpt: string; thumbnailUrl: string }> = JSON.parse(
+      readFileSync('src/content/blog-posts.json', 'utf8')
+    );
+    const [withCover, withoutCover] = posts;
+    const coverPath = decodeURIComponent(withCover.thumbnailUrl);
+    mkdirSync(join(dist, coverPath, '..'), { recursive: true });
+    copyFileSync(join('public', coverPath), join(dist, coverPath));
+
+    execFileSync('node', ['scripts/postbuild-pages.mjs', dist, 'https://lacthai.vn']);
+
+    const html = readFileSync(join(dist, `tin-tuc/${withCover.slug}.html`), 'utf8');
+    const image = `https://lacthai.vn/og/tin-tuc/${withCover.slug}.jpg`;
+    expect(html).toContain(`<meta property="og:image" content="${image}" />`);
+    expect(html).toContain('<meta property="og:image:width" content="1200" />');
+    expect(html).toContain('<meta property="og:image:height" content="630" />');
+    expect(html).toContain('<meta property="og:type" content="article" />');
+    const excerpt = withCover.excerpt.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    expect(html).toContain(`<meta property="og:description" content="${excerpt}" />`);
+    expect(html).toContain(`<meta name="description" content="${excerpt}" />`);
+
+    const meta = await sharp(join(dist, `og/tin-tuc/${withCover.slug}.jpg`)).metadata();
+    expect([meta.format, meta.width, meta.height]).toEqual(['jpeg', 1200, 630]);
+
+    // A post whose cover is not in the build keeps the site-wide picture.
+    const fallback = readFileSync(join(dist, `tin-tuc/${withoutCover.slug}.html`), 'utf8');
+    expect(fallback).toContain('<meta property="og:image" content="https://lacthai.vn/og-image.jpg" />');
+  });
+
   it('writes a 200-status HTML file per page with its own title, plus sitemap and robots', () => {
     const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
     writeFileSync(join(dist, 'index.html'), TEMPLATE);
