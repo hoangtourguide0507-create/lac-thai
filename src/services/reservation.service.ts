@@ -4,7 +4,7 @@ import {
   ReservationRecord,
   ReservationSyncStatus,
 } from '../domain/models';
-import { validateReservationInput } from '../domain/schemas/reservation.schema';
+import { formatLocalDateYmd, validateReservationInput } from '../domain/schemas/reservation.schema';
 import { AnalyticsService, defaultAnalyticsService } from './analytics.service';
 import {
   defaultReservationTransportService,
@@ -22,6 +22,7 @@ export class ReservationService {
   private readonly transportService: ReservationTransportService;
   private readonly securityGuard: SecurityGuardService;
   private readonly analyticsService: AnalyticsService;
+  private isFlushing = false;
 
   constructor(
     transportService: ReservationTransportService = defaultReservationTransportService,
@@ -151,24 +152,45 @@ export class ReservationService {
     }
   }
 
-  public async flushOfflineQueue(): Promise<ReservationRecord[]> {
-    const queue = this.getOfflineQueue();
-    if (queue.length === 0) return [];
+  /**
+   * Sends the bookings saved while offline. A booking leaves the queue only once the
+   * restaurant received it, or when its date has passed; otherwise it is retried later.
+   */
+  public async flushOfflineQueue(now: Date = new Date()): Promise<ReservationRecord[]> {
+    if (this.isFlushing) return [];
+    this.isFlushing = true;
+    try {
+      const syncedRecords: ReservationRecord[] = [];
+      for (const item of this.getOfflineQueue()) {
+        const isPast = item.date < formatLocalDateYmd(now);
+        const receipts = isPast
+          ? item.deliveryReceipts
+          : await this.transportService.dispatchReservation(item);
+        if (!isPast && !wasReservationDelivered({ deliveryReceipts: receipts })) continue;
 
-    const syncedRecords: ReservationRecord[] = [];
-    for (const item of queue) {
-      const receipts = await this.transportService.dispatchReservation(item);
-      const updated: ReservationRecord = {
-        ...item,
-        status: 'SYNCED_FROM_OFFLINE',
-        deliveryReceipts: receipts,
-      };
-      syncedRecords.push(updated);
-      this.updateHistoryItem(updated);
+        const updated: ReservationRecord = {
+          ...item,
+          status: 'SYNCED_FROM_OFFLINE',
+          deliveryReceipts: receipts,
+        };
+        if (!isPast) syncedRecords.push(updated);
+        this.updateHistoryItem(updated);
+        this.removeFromQueue(item.id);
+      }
+      return syncedRecords;
+    } finally {
+      this.isFlushing = false;
     }
+  }
 
-    localStorage.removeItem(OFFLINE_QUEUE_KEY);
-    return syncedRecords;
+  private removeFromQueue(id: string): void {
+    // Read again: a booking may have been queued while this one was being sent.
+    const remaining = this.getOfflineQueue().filter((item) => item.id !== id);
+    if (remaining.length > 0) {
+      localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(remaining));
+    } else {
+      localStorage.removeItem(OFFLINE_QUEUE_KEY);
+    }
   }
 
   public getReservationHistory(): ReservationRecord[] {

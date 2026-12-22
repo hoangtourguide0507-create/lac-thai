@@ -140,6 +140,7 @@
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.24em;
+    text-align: center;
     text-transform: uppercase;
     border: 1px solid transparent;
     border-radius: 0;
@@ -227,7 +228,8 @@
     border-radius: 0;
     background: transparent;
     padding: 0.8rem 0;
-    font-size: 15px;
+    /* Below 16px, iPhone Safari zooms in on focus and the page then slides sideways. */
+    font-size: 16px;
     color: var(--color-ivory);
     transition: border-color 0.3s ease;
   }
@@ -318,6 +320,8 @@
     justify-content: center;
     width: 100%;
     aspect-ratio: 16 / 10;
+    /* Keeps a two-line title clear of the button at the bottom */
+    padding-bottom: 3.5rem;
     overflow: hidden;
     border-radius: 24px;
     background: var(--color-lacquer-raised);
@@ -330,6 +334,7 @@
   @media (min-width: 768px) {
     .menu-book-card {
       aspect-ratio: 4 / 5;
+      padding-bottom: 0;
       border-radius: 32px;
     }
   }

@@ -22,7 +22,9 @@ import sharp from 'sharp';
 
 const [, , distArg = 'dist', siteArg = 'https://lacthai.vn'] = process.argv;
 const dist = distArg;
-const site = siteArg.replace(/\/+$/, '');
+// GitHub reports an http:// address while it has no certificate of its own for the domain
+// (HTTPS then comes from Cloudflare). Search engines and share previews must get https.
+const site = siteArg.replace(/\/+$/, '').replace(/^http:\/\//i, 'https://');
 const here = dirname(fileURLToPath(import.meta.url));
 
 const BRAND = 'Nhà hàng Lạc Thái';

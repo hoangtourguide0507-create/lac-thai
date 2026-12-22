@@ -32,8 +32,13 @@ describe('useScrollReveal — sections rise into view as the guest scrolls (TDD)
     const unobserve = vi.fn();
     const disconnect = vi.fn();
     class FakeObserver {
-      constructor(cb: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+      constructor(
+        cb: (entries: Partial<IntersectionObserverEntry>[]) => void,
+        options: IntersectionObserverInit
+      ) {
         trigger = cb;
+        // Sections taller than several screens must reveal as soon as they appear.
+        expect(options.threshold).toBe(0);
       }
       observe = observe;
       unobserve = unobserve;

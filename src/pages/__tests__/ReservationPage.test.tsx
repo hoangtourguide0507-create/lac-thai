@@ -63,6 +63,24 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     expect(noteTextarea.value).toBe('Khu vực riêng tư, Bàn gần cửa sổ');
   });
 
+  it('opens with the branch the guest came from, and points at the field to correct', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/dat-ban?chi-nhanh=xuan-thuy']}>
+        <ReservationPage />
+      </MemoryRouter>
+    );
+    expect(screen.getByLabelText(/Chi nhánh nhà hàng/i)).toHaveValue(
+      '48bis Xuân Thủy, Thảo Điền, TP Thủ Đức, HCM'
+    );
+
+    await user.type(screen.getByLabelText(/Họ và tên/i), 'Nguyễn Văn An');
+    await user.click(screen.getByRole('button', { name: /Xác nhận đặt bàn/i }));
+    const phone = screen.getByLabelText(/Số điện thoại/i);
+    await waitFor(() => expect(phone).toHaveFocus());
+    expect(phone.parentElement).toHaveTextContent('Vui lòng nhập số điện thoại hợp lệ');
+  });
+
   it('validates invalid input, submits valid reservation and records history', async () => {
     const user = userEvent.setup();
 
