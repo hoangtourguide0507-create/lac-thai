@@ -63,7 +63,9 @@ export function validateReservationInput(
 
   const date = input.date.trim();
   let dateIsValid = false;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  if (date.length === 0) {
+    fieldErrors.date = 'Vui lòng chọn ngày đặt bàn.';
+  } else if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     fieldErrors.date = 'Ngày đặt bàn không hợp lệ.';
   } else {
     const todayYmd = formatLocalDateYmd(referenceDate);
