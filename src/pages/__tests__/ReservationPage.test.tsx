@@ -26,6 +26,11 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     const branchSelect = screen.getByLabelText(/Chi nhánh nhà hàng/i);
     expect(branchSelect).toHaveValue('71/1 Mạc Thị Bưởi, Bến Nghé, Q1, HCM');
 
+    // Party size starts empty so the guest types it in themselves
+    const quantityInput = screen.getByLabelText(/Số lượng khách/i);
+    expect(quantityInput).toHaveValue(null);
+    expect(quantityInput).toBeRequired();
+
     // Switch to Xuân Thủy
     await user.selectOptions(
       branchSelect,
