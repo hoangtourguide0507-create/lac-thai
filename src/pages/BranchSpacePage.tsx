@@ -74,7 +74,7 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
               </div>
             </dl>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/dat-ban" className="btn-gold">
+              <Link to={`/dat-ban?chi-nhanh=${branch.id}`} className="btn-gold">
                 Đặt bàn ngay
               </Link>
               <Link to={branch.menuRoute} className="btn-line">

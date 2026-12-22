@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { defaultBlogService } from '../services/blog.service';
 import { SITE_PAGES } from '../data/site-pages.data';
@@ -17,6 +17,13 @@ export const BlogListPage: React.FC = () => {
 
   const paginated = defaultBlogService.getPaginatedPosts(page, 6, searchQuery);
 
+  // The next page is about as tall as this one, so without this the guest stays at the bottom.
+  const listRef = useRef<HTMLElement>(null);
+  const goToPage = (next: number) => {
+    setPage(next);
+    listRef.current?.scrollIntoView?.({ behavior: 'instant' as ScrollBehavior });
+  };
+
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     setPage(1);
@@ -31,7 +38,7 @@ export const BlogListPage: React.FC = () => {
         intro={<p>{copy.heroIntro}</p>}
       />
 
-      <section className="section !pt-16">
+      <section ref={listRef} className="section !pt-16">
         <div className="container-wide">
           <div className="flex flex-col justify-between gap-6 border-b border-[#F3EDE2]/10 pb-8 sm:flex-row sm:items-end">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3EDE2]/50">
@@ -82,7 +89,7 @@ export const BlogListPage: React.FC = () => {
               <button
                 type="button"
                 disabled={!paginated.hasPreviousPage}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                onClick={() => goToPage(Math.max(1, page - 1))}
                 className="text-[#F3EDE2] transition-colors hover:text-[#C9A96E] disabled:opacity-30"
               >
                 Trang trước
@@ -95,9 +102,7 @@ export const BlogListPage: React.FC = () => {
               <button
                 type="button"
                 disabled={!paginated.hasNextPage}
-                onClick={() =>
-                  setPage((p) => Math.min(paginated.totalPages, p + 1))
-                }
+                onClick={() => goToPage(Math.min(paginated.totalPages, page + 1))}
                 className="text-[#F3EDE2] transition-colors hover:text-[#C9A96E] disabled:opacity-30"
               >
                 Trang sau

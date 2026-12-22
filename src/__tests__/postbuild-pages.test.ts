@@ -47,6 +47,18 @@ describe('scripts/postbuild-pages.mjs (GitHub Pages: one HTML file per page)', (
     expect(fallback).toContain('<meta property="og:image" content="https://lacthai.vn/og-image.jpg" />');
   });
 
+  it('always publishes https addresses, even when GitHub reports the site as http', () => {
+    const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
+    writeFileSync(join(dist, 'index.html'), TEMPLATE);
+    execFileSync('node', ['scripts/postbuild-pages.mjs', dist, 'http://lacthai.vn']);
+
+    for (const file of ['index.html', 'dat-ban.html', 'sitemap.xml', 'robots.txt']) {
+      const text = readFileSync(join(dist, file), 'utf8');
+      expect(text).toContain('https://lacthai.vn/');
+      expect(text).not.toContain('http://lacthai.vn');
+    }
+  });
+
   it('writes a 200-status HTML file per page with its own title, plus sitemap and robots', () => {
     const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
     writeFileSync(join(dist, 'index.html'), TEMPLATE);

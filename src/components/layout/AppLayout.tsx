@@ -80,6 +80,8 @@ export const AppLayout: React.FC = () => {
     void defaultReservationService.flushOfflineQueue();
   }, []);
   const { isOnline } = useNetworkStatus(handleReconnect);
+  // Bookings saved offline are also retried when the guest comes back to the site.
+  useEffect(() => handleReconnect(), [handleReconnect]);
 
   useScrollReveal(pathname);
 
