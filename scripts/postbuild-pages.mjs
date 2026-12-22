@@ -7,16 +7,18 @@
  *    files every page except the home page is answered by 404.html with status 404,
  *    which tells Google the page does not exist.
  *    Each copy gets its own <title> and og:title / og:url, so links shared on
- *    Facebook or Zalo show the right page name.
+ *    Facebook or Zalo show the right page name. Blog posts also get their own
+ *    share picture (the post's cover, as a 1200x630 JPG in dist/og/) and description.
  * 2. Writes robots.txt and sitemap.xml.
  *
  * Usage: node scripts/postbuild-pages.mjs <distDir> <siteUrl>
  *   siteUrl: the site's public address, e.g. https://lacthai.vn or
  *            https://hoangtourguide0507-create.github.io/lac-thai
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const [, , distArg = 'dist', siteArg = 'https://lacthai.vn'] = process.argv;
 const dist = distArg;
@@ -42,6 +44,36 @@ const STATIC_PAGES = [
 // Blog posts: read slug + title pairs from the content file edited in /admin.
 const blogPosts = JSON.parse(readFileSync(join(here, '../src/content/blog-posts.json'), 'utf8'));
 const blogPages = blogPosts.map(({ slug, title }) => [`tin-tuc/${slug}`, `${title} | Blog ${BRAND}`]);
+
+// Facebook and Zalo want a JPG or PNG of about 1200x630; covers are mostly WebP of other sizes.
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+const shareImage = async ({ slug, thumbnailUrl }) => {
+  if (!thumbnailUrl || /^https?:/i.test(thumbnailUrl)) return null;
+  const source = join(dist, decodeURIComponent(thumbnailUrl.replace(/^\/+/, '').split(/[?#]/)[0]));
+  if (!existsSync(source)) return null;
+  const relative = `og/tin-tuc/${slug}.jpg`;
+  mkdirSync(join(dist, 'og/tin-tuc'), { recursive: true });
+  try {
+    await sharp(source)
+      .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover', position: 'attention' })
+      .flatten({ background: '#ffffff' })
+      .jpeg({ quality: 82, mozjpeg: true })
+      .toFile(join(dist, relative));
+  } catch (error) {
+    console.warn(`postbuild-pages: no share picture for ${slug} (${error.message})`);
+    return null;
+  }
+  return relative;
+};
+const blogMeta = new Map();
+for (const post of blogPosts) {
+  blogMeta.set(`tin-tuc/${post.slug}`, {
+    description: post.excerpt,
+    image: await shareImage(post),
+    type: 'article',
+  });
+}
 if (blogPages.length === 0) {
   console.error('postbuild-pages: no blog posts found — check src/content/blog-posts.json.');
   process.exit(1);
@@ -51,21 +83,40 @@ const escapeHtml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
-const pageHtml = (path, title) => {
+const pageHtml = (path, title, meta = {}) => {
   const url = path ? `${site}/${path}` : `${site}/`;
-  return template
+  const image = `${site}/${meta.image ?? 'og-image.jpg'}`;
+  let html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escapeHtml(title)}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${site}/og-image.jpg$2`)
-    .replace('</head>', `  <link rel="canonical" href="${url}" />\n  </head>`);
+    .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${image}$2`);
+  if (meta.description) {
+    const description = escapeHtml(meta.description);
+    html = html
+      .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${description}$2`)
+      .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${description}$2`);
+  }
+  if (meta.type) {
+    html = html.replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${meta.type}$2`);
+  }
+  const extra = [
+    `<meta property="og:image:secure_url" content="${image}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="${OG_WIDTH}" />`,
+    `<meta property="og:image:height" content="${OG_HEIGHT}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<link rel="canonical" href="${url}" />`,
+  ];
+  return html.replace('</head>', `  ${extra.join('\n    ')}\n  </head>`);
 };
 
 const pages = [...STATIC_PAGES, ...blogPages];
 for (const [path, title] of pages) {
   const file = path ? join(dist, `${path}.html`) : join(dist, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, pageHtml(path, title));
+  writeFileSync(file, pageHtml(path, title, blogMeta.get(path)));
 }
 
 // The content admin (/admin): served with status 200, kept out of search engines.
