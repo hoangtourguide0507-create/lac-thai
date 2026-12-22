@@ -142,11 +142,43 @@ describe('ReservationTransportService & ReservationService — End-to-End Delive
     expect(record.status).toBe('QUEUED_OFFLINE');
     expect(reservationService.getOfflineQueue()).toHaveLength(1);
 
-    // Flush queue when online
-    const synced = await reservationService.flushOfflineQueue();
+    const service = new ReservationService(
+      new ReservationTransportService({ webhookUrl: 'https://script.google.com/macros/s/mock/exec' }),
+      securityGuard,
+      analyticsService
+    );
+    const bookingDay = new Date('2026-10-17T09:00:00+07:00');
+
+    // Still no connection: the booking stays queued for the next try
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('offline'));
+    expect(await service.flushOfflineQueue(bookingDay)).toEqual([]);
+    expect(service.getOfflineQueue()).toHaveLength(1);
+    expect(service.getReservationHistory()[0].status).toBe('QUEUED_OFFLINE');
+
+    // Connection is back: sent once, even if two flushes start together
+    fetchSpy.mockReset().mockImplementation(async () => new Response(JSON.stringify({ ok: true })));
+    const [synced] = await Promise.all([
+      service.flushOfflineQueue(bookingDay),
+      service.flushOfflineQueue(bookingDay),
+    ]);
     expect(synced).toHaveLength(1);
     expect(synced[0].status).toBe('SYNCED_FROM_OFFLINE');
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(service.getOfflineQueue()).toHaveLength(0);
+    vi.restoreAllMocks();
+  });
+
+  it('stops retrying an unsent offline booking once its date has passed', async () => {
+    await reservationService.submitReservation(validInput, {
+      isOnline: false,
+      referenceDate: new Date('2026-10-17T08:00:00+07:00'),
+      nowMs: 1_005_000,
+    });
+    expect(await reservationService.flushOfflineQueue(new Date('2027-10-17T09:00:00+07:00'))).toEqual([]);
     expect(reservationService.getOfflineQueue()).toHaveLength(0);
+    const [entry] = reservationService.getReservationHistory();
+    expect(entry.status).not.toBe('QUEUED_OFFLINE');
+    expect(entry.deliveryReceipts.some((r) => r.delivered)).toBe(false);
   });
 
   it('sends the booking even when the browser wrongly reports offline', async () => {

@@ -1,5 +1,6 @@
 import { createPortal } from 'react-dom';
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { BRANCHES } from '../data/branches.data';
 import { ReservationFormInput, ReservationRecord } from '../domain/models';
@@ -23,6 +24,11 @@ const QUICK_NOTE_TAGS = [
   'Ít cay / Không cay',
 ];
 
+type FieldErrors = Record<string, string>;
+
+const FieldError: React.FC<{ message?: string }> = ({ message }) =>
+  message ? <p className="mt-2 text-[13px] text-[#A8402F]">{message}</p> : null;
+
 function getTodayDateString(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -40,13 +46,17 @@ export const ReservationPage: React.FC = () => {
 
   const [formLoadedAt] = useState<number>(() => Date.now() - 2500);
 
+  // "Đặt bàn tại chi nhánh này" links carry the branch: /dat-ban?chi-nhanh=xuan-thuy
+  const [searchParams, setSearchParams] = useSearchParams();
+  const linkedBranch = BRANCHES.find((b) => b.id === searchParams.get('chi-nhanh'));
+
   const [formData, setFormData] = useState<ReservationFormInput>(() => {
     const draft = defaultReservationService.loadDraft();
     return {
       fullname: draft?.fullname ?? '',
       email: draft?.email ?? '',
       phone: draft?.phone ?? '',
-      title: draft?.title ?? BRANCHES[0].reservationOptionValue,
+      title: linkedBranch?.reservationOptionValue ?? draft?.title ?? BRANCHES[0].reservationOptionValue,
       date: draft?.date ?? getTodayDateString(),
       time: draft?.time ?? '19:00',
       // Left empty on purpose: the guest types the party size themselves.
@@ -58,6 +68,7 @@ export const ReservationPage: React.FC = () => {
   });
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedRecord, setConfirmedRecord] =
     useState<ReservationRecord | null>(null);
@@ -68,6 +79,12 @@ export const ReservationPage: React.FC = () => {
   const [history, setHistory] = useState<ReservationRecord[]>(() =>
     defaultReservationService.getReservationHistory()
   );
+
+  // The link only sets the starting branch. Dropping it from the address keeps a later
+  // reload from undoing the branch the guest picked in the form.
+  useEffect(() => {
+    if (searchParams.has('chi-nhanh')) setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     defaultReservationService.saveDraft(formData);
@@ -97,6 +114,7 @@ export const ReservationPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    setFieldErrors({});
     setIsSubmitting(true);
 
     try {
@@ -108,8 +126,18 @@ export const ReservationPage: React.FC = () => {
       setConfirmedRecord(record);
       setHistory(defaultReservationService.getReservationHistory());
     } catch (err) {
+      const invalid = (err as { fieldErrors?: FieldErrors }).fieldErrors ?? {};
+      setFieldErrors(invalid);
+      // Take the guest to the first field to correct; on a phone it is often off screen.
+      const firstField = document.getElementById(Object.keys(invalid)[0] ?? '');
+      firstField?.focus({ preventScroll: true });
+      firstField?.scrollIntoView?.({ block: 'center' });
       setErrorMessage(
-        err instanceof Error ? err.message : 'Không thể gửi yêu cầu đặt bàn.'
+        firstField
+          ? 'Vui lòng kiểm tra lại các ô được báo lỗi ở trên.'
+          : err instanceof Error
+            ? err.message
+            : 'Không thể gửi yêu cầu đặt bàn.'
       );
     } finally {
       setIsSubmitting(false);
@@ -150,15 +178,6 @@ export const ReservationPage: React.FC = () => {
               <OpeningHours schedule={activeBranch.openingSchedule} />
             </div>
 
-            {errorMessage && (
-              <div
-                role="alert"
-                className="mt-10 border-l-2 border-[#C25B4A] bg-[#C25B4A]/10 px-5 py-4 text-[14px] text-[#1A211D]"
-              >
-                {errorMessage}
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="mt-12 space-y-10" noValidate>
               {/* Hidden Honeypot Anti-Bot Field */}
               <div className="hidden" aria-hidden="true">
@@ -193,6 +212,7 @@ export const ReservationPage: React.FC = () => {
                     placeholder="Nguyễn Văn An"
                     className="field"
                   />
+                  <FieldError message={fieldErrors.fullname} />
                 </div>
 
                 <div>
@@ -211,6 +231,7 @@ export const ReservationPage: React.FC = () => {
                     placeholder="0906678283"
                     className="field"
                   />
+                  <FieldError message={fieldErrors.phone} />
                 </div>
               </div>
 
@@ -230,6 +251,7 @@ export const ReservationPage: React.FC = () => {
                     placeholder="khachhang@email.com"
                     className="field"
                   />
+                  <FieldError message={fieldErrors.email} />
                 </div>
 
                 <div>
@@ -263,6 +285,7 @@ export const ReservationPage: React.FC = () => {
                       className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1A211D]/50"
                     />
                   </div>
+                  <FieldError message={fieldErrors.title} />
                 </div>
               </div>
 
@@ -281,6 +304,7 @@ export const ReservationPage: React.FC = () => {
                     }
                     className="field [color-scheme:light]"
                   />
+                  <FieldError message={fieldErrors.date} />
                 </div>
 
                 <div>
@@ -317,6 +341,7 @@ export const ReservationPage: React.FC = () => {
                       className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1A211D]/50"
                     />
                   </div>
+                  <FieldError message={fieldErrors.time} />
                 </div>
 
                 <div>
@@ -341,6 +366,7 @@ export const ReservationPage: React.FC = () => {
                     }
                     className="field"
                   />
+                  <FieldError message={fieldErrors.quantity} />
                 </div>
               </div>
 
@@ -372,7 +398,17 @@ export const ReservationPage: React.FC = () => {
                   placeholder="Yêu cầu bàn gần cửa sổ, dị ứng thực phẩm, trang trí tiệc..."
                   className="field"
                 />
+                <FieldError message={fieldErrors.message} />
               </div>
+
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="border-l-2 border-[#C25B4A] bg-[#C25B4A]/10 px-5 py-4 text-[14px] text-[#1A211D]"
+                >
+                  {errorMessage}
+                </div>
+              )}
 
               <button type="submit" disabled={isSubmitting} className="btn-gold w-full">
                 {isSubmitting ? 'Đang xử lý đặt bàn...' : 'Xác nhận đặt bàn'}

@@ -29,7 +29,9 @@ export function useScrollReveal(routeKey: string): void {
           }
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      // threshold 0: a section many screens tall (menu pages on a phone held sideways)
+      // can never show a fixed share of itself at once, and would stay invisible.
+      { rootMargin: '0px 0px -8% 0px', threshold: 0 }
     );
 
     elements.forEach((el) => {

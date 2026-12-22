@@ -103,7 +103,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
                 {branch.address} — {branch.hotline}
               </p>
             </div>
-            <Link to="/dat-ban" className="btn-gold shrink-0 self-start lg:self-end">
+            <Link to={`/dat-ban?chi-nhanh=${branch.id}`} className="btn-gold shrink-0 self-start lg:self-end">
               Đặt bàn tại chi nhánh này
             </Link>
           </div>
@@ -227,6 +227,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           }
           hotline={branch.hotline}
           hotlineTel={branch.hotlineTel}
+          bookingPath={`/dat-ban?chi-nhanh=${branch.id}`}
         />
       )}
 

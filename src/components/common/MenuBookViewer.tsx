@@ -17,6 +17,8 @@ export interface MenuBookViewerProps {
   nextBook?: { title: string; onOpen: () => void };
   hotline: string;
   hotlineTel: string;
+  /** Booking page address, with the branch already chosen. */
+  bookingPath: string;
 }
 
 /**
@@ -31,6 +33,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
   nextBook,
   hotline,
   hotlineTel,
+  bookingPath,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const pageRefs = useRef<Array<HTMLElement | null>>([]);
@@ -138,7 +141,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
             {wide ? <ZoomOut className="h-5 w-5" /> : <ZoomIn className="h-5 w-5" />}
           </button>
           <Link
-            to="/dat-ban"
+            to={bookingPath}
             className="hidden h-10 items-center border border-[#C9A96E]/70 px-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A96E] transition hover:bg-[#C9A96E] hover:text-[#0B110F] sm:inline-flex"
           >
             Đặt bàn
@@ -209,7 +212,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}
-              <Link to="/dat-ban" className={nextBook ? 'btn-line' : 'btn-gold'}>
+              <Link to={bookingPath} className={nextBook ? 'btn-line' : 'btn-gold'}>
                 Đặt bàn
               </Link>
               <a href={`tel:${hotlineTel}`} className="btn-line">
