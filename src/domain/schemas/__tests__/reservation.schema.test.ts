@@ -153,6 +153,14 @@ describe('reservation.schema (TDD)', () => {
     expect(nanRes.success).toBe(false);
   });
 
+  it('asks for the party size when the guest left it empty', () => {
+    const res = validateReservationInput({ ...validPayload, quantity: '' }, referenceDate);
+    expect(res.success).toBe(false);
+    if (!res.success) {
+      expect(res.fieldErrors.quantity).toBe('Vui lòng nhập số lượng khách.');
+    }
+  });
+
   it('rejects message longer than 500 characters', () => {
     const longMsg = 'a'.repeat(501);
     const res = validateReservationInput({ ...validPayload, message: longMsg }, referenceDate);
