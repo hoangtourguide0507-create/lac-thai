@@ -31,6 +31,11 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
     expect(quantityInput).toHaveValue(null);
     expect(quantityInput).toBeRequired();
 
+    // Date and time are not pre-filled either
+    expect(screen.getByLabelText(/Ngày đặt bàn/i)).toHaveValue('');
+    expect(screen.getByLabelText(/Giờ dùng bữa/i)).toHaveValue('');
+    expect(screen.getByRole('option', { name: 'Chọn ngày trước' })).toBeInTheDocument();
+
     // Switch to Xuân Thủy
     await user.selectOptions(
       branchSelect,

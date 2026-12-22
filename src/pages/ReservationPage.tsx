@@ -57,8 +57,10 @@ export const ReservationPage: React.FC = () => {
       email: draft?.email ?? '',
       phone: draft?.phone ?? '',
       title: linkedBranch?.reservationOptionValue ?? draft?.title ?? BRANCHES[0].reservationOptionValue,
-      date: draft?.date ?? getTodayDateString(),
-      time: draft?.time ?? '19:00',
+      // Date and time start empty: the guest picks them, nothing is pre-filled.
+      // A date left in this tab's draft is kept only if it has not passed.
+      date: draft?.date && draft.date >= getTodayDateString() ? draft.date : '',
+      time: draft?.time ?? '',
       // Left empty on purpose: the guest types the party size themselves.
       quantity: '',
       message: draft?.message ?? '',
@@ -95,7 +97,9 @@ export const ReservationPage: React.FC = () => {
     BRANCHES[0];
 
   // Only offer times the chosen branch actually serves on the chosen day
-  const availableTimes = getBookableTimes(activeBranch, formData.date, { now: new Date() });
+  const availableTimes = formData.date
+    ? getBookableTimes(activeBranch, formData.date, { now: new Date() })
+    : [];
   const timeGroups = groupTimesByMeal(availableTimes);
   const selectedTime = availableTimes.includes(formData.time) ? formData.time : '';
 
@@ -294,16 +298,31 @@ export const ReservationPage: React.FC = () => {
                   <label htmlFor="date" className="field-label">
                     Ngày đặt bàn *
                   </label>
-                  <input
-                    id="date"
-                    name="date"
-                    type="date"
-                    value={formData.date}
-                    onChange={(e) =>
-                      setFormData({ ...formData, date: e.target.value })
-                    }
-                    className="field [color-scheme:light]"
-                  />
+                  <div className="relative">
+                    <input
+                      id="date"
+                      name="date"
+                      type="date"
+                      required
+                      min={getTodayDateString()}
+                      value={formData.date}
+                      onChange={(e) =>
+                        setFormData({ ...formData, date: e.target.value })
+                      }
+                      className={`field peer [color-scheme:light] ${
+                        formData.date ? '' : 'text-transparent focus:text-[#1A211D]'
+                      }`}
+                    />
+                    {/* iPhone Safari shows an empty date box as blank: give it a hint */}
+                    {!formData.date && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-[#1A211D]/40 peer-focus:hidden"
+                      >
+                        Chọn ngày
+                      </span>
+                    )}
+                  </div>
                   <FieldError message={fieldErrors.date} />
                 </div>
 
@@ -319,12 +338,14 @@ export const ReservationPage: React.FC = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, time: e.target.value })
                       }
-                      className="field pr-8"
+                      className={`field pr-8 ${selectedTime ? '' : 'text-[#1A211D]/40'}`}
                     >
                       <option value="" disabled>
-                        {availableTimes.length > 0
-                          ? 'Chọn giờ'
-                          : 'Hết giờ nhận khách, chọn ngày khác'}
+                        {!formData.date
+                          ? 'Chọn ngày trước'
+                          : availableTimes.length > 0
+                            ? 'Chọn giờ'
+                            : 'Hết giờ nhận khách, chọn ngày khác'}
                       </option>
                       {timeGroups.map((group) => (
                         <optgroup key={group.label} label={group.label}>

@@ -153,6 +153,15 @@ describe('reservation.schema (TDD)', () => {
     expect(nanRes.success).toBe(false);
   });
 
+  it('asks for the date and time when the guest left them empty', () => {
+    const res = validateReservationInput({ ...validPayload, date: '', time: '' }, referenceDate);
+    expect(res.success).toBe(false);
+    if (!res.success) {
+      expect(res.fieldErrors.date).toBe('Vui lòng chọn ngày đặt bàn.');
+      expect(res.fieldErrors.time).toBe('Vui lòng chọn giờ dùng bữa.');
+    }
+  });
+
   it('asks for the party size when the guest left it empty', () => {
     const res = validateReservationInput({ ...validPayload, quantity: '' }, referenceDate);
     expect(res.success).toBe(false);
