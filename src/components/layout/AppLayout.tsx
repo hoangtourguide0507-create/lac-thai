@@ -286,12 +286,12 @@ export const AppLayout: React.FC = () => {
         <div className="container-wide">
           <div className="grid grid-cols-1 gap-14 max-md:gap-0 border-t border-[#F3EDE2]/10 py-16 max-md:pb-10 md:grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1.4fr_1fr] lg:gap-12">
             <div className="max-md:mb-8 max-md:text-center lg:row-span-2">
+              {/* Not lazy: it reuses the header's copy. Loading it again on scroll could fail on phones. */}
               <img
                 src={BRAND_ASSETS.logoFull}
                 alt="Lạc Thái"
                 width={769}
                 height={800}
-                loading="lazy"
                 className="h-24 w-auto max-md:mx-auto"
               />
               <p className="mt-6 text-[13px]">
@@ -304,7 +304,7 @@ export const AppLayout: React.FC = () => {
             {BRANCHES.map((branch) => (
               <FooterPlace
                 key={branch.id}
-                name={branch.shortName}
+                name={`Lạc Thái - ${branch.shortName}`}
                 address={branch.address}
                 hotline={branch.hotline}
                 hotlineTel={branch.hotlineTel}
@@ -325,7 +325,7 @@ export const AppLayout: React.FC = () => {
             {BARS.map((bar) => (
               <FooterPlace
                 key={bar.id}
-                name={bar.name}
+                name={`BAR - ${bar.name}`}
                 address={bar.address}
                 hotline={bar.hotline}
                 hotlineTel={bar.hotlineTel}
