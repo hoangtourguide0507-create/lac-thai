@@ -22,13 +22,36 @@ describe('AppLayout — Header, MobileDrawer, Footer, OfflineBanner (TDD)', () =
     expect(screen.getAllByText(/71\/1 Mạc Thị Bưởi/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/48bis Xuân Thủy/i).length).toBeGreaterThan(0);
     // Sister bars
-    expect(screen.getByRole('heading', { name: 'Lost - Drink & Chill' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Lost - Drink & Chill' })).toBeInTheDocument();
     expect(screen.getByText(/71\/5 Mạc Thị Bưởi/)).toBeInTheDocument();
     expect(screen.getByText('12:00 – 03:00')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'by The Lost Art' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'by The Lost Art' })).toBeInTheDocument();
     expect(screen.getByText('17:00 – 02:00')).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Chỉ đường' })).toHaveLength(2);
     expect(screen.getByText(/info@lacthai\.com\.vn/i)).toBeInTheDocument();
+  });
+
+  it('opens one footer place at a time on phones', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route index element={<div>Home</div>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>
+    );
+    const lost = screen.getByRole('button', { name: 'Lost - Drink & Chill' });
+    const branch = screen.getByRole('button', { name: /Mạc Thị Bưởi \(Quận 1\)/ });
+    expect(lost).toHaveAttribute('aria-expanded', 'false');
+    await user.click(lost);
+    expect(lost).toHaveAttribute('aria-expanded', 'true');
+    await user.click(branch);
+    expect(branch).toHaveAttribute('aria-expanded', 'true');
+    expect(lost).toHaveAttribute('aria-expanded', 'false');
+    await user.click(branch);
+    expect(branch).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('opens and closes mobile drawer menu on toggle button click', async () => {
