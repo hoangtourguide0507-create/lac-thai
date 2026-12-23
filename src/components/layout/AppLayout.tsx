@@ -281,7 +281,7 @@ export const AppLayout: React.FC = () => {
         </div>
 
         <div className="container-wide">
-          <div className="grid grid-cols-1 gap-14 border-t border-[#F3EDE2]/10 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1.4fr_1fr] lg:gap-12">
+          <div className="grid grid-cols-1 gap-14 max-md:text-center border-t border-[#F3EDE2]/10 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1.4fr_1fr] lg:gap-12">
             <div className="lg:row-span-2">
               <img
                 src={BRAND_ASSETS.logoFull}
@@ -289,7 +289,7 @@ export const AppLayout: React.FC = () => {
                 width={769}
                 height={800}
                 loading="lazy"
-                className="h-24 w-auto"
+                className="h-24 w-auto max-md:mx-auto"
               />
               <p className="mt-6 text-[13px]">
                 <a href={`mailto:${BRAND_INFO.email}`} className="hover:text-[#C9A96E]">
@@ -307,8 +307,8 @@ export const AppLayout: React.FC = () => {
                     {branch.hotline}
                   </a>
                 </p>
-                <OpeningHours schedule={branch.openingSchedule} className="mt-5" />
-                <div className="mt-6 flex flex-wrap gap-6 text-[#F3EDE2]">
+                <OpeningHours schedule={branch.openingSchedule} className="mt-5 max-md:mx-auto max-md:w-fit min-[400px]:text-left" />
+                <div className="mt-6 flex flex-wrap gap-6 max-md:justify-center text-[#F3EDE2]">
                   <Link to={branch.menuRoute} className="link-line">
                     Xem thực đơn
                   </Link>
@@ -329,8 +329,8 @@ export const AppLayout: React.FC = () => {
                     {bar.hotline}
                   </a>
                 </p>
-                <OpeningHours schedule={bar.openingSchedule} className="mt-5" />
-                <div className="mt-6 flex flex-wrap gap-6 text-[#F3EDE2]">
+                <OpeningHours schedule={bar.openingSchedule} className="mt-5 max-md:mx-auto max-md:w-fit min-[400px]:text-left" />
+                <div className="mt-6 flex flex-wrap gap-6 max-md:justify-center text-[#F3EDE2]">
                   {bar.menuRoute && (
                     <Link to={bar.menuRoute} className="link-line">
                       Xem thực đơn
