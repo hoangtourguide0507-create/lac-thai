@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { Menu, X, WifiOff, ChevronDown } from 'lucide-react';
 import { BRANCHES, BRAND_INFO } from '../../data/branches.data';
+import { BARS } from '../../data/bars.data';
 import { BRAND_ASSETS } from '../../data/brand-assets.data';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { defaultReservationService } from '../../services/reservation.service';
@@ -281,7 +282,7 @@ export const AppLayout: React.FC = () => {
 
         <div className="container-wide">
           <div className="grid grid-cols-1 gap-14 border-t border-[#F3EDE2]/10 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1.4fr_1fr] lg:gap-12">
-            <div>
+            <div className="lg:row-span-2">
               <img
                 src={BRAND_ASSETS.logoFull}
                 alt="Lạc Thái"
@@ -318,7 +319,36 @@ export const AppLayout: React.FC = () => {
               </div>
             ))}
 
-            <div className="text-[13px]">
+            {/* On desktop each bar sits under the branch it shares an address with. */}
+            {BARS.map((bar) => (
+              <div key={bar.id} className="text-[13px] leading-[1.75]">
+                <h3 className="eyebrow">{bar.name}</h3>
+                <p className="mt-5 text-[#F3EDE2]/80">{bar.address}</p>
+                <p className="mt-2">
+                  <a href={`tel:${bar.hotlineTel}`} className="text-[#F3EDE2] hover:text-[#C9A96E]">
+                    {bar.hotline}
+                  </a>
+                </p>
+                <OpeningHours schedule={bar.openingSchedule} className="mt-5" />
+                <div className="mt-6 flex flex-wrap gap-6 text-[#F3EDE2]">
+                  {bar.menuRoute && (
+                    <Link to={bar.menuRoute} className="link-line">
+                      Xem thực đơn
+                    </Link>
+                  )}
+                  {bar.websiteUrl && (
+                    <a href={bar.websiteUrl} target="_blank" rel="noreferrer" className="link-line">
+                      Xem website
+                    </a>
+                  )}
+                  <a href={bar.mapUrl} target="_blank" rel="noreferrer" className="link-line">
+                    Chỉ đường
+                  </a>
+                </div>
+              </div>
+            ))}
+
+            <div className="text-[13px] lg:col-start-4 lg:row-span-2 lg:row-start-1">
               <h3 className="eyebrow">Liên kết</h3>
               <ul className="mt-5 space-y-3">
                 <li>

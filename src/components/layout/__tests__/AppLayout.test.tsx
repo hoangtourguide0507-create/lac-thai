@@ -21,6 +21,13 @@ describe('AppLayout — Header, MobileDrawer, Footer, OfflineBanner (TDD)', () =
     expect(screen.getAllByText(/Đặt bàn/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/71\/1 Mạc Thị Bưởi/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/48bis Xuân Thủy/i).length).toBeGreaterThan(0);
+    // Sister bars
+    expect(screen.getByRole('heading', { name: 'Lost - Drink & Chill' })).toBeInTheDocument();
+    expect(screen.getByText(/71\/5 Mạc Thị Bưởi/)).toBeInTheDocument();
+    expect(screen.getByText('12:00 – 03:00')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'by The Lost Art' })).toBeInTheDocument();
+    expect(screen.getByText('17:00 – 02:00')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Chỉ đường' })).toHaveLength(2);
     expect(screen.getByText(/info@lacthai\.com\.vn/i)).toBeInTheDocument();
   });
 

@@ -3,6 +3,7 @@ import blogPosts from '../content/blog-posts.json';
 import pages from '../content/pages.json';
 import brand from '../content/brand.json';
 import branches from '../content/branches.json';
+import bars from '../content/bars.json';
 import galleries from '../content/galleries.json';
 import featuredMenu from '../content/featured-menu.json';
 import branchMenus from '../content/branch-menus.json';
@@ -18,6 +19,7 @@ export const REFERENCE_CONTENT: Record<ContentKey, unknown> = {
   pages,
   brand,
   branches,
+  bars,
   galleries,
   'featured-menu': featuredMenu,
   'branch-menus': branchMenus,

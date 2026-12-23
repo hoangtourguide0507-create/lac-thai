@@ -142,6 +142,7 @@ describe('normalize', () => {
 
   it('fills derived fields per file', () => {
     expect(normalizeContent('featured-menu', [{ priceVnd: 95000 }, { priceVnd: 'x' }]).map((i: any) => i.priceFormatted)).toEqual(['95.000 đ', '0 đ']);
+    expect(normalizeContent('bars', [{ hotline: '0787 655 688' }])[0].hotlineTel).toBe('0787655688');
     const [b] = normalizeContent('branches', [{ hotline: '09 09', openingSchedule: [{ days: 'CN', slots: ['10:00 – 22:00'] }] }]);
     expect(b).toMatchObject({ hotlineTel: '0909', openingHours: 'CN: 10:00 – 22:00' });
     const g = normalizeContent('galleries', [

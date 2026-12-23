@@ -68,6 +68,16 @@ export const blogPostsSchema = z
   .superRefine(uniqueBy((p) => p.slug, 'Đường dẫn bài viết'))
   .superRefine(uniqueBy((p) => p.id, 'Mã bài viết'));
 
+const openingSchedule = z
+  .array(
+    z.object({
+      days: nonEmpty,
+      weekdays: z.array(z.number().int().min(0).max(6)),
+      slots: z.array(z.string().regex(/^\d{2}:\d{2} – \d{2}:\d{2}$/, 'Khung giờ có dạng 11:00 – 14:00')).min(1),
+    })
+  )
+  .min(1);
+
 export const branchesSchema = z
   .array(
     z
@@ -81,15 +91,7 @@ export const branchesSchema = z
         hotline: nonEmpty,
         hotlineTel: z.string().regex(/^\+?\d{8,15}$/, 'Số gọi chỉ gồm chữ số, ví dụ 0906678283'),
         openingHours: nonEmpty,
-        openingSchedule: z
-          .array(
-            z.object({
-              days: nonEmpty,
-              weekdays: z.array(z.number().int().min(0).max(6)),
-              slots: z.array(z.string().regex(/^\d{2}:\d{2} – \d{2}:\d{2}$/, 'Khung giờ có dạng 11:00 – 14:00')).min(1),
-            })
-          )
-          .min(1),
+        openingSchedule,
         mapEmbedUrl: z.string().url(),
         menuRoute: nonEmpty,
         spaceRoute: nonEmpty,
@@ -98,6 +100,24 @@ export const branchesSchema = z
       .passthrough()
   )
   .length(2, 'Website có đúng 2 chi nhánh');
+
+export const barsSchema = z
+  .array(
+    z
+      .object({
+        id: nonEmpty,
+        name: nonEmpty,
+        address: nonEmpty,
+        hotline: nonEmpty,
+        hotlineTel: z.string().regex(/^\+?\d{8,15}$/, 'Số gọi chỉ gồm chữ số, ví dụ 0906678283'),
+        openingSchedule,
+        mapUrl: z.string().url(),
+        menuRoute: z.string().optional(),
+        websiteUrl: z.string().url().optional(),
+      })
+      .passthrough()
+  )
+  .superRefine(uniqueBy((b) => b.id, 'Mã quán bar'));
 
 export const galleriesSchema = z
   .array(
@@ -230,6 +250,7 @@ export type ContentKey =
   | 'pages'
   | 'brand'
   | 'branches'
+  | 'bars'
   | 'galleries'
   | 'featured-menu'
   | 'branch-menus'
@@ -251,6 +272,7 @@ export const CONTENT_FILES: ContentFileSpec[] = [
   { key: 'pages', path: 'src/content/pages.json', label: 'Nội dung trang', description: 'Tiêu đề, lời giới thiệu, ảnh bìa và tiêu đề SEO của từng trang', keepShape: true },
   { key: 'brand', path: 'src/content/brand.json', label: 'Thương hiệu', description: 'Khẩu hiệu, hotline, email, mạng xã hội, đoạn giới thiệu', schema: brandSchema, keepShape: true },
   { key: 'branches', path: 'src/content/branches.json', label: 'Chi nhánh', description: 'Địa chỉ, hotline, giờ mở cửa, bản đồ, điểm nhấn', schema: branchesSchema },
+  { key: 'bars', path: 'src/content/bars.json', label: 'Quán bar', description: 'Lost - Drink & Chill và by The Lost Art ở chân trang: địa chỉ, hotline, giờ mở cửa', schema: barsSchema },
   { key: 'galleries', path: 'src/content/galleries.json', label: 'Thư viện ảnh', description: 'Ảnh trang chủ và ảnh không gian từng chi nhánh', schema: galleriesSchema },
   { key: 'featured-menu', path: 'src/content/featured-menu.json', label: 'Món nổi bật', description: 'Món đặc sắc & thức uống ở trang Thực đơn', schema: featuredMenuSchema },
   { key: 'branch-menus', path: 'src/content/branch-menus.json', label: 'Trang thực đơn', description: 'Ảnh từng trang cuốn thực đơn của 2 chi nhánh', schema: branchMenusSchema },

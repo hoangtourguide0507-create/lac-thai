@@ -19,6 +19,7 @@ export const openingSummary = (schedule: Array<{ days: string; slots: string[] }
 export const DERIVED_FIELDS: Partial<Record<ContentKey, string[]>> = {
   'featured-menu': ['priceFormatted'],
   branches: ['hotlineTel', 'openingHours'],
+  bars: ['hotlineTel'],
   galleries: ['thumbnailUrl', 'branchId'],
   'branch-menus': ['pageNumber', 'branchId'],
   'blog-posts': ['publishedDate'],
@@ -35,6 +36,9 @@ export function normalizeContent(key: ContentKey, value: Json): Json {
         b.hotlineTel = telFromHotline(b.hotline);
         b.openingHours = openingSummary(b.openingSchedule);
       }
+      break;
+    case 'bars':
+      for (const b of v) b.hotlineTel = telFromHotline(b.hotline);
       break;
     case 'galleries':
       for (const img of v) {

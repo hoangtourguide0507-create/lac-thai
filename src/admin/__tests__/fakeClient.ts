@@ -17,6 +17,7 @@ export class FakeClient {
       'pages',
       'brand',
       'branches',
+      'bars',
       'galleries',
       'featured-menu',
       'branch-menus',
