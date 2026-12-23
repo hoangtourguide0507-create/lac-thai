@@ -27,6 +27,20 @@ export interface Branch {
   highlights: string[];
 }
 
+/** A sister bar listed in the footer. Not bookable through the reservation form. */
+export interface Bar {
+  id: string;
+  name: string;
+  address: string;
+  hotline: string;
+  hotlineTel: string;
+  /** Slots may run past midnight, e.g. "17:00 – 02:00". */
+  openingSchedule: OpeningPeriod[];
+  mapUrl: string;
+  menuRoute?: string;
+  websiteUrl?: string;
+}
+
 export type FeaturedItemCategory = 'signature' | 'drinks';
 
 export interface FeaturedMenuItem {

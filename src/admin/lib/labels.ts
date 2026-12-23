@@ -84,6 +84,9 @@ export const FIELD_LABELS: Record<string, string> = {
   slots: 'Khung giờ (ví dụ 11:00 – 14:00)',
   mapEmbedUrl: 'Đường dẫn bản đồ Google (nhúng)',
   highlights: 'Điểm nhấn',
+  bars: 'Quán bar',
+  mapUrl: 'Đường dẫn chỉ đường Google Maps',
+  websiteUrl: 'Trang web',
   // menu
   nameVi: 'Tên món',
   nameEnOrThai: 'Tên tiếng Anh / Thái',

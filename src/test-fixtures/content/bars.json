@@ -1,0 +1,54 @@
+[
+  {
+    "id": "lost",
+    "name": "Lost - Drink & Chill",
+    "address": "71/5 Mạc Thị Bưởi, Phường Sài Gòn, TP.HCM",
+    "hotline": "0787 655 688",
+    "hotlineTel": "0787655688",
+    "openingSchedule": [
+      {
+        "days": "Thứ 2 – Chủ nhật",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ],
+        "slots": [
+          "12:00 – 03:00"
+        ]
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lost+-+Drink+%26+Chill%2C+71%2F5+M%E1%BA%A1c+Th%E1%BB%8B+B%C6%B0%E1%BB%9Fi%2C+H%E1%BB%93+Ch%C3%AD+Minh",
+    "websiteUrl": "https://lostdrinkandchill.com/"
+  },
+  {
+    "id": "by-the-lost-art",
+    "name": "by The Lost Art",
+    "address": "48bis Xuân Thủy, Phường An Khánh, TP.HCM",
+    "hotline": "0909 89 80 64",
+    "hotlineTel": "0909898064",
+    "openingSchedule": [
+      {
+        "days": "Thứ 2 – Chủ nhật",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ],
+        "slots": [
+          "17:00 – 02:00"
+        ]
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=by+The+Lost+Art+-+Drink+%26+Chill%2C+48+Xu%C3%A2n+Th%E1%BB%A7y%2C+H%E1%BB%93+Ch%C3%AD+Minh",
+    "menuRoute": "/thuc-don-lac-thai-xuan-thuy?muc=lost-art"
+  }
+]
