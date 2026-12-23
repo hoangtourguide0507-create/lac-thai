@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BRANCHES, BRAND_INFO } from '../data/branches.data';
+import { BARS } from '../data/bars.data';
 import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
@@ -73,6 +74,48 @@ export const ContactPage: React.FC = () => {
                 <Link to={branch.menuRoute} className="btn-line">
                   Xem Thực đơn
                 </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="container-wide mt-24 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-12">
+          {BARS.map((bar) => (
+            <article key={bar.id}>
+              <h2 className="font-serif text-3xl text-[#F3EDE2]">{bar.name}</h2>
+              <dl className="mt-8 border-b border-[#F3EDE2]/12">
+                <div className="info-row">
+                  <dt>Địa chỉ</dt>
+                  <dd className="text-[#F3EDE2]/80">{bar.address}</dd>
+                </div>
+                <div className="info-row">
+                  <dt>Điện thoại</dt>
+                  <dd>
+                    <a href={`tel:${bar.hotlineTel}`} className="text-[#F3EDE2] hover:text-[#C9A96E]">
+                      {bar.hotline}
+                    </a>
+                  </dd>
+                </div>
+                <div className="info-row">
+                  <dt>Giờ mở cửa</dt>
+                  <dd className="text-[#F3EDE2]/80">
+                    <OpeningHours schedule={bar.openingSchedule} />
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <a href={bar.mapUrl} target="_blank" rel="noreferrer" className="btn-gold">
+                  Chỉ đường
+                </a>
+                {bar.menuRoute && (
+                  <Link to={bar.menuRoute} className="btn-line">
+                    Xem Thực đơn
+                  </Link>
+                )}
+                {bar.websiteUrl && (
+                  <a href={bar.websiteUrl} target="_blank" rel="noreferrer" className="btn-line">
+                    Xem website
+                  </a>
+                )}
               </div>
             </article>
           ))}

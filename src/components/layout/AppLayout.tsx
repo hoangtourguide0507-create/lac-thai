@@ -8,7 +8,7 @@ import { BRAND_ASSETS } from '../../data/brand-assets.data';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { defaultReservationService } from '../../services/reservation.service';
 import { defaultAnalyticsService } from '../../services/analytics.service';
-import { OpeningHours } from '../common/OpeningHours';
+import { FooterPlace } from './FooterPlace';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 const MOBILE_NAV_LINKS = [
@@ -56,6 +56,9 @@ export const ScrollToTop: React.FC = () => {
 
 export const AppLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  /** Phones: the footer place whose details are showing (one at a time). */
+  const [openPlaceId, setOpenPlaceId] = useState<string | null>(null);
+  const togglePlace = (id: string) => setOpenPlaceId((current) => (current === id ? null : id));
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -281,15 +284,15 @@ export const AppLayout: React.FC = () => {
         </div>
 
         <div className="container-wide">
-          <div className="grid grid-cols-1 gap-14 border-t border-[#F3EDE2]/10 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1.4fr_1fr] lg:gap-12">
-            <div className="lg:row-span-2">
+          <div className="grid grid-cols-1 gap-14 max-md:gap-0 border-t border-[#F3EDE2]/10 py-16 max-md:pb-10 md:grid-cols-2 lg:grid-cols-[1.1fr_1.4fr_1.4fr_1fr] lg:gap-12">
+            <div className="max-md:mb-8 max-md:text-center lg:row-span-2">
               <img
                 src={BRAND_ASSETS.logoFull}
                 alt="Lạc Thái"
                 width={769}
                 height={800}
                 loading="lazy"
-                className="h-24 w-auto"
+                className="h-24 w-auto max-md:mx-auto"
               />
               <p className="mt-6 text-[13px]">
                 <a href={`mailto:${BRAND_INFO.email}`} className="hover:text-[#C9A96E]">
@@ -299,38 +302,37 @@ export const AppLayout: React.FC = () => {
             </div>
 
             {BRANCHES.map((branch) => (
-              <div key={branch.id} className="text-[13px] leading-[1.75]">
-                <h3 className="eyebrow">{branch.shortName}</h3>
-                <p className="mt-5 text-[#F3EDE2]/80">{branch.address}</p>
-                <p className="mt-2">
-                  <a href={`tel:${branch.hotlineTel}`} className="text-[#F3EDE2] hover:text-[#C9A96E]">
-                    {branch.hotline}
-                  </a>
-                </p>
-                <OpeningHours schedule={branch.openingSchedule} className="mt-5" />
-                <div className="mt-6 flex flex-wrap gap-6 text-[#F3EDE2]">
+              <FooterPlace
+                key={branch.id}
+                name={branch.shortName}
+                address={branch.address}
+                hotline={branch.hotline}
+                hotlineTel={branch.hotlineTel}
+                openingSchedule={branch.openingSchedule}
+                isOpen={openPlaceId === branch.id}
+                onToggle={() => togglePlace(branch.id)}
+              >
                   <Link to={branch.menuRoute} className="link-line">
                     Xem thực đơn
                   </Link>
                   <Link to={branch.spaceRoute} className="link-line">
                     Xem không gian
                   </Link>
-                </div>
-              </div>
+              </FooterPlace>
             ))}
 
             {/* On desktop each bar sits under the branch it shares an address with. */}
             {BARS.map((bar) => (
-              <div key={bar.id} className="text-[13px] leading-[1.75]">
-                <h3 className="eyebrow">{bar.name}</h3>
-                <p className="mt-5 text-[#F3EDE2]/80">{bar.address}</p>
-                <p className="mt-2">
-                  <a href={`tel:${bar.hotlineTel}`} className="text-[#F3EDE2] hover:text-[#C9A96E]">
-                    {bar.hotline}
-                  </a>
-                </p>
-                <OpeningHours schedule={bar.openingSchedule} className="mt-5" />
-                <div className="mt-6 flex flex-wrap gap-6 text-[#F3EDE2]">
+              <FooterPlace
+                key={bar.id}
+                name={bar.name}
+                address={bar.address}
+                hotline={bar.hotline}
+                hotlineTel={bar.hotlineTel}
+                openingSchedule={bar.openingSchedule}
+                isOpen={openPlaceId === bar.id}
+                onToggle={() => togglePlace(bar.id)}
+              >
                   {bar.menuRoute && (
                     <Link to={bar.menuRoute} className="link-line">
                       Xem thực đơn
@@ -344,24 +346,24 @@ export const AppLayout: React.FC = () => {
                   <a href={bar.mapUrl} target="_blank" rel="noreferrer" className="link-line">
                     Chỉ đường
                   </a>
-                </div>
-              </div>
+              </FooterPlace>
             ))}
 
             <div className="text-[13px] lg:col-start-4 lg:row-span-2 lg:row-start-1">
-              <h3 className="eyebrow">Liên kết</h3>
-              <ul className="mt-5 space-y-3">
-                <li>
+              <h3 className="eyebrow max-md:hidden">Liên kết</h3>
+              {/* Phones keep only the links the top menu does not already have. */}
+              <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 pt-8 md:mt-5 md:block md:space-y-3 md:pt-0">
+                <li className="max-md:hidden">
                   <Link to="/ve-chung-toi" className="hover:text-[#C9A96E]">
                     Về chúng tôi
                   </Link>
                 </li>
-                <li>
+                <li className="max-md:hidden">
                   <Link to="/thuc-don" className="hover:text-[#C9A96E]">
                     Thực đơn Lạc Thái
                   </Link>
                 </li>
-                <li>
+                <li className="max-md:hidden">
                   <Link to="/blog" className="hover:text-[#C9A96E]">
                     Blog ẩm thực Thái
                   </Link>
