@@ -34,7 +34,7 @@ export const FooterPlace: React.FC<FooterPlaceProps> = ({
   return (
     <div className="text-[13px] leading-[1.75] max-md:border-b max-md:border-[#F3EDE2]/10">
       <h3 className="eyebrow">
-        <span className="hidden md:inline">{name}</span>
+        <span className="hidden leading-relaxed md:block md:tracking-[0.2em]">{name}</span>
         <button
           type="button"
           aria-expanded={isOpen}
