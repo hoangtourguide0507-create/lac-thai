@@ -27,6 +27,7 @@ Bảo vệ mã:
 | Nội dung trang | Tiêu đề, lời giới thiệu, ảnh bìa, nút, con số nổi bật, tiêu đề SEO của từng trang | `src/content/pages.json` |
 | Thương hiệu | Khẩu hiệu, hotline, email, Facebook, Instagram, đoạn giới thiệu, mã Google | `src/content/brand.json` |
 | Chi nhánh | Địa chỉ, hotline, giờ mở cửa theo ngày, bản đồ, điểm nhấn | `src/content/branches.json` |
+| Trang thực đơn: Nhóm món | Các nút Khai vị, Gỏi, Lẩu... trên lưới thực đơn; để trống với trang bìa | `src/content/branch-menus.json` |
 | Quán bar | Lost - Drink & Chill và by The Lost Art ở chân trang: địa chỉ, hotline, giờ mở cửa | `src/content/bars.json` |
 | Thư viện ảnh | Ảnh trang chủ và ảnh không gian từng chi nhánh | `src/content/galleries.json` |
 | Món nổi bật | Món đặc sắc & thức uống ở trang Thực đơn (tên, giá, mô tả) | `src/content/featured-menu.json` |

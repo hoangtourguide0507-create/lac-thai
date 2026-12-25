@@ -59,7 +59,7 @@ describe('AboutPage, MenuHubPage & BranchMenuPage (TDD)', () => {
     expect(screen.queryByText('XÔI XOÀI')).not.toBeInTheDocument();
   });
 
-  it('renders BranchMenuPage for Mạc Thị Bưởi (42 pages) and Xuân Thủy (45 pages) with section filter and Lightbox', async () => {
+  it('renders BranchMenuPage for Mạc Thị Bưởi (42 pages) and Xuân Thủy (45 pages) with dish groups and the reader', async () => {
     const user = userEvent.setup();
     const { unmount } = render(
       <MemoryRouter>
@@ -74,28 +74,21 @@ describe('AboutPage, MenuHubPage & BranchMenuPage (TDD)', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/42 trang thực đơn/i)).toBeInTheDocument();
 
-    // Filter by "Thức uống & Tráng miệng" section
-    const drinksFilterBtn = screen.getByRole('button', {
-      name: /Thức uống & Tráng miệng/i,
-    });
-    await user.click(drinksFilterBtn);
+    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(42);
+    const curry = screen.getByRole('button', { name: 'Cà ri' });
+    await user.click(curry);
+    expect(curry).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(2);
 
-    const foodFilterBtn = screen.getByRole('button', {
-      name: /Món ăn chính/i,
-    });
-    await user.click(foodFilterBtn);
-
-    const allFilterBtn = screen.getByRole('button', {
-      name: /Tất cả \(42 trang\)/i,
-    });
-    await user.click(allFilterBtn);
-
-    const pageCards = screen.getAllByTestId('menu-page-card');
-    expect(pageCards.length).toBeGreaterThan(0);
-
-    // Click first menu page to open Lightbox
-    await user.click(pageCards[0]);
+    // The reader opens on the tapped page, with the whole menu around it
+    await user.click(screen.getAllByTestId('menu-page-card')[0]);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByTestId('book-counter')).toHaveTextContent('Trang 18 / 42');
+    await user.click(screen.getByRole('button', { name: 'Đóng thực đơn' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Tất cả' }));
+    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(42);
 
     unmount();
 

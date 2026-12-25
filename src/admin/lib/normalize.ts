@@ -21,7 +21,7 @@ export const DERIVED_FIELDS: Partial<Record<ContentKey, string[]>> = {
   branches: ['hotlineTel', 'openingHours'],
   bars: ['hotlineTel'],
   galleries: ['thumbnailUrl', 'branchId'],
-  'branch-menus': ['pageNumber', 'branchId'],
+  'branch-menus': ['pageNumber', 'branchId', 'width', 'height'],
   'blog-posts': ['publishedDate'],
 };
 
@@ -53,6 +53,11 @@ export function normalizeContent(key: ContentKey, value: Json): Json {
         pages.forEach((p, i) => {
           p.pageNumber = i + 1;
           p.branchId = branchId;
+          // New pages have no size yet; the site then uses the picture's own.
+          if (!p.width || !p.height) {
+            delete p.width;
+            delete p.height;
+          }
           if (!p.thumbnailUrl) p.thumbnailUrl = p.imageUrl;
         });
       }

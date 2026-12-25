@@ -94,6 +94,7 @@ export const FIELD_LABELS: Record<string, string> = {
   isSpicy: 'Món cay',
   isBestSeller: 'Bán chạy',
   ctaLabel: 'Chữ trên nút',
+  group: 'Nhóm món (ví dụ Khai vị)',
   comingSoonNote: 'Ghi chú khi chưa có trang',
   'mac-thi-buoi': 'Chi nhánh Mạc Thị Bưởi',
   'xuan-thuy': 'Chi nhánh Xuân Thủy',

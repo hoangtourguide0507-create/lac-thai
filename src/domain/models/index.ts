@@ -96,6 +96,11 @@ export interface BranchMenuPageItem {
   title: string;
   imageUrl: string;
   thumbnailUrl?: string;
+  /** Dish group shown above the page grid, e.g. "Khai vị". Covers have none. */
+  group?: string;
+  /** Size of the full picture, so the reader keeps its place while pictures load. */
+  width?: number;
+  height?: number;
   imageMeta?: StandardizedImageMeta;
 }
 

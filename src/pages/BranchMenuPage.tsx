@@ -1,28 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { BRANCHES } from '../data/branches.data';
 import { defaultMenuService } from '../services/menu.service';
-import { BranchId, BranchMenuPageItem, MenuBookSection } from '../domain/models';
+import { BranchId, MenuBookSection } from '../domain/models';
 import { getBranchMenuCategories, MENU_BOOK_ROUTES } from '../data/branch-menu-categories.data';
-import { useLightbox } from '../hooks/useLightbox';
-import { LightboxModal } from '../components/common/LightboxModal';
+import { MenuPageGrid } from '../components/common/MenuPageGrid';
 import { MenuBookViewer } from '../components/common/MenuBookViewer';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export interface BranchMenuPageProps {
   branchId: BranchId;
 }
-
-const filterClass = (active: boolean) => `filter-tab ${active ? 'is-active' : ''}`;
-
-const sectionLabel = (section: MenuBookSection): string =>
-  section === 'food'
-    ? 'Món ăn'
-    : section === 'drinks'
-      ? 'Thức uống'
-      : section === 'lost-art'
-        ? 'Lost Art'
-        : 'Đặc biệt';
 
 export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   const branch =
@@ -59,7 +48,19 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
     : undefined;
 
   // Opening a book adds a history step, so the phone's Back button closes it.
-  const openedHere = (location.state as { menuBook?: boolean } | null)?.menuBook === true;
+  const state = location.state as { menuBook?: boolean; readPage?: string } | null;
+  const openedHere = state?.menuBook === true;
+
+  // Menus with dish groups show a page grid first; the reader then opens on the tapped
+  // page. Drink and bar menus, which are read straight through, skip the grid.
+  const gridPages = hasCategories ? bookPages : allPages;
+  const showGrid = gridPages.some((p) => p.group);
+  const readIndex = gridPages.findIndex((p) => p.id === state?.readPage);
+  const readFrom = (index: number) =>
+    navigate(`${location.pathname}${location.search}`, {
+      state: { ...state, readPage: gridPages[index].id },
+      preventScrollReset: true,
+    });
 
   const openBook = (id: string) => {
     navigate(MENU_BOOK_ROUTES[id] ?? `${branch.menuRoute}?muc=${id}`, {
@@ -79,12 +80,6 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
     }
   };
 
-  const [section, setSection] = useState<MenuBookSection | 'all'>('all');
-  const filteredPages: BranchMenuPageItem[] = defaultMenuService.getBranchMenuPages(
-    branchId,
-    section
-  );
-
   useDocumentMeta({
     title:
       openCategory && MENU_BOOK_ROUTES[openCategory.id]
@@ -92,15 +87,6 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
         : `Thực đơn ${branch.name} (${allPages.length} trang) | Nhà hàng Lạc Thái`,
     description: `Xem chi tiết ${allPages.length} trang thực đơn món ăn và thức uống tại ${branch.name} (${branch.address}).`,
   });
-
-  const lightboxItems = filteredPages.map((p) => ({
-    id: p.id,
-    imageUrl: p.imageUrl,
-    title: `${branch.shortName} — Trang ${p.pageNumber}`,
-    caption: p.title,
-  }));
-
-  const lightbox = useLightbox(lightboxItems);
 
   return (
     <div>
@@ -137,7 +123,7 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
         </div>
       </section>
 
-      {hasCategories ? (
+      {hasCategories && !(openCategory && showGrid) ? (
         <section className="section !pt-14" aria-label="Chọn thực đơn">
           <div className="container-wide">
             <div className="grid gap-5 md:grid-cols-3 md:gap-6 lg:gap-8">
@@ -173,70 +159,33 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
       ) : (
         <section className="section !pt-14">
           <div className="container-wide">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <div className="flex flex-wrap gap-x-10 gap-y-3 text-[#F3EDE2]">
+            {openCategory && (
+              <div className="mb-8">
                 <button
                   type="button"
-                  onClick={() => setSection('all')}
-                  className={filterClass(section === 'all')}
+                  onClick={closeBook}
+                  className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#C9A96E]"
                 >
-                  Tất cả ({allPages.length} trang)
+                  <ArrowLeft className="h-4 w-4" />
+                  Tất cả thực đơn
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setSection('food')}
-                  className={filterClass(section === 'food')}
-                >
-                  Món ăn chính
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSection('drinks')}
-                  className={filterClass(section === 'drinks')}
-                >
-                  Thức uống & Tráng miệng
-                </button>
+                <h2 className="mt-5 font-serif text-4xl text-[#F3EDE2]">{openCategory.title}</h2>
               </div>
-              <p className="text-[13px] text-[#F3EDE2]/45">
-                Nhấn vào một trang để xem ảnh lớn, rõ nét.
-              </p>
-            </div>
-            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14">
-              {filteredPages.map((page, index) => (
-                <button
-                  key={page.id}
-                  type="button"
-                  data-testid="menu-page-card"
-                  onClick={() => lightbox.openAt(index)}
-                  className="group text-left"
-                >
-                  <div className="zoom-frame aspect-[3/4] bg-[#141E1A] ring-1 ring-[#F3EDE2]/8 transition group-hover:ring-[#C9A96E]/60">
-                    <img
-                      src={page.thumbnailUrl}
-                      alt={page.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="mt-4 flex items-baseline justify-between text-[11px] font-semibold uppercase tracking-[0.22em]">
-                    <span className="text-[#F3EDE2]">Trang {page.pageNumber}</span>
-                    <span className="text-[#F3EDE2]/40">{sectionLabel(page.section)}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
+            )}
+            <MenuPageGrid pages={gridPages} onOpen={readFrom} />
           </div>
         </section>
       )}
 
-      {openCategory && bookPages.length > 0 && (
+      {gridPages.length > 0 && (showGrid ? readIndex >= 0 : openCategory) && (
         <MenuBookViewer
-          key={openCategory.id}
-          title={openCategory.title}
-          pages={bookPages}
-          onClose={closeBook}
+          key={openCategory?.id ?? branchId}
+          title={openCategory?.title ?? 'Lạc Thái'}
+          pages={gridPages}
+          initialPage={Math.max(0, readIndex)}
+          onClose={showGrid ? () => navigate(-1) : closeBook}
           nextBook={
-            nextCategory && nextCategory.id !== openCategory.id
+            openCategory && nextCategory && nextCategory.id !== openCategory.id
               ? { title: nextCategory.title, onOpen: () => openBook(nextCategory.id) }
               : undefined
           }
@@ -245,17 +194,6 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
           bookingPath={`/dat-ban?chi-nhanh=${branch.id}`}
         />
       )}
-
-      <LightboxModal
-        isOpen={lightbox.isOpen}
-        items={lightboxItems}
-        currentIndex={lightbox.currentIndex}
-        isZoomed={lightbox.isZoomed}
-        onClose={lightbox.close}
-        onNext={lightbox.next}
-        onPrev={lightbox.prev}
-        onToggleZoom={lightbox.toggleZoom}
-      />
     </div>
   );
 };
