@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUp, Phone, X, ZoomIn, ZoomOut } from 'lucide-react';
@@ -6,6 +6,8 @@ import { ArrowRight, ArrowUp, Phone, X, ZoomIn, ZoomOut } from 'lucide-react';
 export interface MenuBookPage {
   id: string;
   imageUrl: string;
+  width?: number;
+  height?: number;
 }
 
 export interface MenuBookViewerProps {
@@ -13,6 +15,8 @@ export interface MenuBookViewerProps {
   title: string;
   pages: MenuBookPage[];
   onClose: () => void;
+  /** Page to open at (0 = first). */
+  initialPage?: number;
   /** The next menu book, offered at the end of this one. */
   nextBook?: { title: string; onOpen: () => void };
   hotline: string;
@@ -24,12 +28,13 @@ export interface MenuBookViewerProps {
 /**
  * Full-screen menu reader: every page is stacked top to bottom, so readers
  * simply scroll (mouse wheel, trackpad, swipe up) from one page to the next.
- * The counter and the progress bar follow the page in the middle of the screen.
+ * The counter and the progress bar follow the page being read.
  */
 export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
   title,
   pages,
   onClose,
+  initialPage = 0,
   nextBook,
   hotline,
   hotlineTel,
@@ -37,9 +42,13 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const pageRefs = useRef<Array<HTMLElement | null>>([]);
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(initialPage);
   const [progress, setProgress] = useState(0);
   const [wide, setWide] = useState(false);
+  /** Enlarged page, and the point (0–1) of it to start at. */
+  const [zoom, setZoom] = useState<{ index: number; x: number; y: number } | null>(null);
+  const zoomRef = useRef<HTMLDivElement>(null);
+  const lastTap = useRef({ time: 0, x: 0, y: 0 });
   const total = pages.length;
 
   // Keep the page behind still while the menu is open.
@@ -52,7 +61,37 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
     };
   }, []);
 
-  // Which page is in the middle of the screen.
+  // Start at the page that was tapped in the grid.
+  useLayoutEffect(() => {
+    if (initialPage > 0) pageRefs.current[initialPage]?.scrollIntoView?.({ block: 'start' });
+  }, [initialPage]);
+
+  // Centre the enlarged page on the spot that was tapped.
+  useLayoutEffect(() => {
+    const el = zoomRef.current;
+    if (!zoom || !el) return;
+    el.scrollLeft = zoom.x * el.scrollWidth - el.clientWidth / 2;
+    el.scrollTop = zoom.y * el.scrollHeight - el.clientHeight / 2;
+  }, [zoom]);
+
+  /** Runs `action` on the second of two quick taps on the same spot. */
+  const onDoubleTap = (e: React.MouseEvent, action: () => void) => {
+    const now = Date.now();
+    const last = lastTap.current;
+    const isDouble =
+      now - last.time < 350 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 40;
+    lastTap.current = { time: isDouble ? 0 : now, x: e.clientX, y: e.clientY };
+    if (isDouble) action();
+  };
+
+  const zoomAt = (e: React.MouseEvent<HTMLImageElement>, index: number) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = box.width ? (e.clientX - box.left) / box.width : 0.5;
+    const y = box.height ? (e.clientY - box.top) / box.height : 0.5;
+    onDoubleTap(e, () => setZoom({ index, x, y }));
+  };
+
+  // Which page is being read: the one crossing the upper part of the screen.
   useEffect(() => {
     const root = scrollRef.current;
     if (!root || typeof window.IntersectionObserver !== 'function') return;
@@ -65,7 +104,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
           }
         });
       },
-      { root, rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      { root, rootMargin: '-25% 0px -70% 0px', threshold: 0 }
     );
     pageRefs.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
@@ -95,7 +134,10 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        if (zoom) setZoom(null);
+        else onClose();
+      } else if (zoom) {
+        return; // arrows scroll the enlarged page
       } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
         goToPage(current + 1);
@@ -106,7 +148,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [current, goToPage, onClose]);
+  }, [current, goToPage, onClose, zoom]);
 
   return createPortal(
     <div
@@ -132,6 +174,14 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
           >
             Trang {current + 1} / {total}
           </span>
+          <button
+            type="button"
+            onClick={() => setZoom({ index: current, x: 0.5, y: 0 })}
+            aria-label="Phóng to để đọc chữ nhỏ"
+            className="inline-flex h-10 w-10 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E] md:hidden"
+          >
+            <ZoomIn className="h-5 w-5" />
+          </button>
           <button
             type="button"
             onClick={() => setWide((w) => !w)}
@@ -171,7 +221,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
         className="flex-1 overflow-y-auto overscroll-contain outline-none"
       >
         <div
-          className={`mx-auto flex flex-col gap-6 px-3 py-6 transition-[max-width] duration-300 md:gap-10 md:px-6 md:py-10 ${
+          className={`mx-auto flex flex-col gap-6 px-0 py-4 transition-[max-width] duration-300 md:gap-10 md:px-6 md:py-10 ${
             wide ? 'max-w-[1400px]' : 'max-w-[860px]'
           }`}
         >
@@ -189,8 +239,9 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
                 alt={`${title} — Trang ${index + 1}`}
                 loading={index < 2 ? 'eager' : 'lazy'}
                 decoding="async"
-                className="block h-auto w-full bg-[#141E1A] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]"
-                style={{ aspectRatio: 'auto 1000 / 1414' }}
+                onClick={(e) => zoomAt(e, index)}
+                className="block h-auto w-full touch-manipulation bg-[#141E1A] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]"
+                style={{ aspectRatio: page.width && page.height ? `auto ${page.width} / ${page.height}` : 'auto 1000 / 1414' }}
               />
               <figcaption className="mt-3 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-[#F3EDE2]/35">
                 Trang {index + 1} / {total}
@@ -231,6 +282,32 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
           </footer>
         </div>
       </div>
+
+      {zoom && pages[zoom.index] && (
+        <div className="absolute inset-0 z-10 bg-[#0B110F]" data-testid="book-zoom">
+          <div ref={zoomRef} className="h-full w-full overflow-auto overscroll-contain">
+            <img
+              src={pages[zoom.index].imageUrl}
+              alt={`${title} — Trang ${zoom.index + 1} (phóng to)`}
+              onClick={(e) => onDoubleTap(e, () => setZoom(null))}
+              className="mx-auto block h-auto w-[220vw] max-w-none touch-manipulation md:w-[max(100vw,1500px)]"
+              style={
+                pages[zoom.index].width && pages[zoom.index].height
+                  ? { aspectRatio: `auto ${pages[zoom.index].width} / ${pages[zoom.index].height}` }
+                  : undefined
+              }
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setZoom(null)}
+            className="absolute bottom-6 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#C9A96E] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#0B110F] shadow-lg"
+          >
+            <ZoomOut className="h-4 w-4" />
+            Thu nhỏ
+          </button>
+        </div>
+      )}
     </div>,
     document.body
   );

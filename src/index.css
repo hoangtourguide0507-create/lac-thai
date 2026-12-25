@@ -555,3 +555,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Dish groups above the menu grid: one row that scrolls sideways on phones */
+.menu-groups {
+  scrollbar-width: none;
+}
+.menu-groups::-webkit-scrollbar {
+  display: none;
+}

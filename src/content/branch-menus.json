@@ -7,7 +7,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 1",
       "imageUrl": "media/uploads/images/Art-01(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-01(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-01(2)-thumb.webp",
+      "width": 1063,
+      "height": 1479,
+      "group": ""
     },
     {
       "id": "mtb-page-2",
@@ -16,7 +19,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 2",
       "imageUrl": "media/uploads/images/Art-02(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-02(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-02(2)-thumb.webp",
+      "group": "Signature",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-3",
@@ -25,7 +31,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 3",
       "imageUrl": "media/uploads/images/Art-03(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-03(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-03(2)-thumb.webp",
+      "group": "Signature",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-4",
@@ -34,7 +43,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 4",
       "imageUrl": "media/uploads/images/Art-04(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-04(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-04(2)-thumb.webp",
+      "group": "Khai vị",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-5",
@@ -43,7 +55,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 5",
       "imageUrl": "media/uploads/images/Art-05(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-05(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-05(2)-thumb.webp",
+      "group": "Khai vị",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-6",
@@ -52,7 +67,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 6",
       "imageUrl": "media/uploads/images/Art-06(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-06(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-06(2)-thumb.webp",
+      "group": "Khai vị",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-7",
@@ -61,7 +79,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 7",
       "imageUrl": "media/uploads/images/Art-07(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-07(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-07(2)-thumb.webp",
+      "group": "Khai vị",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-8",
@@ -70,7 +91,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 8",
       "imageUrl": "media/uploads/images/Art-08(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-08(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-08(2)-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-9",
@@ -79,7 +103,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 9",
       "imageUrl": "media/uploads/images/Art-09(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-09(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-09(2)-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-10",
@@ -88,7 +115,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 10",
       "imageUrl": "media/uploads/images/Art-10(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-10(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-10(2)-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-11",
@@ -97,7 +127,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 11",
       "imageUrl": "media/uploads/images/Art-11(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-11(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-11(2)-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-12",
@@ -106,7 +139,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 12",
       "imageUrl": "media/uploads/images/Art-12(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-12(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-12(2)-thumb.webp",
+      "group": "Súp",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-13",
@@ -115,7 +151,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 13",
       "imageUrl": "media/uploads/images/Art-13(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-13(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-13(2)-thumb.webp",
+      "group": "Súp",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-14",
@@ -124,7 +163,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 14",
       "imageUrl": "media/uploads/images/Art-14(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-14(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-14(2)-thumb.webp",
+      "group": "Hải sản",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-15",
@@ -133,7 +175,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 15",
       "imageUrl": "media/uploads/images/Art-15(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-15(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-15(2)-thumb.webp",
+      "group": "Hải sản",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-16",
@@ -142,7 +187,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 16",
       "imageUrl": "media/uploads/images/Art-16(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-16(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-16(2)-thumb.webp",
+      "group": "Hải sản",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-17",
@@ -151,7 +199,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 17",
       "imageUrl": "media/uploads/images/Art-17(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-17(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-17(2)-thumb.webp",
+      "group": "Hải sản",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-18",
@@ -160,7 +211,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 18",
       "imageUrl": "media/uploads/images/Art-18(1).webp",
-      "thumbnailUrl": "media/uploads/images/Art-18(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-18(1)-thumb.webp",
+      "group": "Cà ri",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-19",
@@ -169,7 +223,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 19",
       "imageUrl": "media/uploads/images/Art-19(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-19(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-19(2)-thumb.webp",
+      "group": "Cà ri",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-20",
@@ -178,7 +235,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 20",
       "imageUrl": "media/uploads/images/Art-20(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-20(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-20(2)-thumb.webp",
+      "group": "Món chính",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-21",
@@ -187,7 +247,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 21",
       "imageUrl": "media/uploads/images/Art-21(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-21(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-21(2)-thumb.webp",
+      "group": "Món chính",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-22",
@@ -196,7 +259,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 22",
       "imageUrl": "media/uploads/images/Art-22(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-22(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-22(2)-thumb.webp",
+      "group": "Món chính",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-23",
@@ -205,7 +271,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 23",
       "imageUrl": "media/uploads/images/Art-23(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-23(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-23(2)-thumb.webp",
+      "group": "Món chính",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-24",
@@ -214,7 +283,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 24",
       "imageUrl": "media/uploads/images/Art-24(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-24(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-24(2)-thumb.webp",
+      "group": "Rau",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-25",
@@ -223,7 +295,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 25",
       "imageUrl": "media/uploads/images/Art-25(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-25(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-25(2)-thumb.webp",
+      "group": "Rau",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-26",
@@ -232,7 +307,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 26",
       "imageUrl": "media/uploads/images/Art-26(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-26(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-26(2)-thumb.webp",
+      "group": "Hủ tiếu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-27",
@@ -241,7 +319,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 27",
       "imageUrl": "media/uploads/images/Art-27(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-27(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-27(2)-thumb.webp",
+      "group": "Hủ tiếu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-28",
@@ -250,7 +331,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 28",
       "imageUrl": "media/uploads/images/Art-28(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-28(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-28(2)-thumb.webp",
+      "group": "Cơm",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-29",
@@ -259,7 +343,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 29",
       "imageUrl": "media/uploads/images/Art-29(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-29(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-29(2)-thumb.webp",
+      "group": "Cơm",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-30",
@@ -268,7 +355,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 30",
       "imageUrl": "media/uploads/images/Art-30(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-30(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-30(2)-thumb.webp",
+      "group": "Lẩu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-31",
@@ -277,7 +367,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 31",
       "imageUrl": "media/uploads/images/Art-31(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-31(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-31(2)-thumb.webp",
+      "group": "Lẩu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-32",
@@ -286,7 +379,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 32",
       "imageUrl": "media/uploads/images/Art-32(2).webp",
-      "thumbnailUrl": "media/uploads/images/Art-32(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-32(2)-thumb.webp",
+      "group": "Lẩu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-33",
@@ -295,7 +391,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 33",
       "imageUrl": "media/uploads/images/Art-33(1).webp",
-      "thumbnailUrl": "media/uploads/images/Art-33(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-33(1)-thumb.webp",
+      "group": "Lẩu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-34",
@@ -304,7 +403,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 34",
       "imageUrl": "media/uploads/images/Art-34(1).webp",
-      "thumbnailUrl": "media/uploads/images/Art-34(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-34(1)-thumb.webp",
+      "group": "Tráng miệng",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-35",
@@ -313,7 +415,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 35",
       "imageUrl": "media/uploads/images/Art-35(1).webp",
-      "thumbnailUrl": "media/uploads/images/Art-35(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-35(1)-thumb.webp",
+      "group": "Tráng miệng",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "mtb-page-36",
@@ -322,7 +427,10 @@
       "section": "food",
       "title": "Thực đơn Món ăn Mạc Thị Bưởi - Trang 36",
       "imageUrl": "media/uploads/images/Art-36(1).webp",
-      "thumbnailUrl": "media/uploads/images/Art-36(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Art-36(1)-thumb.webp",
+      "width": 1063,
+      "height": 1479,
+      "group": ""
     },
     {
       "id": "mtb-page-37",
@@ -331,7 +439,10 @@
       "section": "drinks",
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 1",
       "imageUrl": "media/uploads/images/Drink-01(2).webp",
-      "thumbnailUrl": "media/uploads/images/Drink-01(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Drink-01(2)-thumb.webp",
+      "group": "Thức uống",
+      "width": 1600,
+      "height": 1132
     },
     {
       "id": "mtb-page-38",
@@ -340,7 +451,10 @@
       "section": "drinks",
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 2",
       "imageUrl": "media/uploads/images/Drink-02(1).webp",
-      "thumbnailUrl": "media/uploads/images/Drink-02(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Drink-02(1)-thumb.webp",
+      "group": "Thức uống",
+      "width": 1600,
+      "height": 1132
     },
     {
       "id": "mtb-page-39",
@@ -349,7 +463,10 @@
       "section": "drinks",
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 3",
       "imageUrl": "media/uploads/images/Drink-03(2).webp",
-      "thumbnailUrl": "media/uploads/images/Drink-03(2)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Drink-03(2)-thumb.webp",
+      "group": "Thức uống",
+      "width": 1600,
+      "height": 1132
     },
     {
       "id": "mtb-page-40",
@@ -358,7 +475,10 @@
       "section": "drinks",
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 4",
       "imageUrl": "media/uploads/images/Drink-04(1).webp",
-      "thumbnailUrl": "media/uploads/images/Drink-04(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Drink-04(1)-thumb.webp",
+      "group": "Thức uống",
+      "width": 1600,
+      "height": 1132
     },
     {
       "id": "mtb-page-41",
@@ -367,7 +487,10 @@
       "section": "drinks",
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 5",
       "imageUrl": "media/uploads/images/Drink-06(1).webp",
-      "thumbnailUrl": "media/uploads/images/Drink-06(1)-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/Drink-06(1)-thumb.webp",
+      "group": "Thức uống",
+      "width": 1600,
+      "height": 1132
     },
     {
       "id": "mtb-page-42",
@@ -376,7 +499,10 @@
       "section": "promo",
       "title": "Thực đơn Đặc biệt & Ưu đãi Mạc Thị Bưởi",
       "imageUrl": "media/uploads/images/image-20260330213727-1.webp",
-      "thumbnailUrl": "media/uploads/images/image-20260330213727-1-thumb.webp"
+      "thumbnailUrl": "media/uploads/images/image-20260330213727-1-thumb.webp",
+      "group": "Thuần chay",
+      "width": 591,
+      "height": 815
     }
   ],
   "xuan-thuy": [
@@ -387,7 +513,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 1",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/01.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/01-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/01-thumb.webp",
+      "width": 1063,
+      "height": 1479,
+      "group": ""
     },
     {
       "id": "xt-page-2",
@@ -396,7 +525,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 2",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/02.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/02-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/02-thumb.webp",
+      "width": 1063,
+      "height": 1479,
+      "group": ""
     },
     {
       "id": "xt-page-3",
@@ -405,7 +537,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 3",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/03.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/03-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/03-thumb.webp",
+      "group": "Signature",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-4",
@@ -414,7 +549,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 4",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/04.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/04-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/04-thumb.webp",
+      "group": "Signature",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-5",
@@ -423,7 +561,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 5",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/05.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/05-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/05-thumb.webp",
+      "group": "Khai vị",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-6",
@@ -432,7 +573,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 6",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/06.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/06-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/06-thumb.webp",
+      "group": "Khai vị",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-7",
@@ -441,7 +585,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 7",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/07.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/07-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/07-thumb.webp",
+      "group": "Khai vị",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-8",
@@ -450,7 +597,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 8",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/08.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/08-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/08-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-9",
@@ -459,7 +609,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 9",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/09.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/09-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/09-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-10",
@@ -468,7 +621,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 10",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/10.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/10-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/10-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-11",
@@ -477,7 +633,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 11",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/11.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/11-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/11-thumb.webp",
+      "group": "Gỏi",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-12",
@@ -486,7 +645,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 12",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/12.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/12-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/12-thumb.webp",
+      "group": "Súp",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-13",
@@ -495,7 +657,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 13",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/13.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/13-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/13-thumb.webp",
+      "group": "Hải sản",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-14",
@@ -504,7 +669,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 14",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/14.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/14-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/14-thumb.webp",
+      "group": "Hải sản",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-15",
@@ -513,7 +681,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 15",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/15.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/15-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/15-thumb.webp",
+      "group": "Hải sản",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-16",
@@ -522,7 +693,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 16",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/16.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/16-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/16-thumb.webp",
+      "group": "Cà ri",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-17",
@@ -531,7 +705,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 17",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/17.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/17-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/17-thumb.webp",
+      "group": "Món chính",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-18",
@@ -540,7 +717,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 18",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/18.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/18-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/18-thumb.webp",
+      "group": "Món chính",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-19",
@@ -549,7 +729,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 19",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/19.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/19-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/19-thumb.webp",
+      "group": "Món chính",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-20",
@@ -558,7 +741,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 20",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/20.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/20-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/20-thumb.webp",
+      "group": "Rau",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-21",
@@ -567,7 +753,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 21",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/21.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/21-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/21-thumb.webp",
+      "group": "Rau",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-22",
@@ -576,7 +765,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 22",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/22.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/22-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/22-thumb.webp",
+      "group": "Hủ tiếu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-23",
@@ -585,7 +777,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 23",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/23.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/23-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/23-thumb.webp",
+      "group": "Hủ tiếu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-24",
@@ -594,7 +789,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 24",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/24.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/24-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/24-thumb.webp",
+      "group": "Cơm",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-25",
@@ -603,7 +801,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 25",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/25.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/25-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/25-thumb.webp",
+      "group": "Cơm",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-26",
@@ -612,7 +813,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 26",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/26.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/26-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/26-thumb.webp",
+      "group": "Lẩu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-27",
@@ -621,7 +825,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 27",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/27.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/27-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/27-thumb.webp",
+      "group": "Lẩu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-28",
@@ -630,7 +837,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 28",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/28.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/28-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/28-thumb.webp",
+      "group": "Lẩu",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-29",
@@ -639,7 +849,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 29",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/29.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/29-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/29-thumb.webp",
+      "group": "Tráng miệng",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-30",
@@ -648,7 +861,10 @@
       "section": "food",
       "title": "Thực đơn Món Thái Xuân Thủy - Trang 30",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/30.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/30-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/30-thumb.webp",
+      "group": "Tráng miệng",
+      "width": 1063,
+      "height": 1479
     },
     {
       "id": "xt-page-31",
@@ -657,7 +873,10 @@
       "section": "promo",
       "title": "Thực đơn Thuần Chay Xuân Thủy",
       "imageUrl": "media/menu/xuan-thuy/mon-thai/31.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/31-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/mon-thai/31-thumb.webp",
+      "group": "Thuần chay",
+      "width": 591,
+      "height": 815
     },
     {
       "id": "xt-page-32",
@@ -666,7 +885,9 @@
       "section": "lost-art",
       "title": "By The Lost Art Xuân Thủy - Dinner Menu · Starter",
       "imageUrl": "media/menu/xuan-thuy/lost-art/01-v3.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/lost-art/01-v3-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/lost-art/01-v3-thumb.webp",
+      "width": 1655,
+      "height": 2340
     },
     {
       "id": "xt-page-33",
@@ -675,7 +896,9 @@
       "section": "lost-art",
       "title": "By The Lost Art Xuân Thủy - Dinner Menu · Starter (tiếp)",
       "imageUrl": "media/menu/xuan-thuy/lost-art/02-v3.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/lost-art/02-v3-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/lost-art/02-v3-thumb.webp",
+      "width": 1655,
+      "height": 2340
     },
     {
       "id": "xt-page-34",
@@ -684,7 +907,9 @@
       "section": "lost-art",
       "title": "By The Lost Art Xuân Thủy - Dinner Menu · Main Course & Dessert",
       "imageUrl": "media/menu/xuan-thuy/lost-art/03-v3.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/lost-art/03-v3-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/lost-art/03-v3-thumb.webp",
+      "width": 1655,
+      "height": 2340
     },
     {
       "id": "xt-page-35",
@@ -693,7 +918,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Cocktails & Refreshments",
       "imageUrl": "media/menu/xuan-thuy/drink-list/01.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/01-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/01-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-36",
@@ -702,7 +929,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Cocktails & Refreshments (tiếp)",
       "imageUrl": "media/menu/xuan-thuy/drink-list/02.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/02-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/02-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-37",
@@ -711,7 +940,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Spirits Collection",
       "imageUrl": "media/menu/xuan-thuy/drink-list/03.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/03-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/03-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-38",
@@ -720,7 +951,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Spirits Collection (tiếp)",
       "imageUrl": "media/menu/xuan-thuy/drink-list/04.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/04-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/04-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-39",
@@ -729,7 +962,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Whisky Collection",
       "imageUrl": "media/menu/xuan-thuy/drink-list/05.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/05-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/05-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-40",
@@ -738,7 +973,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Whisky Collection (tiếp 1)",
       "imageUrl": "media/menu/xuan-thuy/drink-list/06.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/06-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/06-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-41",
@@ -747,7 +984,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Whisky Collection (tiếp 2)",
       "imageUrl": "media/menu/xuan-thuy/drink-list/07.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/07-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/07-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-42",
@@ -756,7 +995,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Whisky Collection (tiếp 3)",
       "imageUrl": "media/menu/xuan-thuy/drink-list/08.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/08-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/08-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-43",
@@ -765,7 +1006,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Wine Collection",
       "imageUrl": "media/menu/xuan-thuy/drink-list/09.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/09-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/09-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-44",
@@ -774,7 +1017,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Wine Collection (tiếp)",
       "imageUrl": "media/menu/xuan-thuy/drink-list/10.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/10-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/10-thumb.webp",
+      "width": 1241,
+      "height": 1754
     },
     {
       "id": "xt-page-45",
@@ -783,7 +1028,9 @@
       "section": "drinks",
       "title": "Drink List Xuân Thủy - Wine, Softdrink & Beer",
       "imageUrl": "media/menu/xuan-thuy/drink-list/11.webp",
-      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/11-thumb.webp"
+      "thumbnailUrl": "media/menu/xuan-thuy/drink-list/11-thumb.webp",
+      "width": 1241,
+      "height": 1754
     }
   ]
 }

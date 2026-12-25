@@ -30,23 +30,57 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('opens a card as one long scrolling menu with every page stacked', async () => {
+  it('opens Món Thái as a page grid with dish groups, and a page in the reader', async () => {
     const user = userEvent.setup();
     renderXuanThuy();
 
     await user.click(card(/^Món Thái/));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(31);
+    const groups = within(screen.getByRole('group', { name: 'Nhóm món' })).getAllByRole('button');
+    expect(groups.map((b) => b.textContent)).toEqual([
+      'Tất cả', 'Signature', 'Khai vị', 'Gỏi', 'Súp', 'Hải sản', 'Cà ri', 'Món chính',
+      'Rau', 'Hủ tiếu', 'Cơm', 'Lẩu', 'Tráng miệng', 'Thuần chay',
+    ]);
+
+    await user.click(screen.getAllByTestId('menu-page-card')[5]);
     const dialog = screen.getByRole('dialog', { name: 'Thực đơn Món Thái' });
     const pages = within(dialog).getAllByRole('img', { name: /^Món Thái — Trang \d+$/ });
     expect(pages).toHaveLength(31);
     expect(pages[0]).toHaveAttribute('src', expect.stringMatching(/mon-thai\/01\.webp$/));
-    expect(pages[0]).toHaveAttribute('loading', 'eager');
-    expect(pages[5]).toHaveAttribute('loading', 'lazy');
-    expect(screen.getByTestId('book-counter')).toHaveTextContent('Trang 1 / 31');
+    expect(screen.getByTestId('book-counter')).toHaveTextContent('Trang 6 / 31');
     expect(document.body.style.overflow).toBe('hidden');
 
     await user.click(within(dialog).getByRole('button', { name: 'Đóng thực đơn' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(document.body.style.overflow).toBe('');
+    expect(screen.getAllByTestId('menu-page-card')).toHaveLength(31);
+
+    await user.click(screen.getByRole('button', { name: 'Tất cả thực đơn' }));
+    expect(screen.getAllByTestId('menu-category-card')).toHaveLength(3);
+  });
+
+  it('enlarges a page on a double tap or with the button, and back', async () => {
+    const user = userEvent.setup();
+    renderXuanThuy('/thuc-don-lac-thai-xuan-thuy?muc=mon-thai');
+    await user.click(screen.getAllByTestId('menu-page-card')[4]);
+
+    const page = screen.getByRole('img', { name: 'Món Thái — Trang 5' });
+    await user.click(page);
+    expect(screen.queryByTestId('book-zoom')).not.toBeInTheDocument();
+    await user.click(page);
+    const zoomed = screen.getByRole('img', { name: 'Món Thái — Trang 5 (phóng to)' });
+    await user.dblClick(zoomed);
+    expect(screen.queryByTestId('book-zoom')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Phóng to để đọc chữ nhỏ' }));
+    expect(screen.getByTestId('book-zoom')).toBeInTheDocument();
+    await user.keyboard('{ArrowDown}{Escape}');
+    expect(screen.queryByTestId('book-zoom')).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Phóng to để đọc chữ nhỏ' }));
+    await user.click(screen.getByRole('button', { name: 'Thu nhỏ' }));
+    expect(screen.queryByTestId('book-zoom')).not.toBeInTheDocument();
   });
 
   it('offers the next menu at the end and closes with Escape', async () => {
@@ -54,6 +88,7 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     renderXuanThuy();
 
     await user.click(card(/^Món Thái/));
+    await user.click(screen.getAllByTestId('menu-page-card')[0]);
     await user.click(screen.getByRole('button', { name: /Xem tiếp: By The Lost Art/ }));
     expect(screen.getByRole('dialog', { name: 'Thực đơn By The Lost Art' })).toBeInTheDocument();
     expect(screen.getByTestId('book-counter')).toHaveTextContent('Trang 1 / 3');
@@ -170,40 +205,6 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     } finally {
       defaultMenuService.setBranchMenuPages('xuan-thuy', saved, version);
     }
-  });
-
-  it('keeps the plain page grid with filters for Mạc Thị Bưởi', () => {
-    render(
-      <MemoryRouter>
-        <BranchMenuPage branchId="mac-thi-buoi" />
-      </MemoryRouter>
-    );
-    expect(screen.queryAllByTestId('menu-category-card')).toHaveLength(0);
-    expect(screen.getByRole('button', { name: /Món ăn chính/i })).toBeInTheDocument();
-    expect(screen.getAllByTestId('menu-page-card').length).toBe(42);
-  });
-
-  it('turns pages with a swipe in the Mạc Thị Bưởi page viewer', async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter>
-        <BranchMenuPage branchId="mac-thi-buoi" />
-      </MemoryRouter>
-    );
-    await user.click(screen.getAllByTestId('menu-page-card')[0]);
-    const stage = screen.getByTestId('lightbox-stage');
-
-    fireEvent.touchStart(stage, { touches: [{ clientX: 300 }] });
-    fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 150 }] });
-    expect(screen.getByRole('dialog')).toHaveTextContent('2 / 42');
-
-    fireEvent.touchStart(stage, { touches: [{ clientX: 150 }] });
-    fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 300 }] });
-    expect(screen.getByRole('dialog')).toHaveTextContent('1 / 42');
-
-    fireEvent.touchStart(stage, { touches: [{ clientX: 150 }] });
-    fireEvent.touchEnd(stage, { changedTouches: [{ clientX: 170 }] });
-    expect(screen.getByRole('dialog')).toHaveTextContent('1 / 42');
   });
 });
 

@@ -196,6 +196,9 @@ const menuPage = z
     title: nonEmpty,
     imageUrl: imagePath,
     thumbnailUrl: z.string().optional(),
+    group: z.string().optional(),
+    width: z.number().positive().optional(),
+    height: z.number().positive().optional(),
   })
   .passthrough();
 export const branchMenusSchema = z.object({
