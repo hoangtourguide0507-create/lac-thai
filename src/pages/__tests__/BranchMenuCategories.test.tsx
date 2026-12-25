@@ -60,6 +60,25 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     expect(screen.getAllByTestId('menu-category-card')).toHaveLength(3);
   });
 
+  it('jumps between dish groups from the bar under the page being read', async () => {
+    const user = userEvent.setup();
+    renderXuanThuy('/thuc-don-lac-thai-xuan-thuy?muc=mon-thai');
+    await user.click(screen.getAllByTestId('menu-page-card')[0]);
+    const bar = screen.getByRole('navigation', { name: 'Chuyển nhanh tới nhóm món' });
+    // The cover belongs to no group
+    expect(bar.querySelector('[aria-current]')).toBeNull();
+
+    const hotpot = within(bar).getByRole('button', { name: 'Lẩu' });
+    await user.click(hotpot);
+    expect(screen.getByTestId('book-counter')).toHaveTextContent('Trang 26 / 31');
+    expect(hotpot).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('has no group bar in the bar menus, which have no dish groups', () => {
+    renderXuanThuy('/menu-by-the-lost-art');
+    expect(screen.queryByRole('navigation', { name: 'Chuyển nhanh tới nhóm món' })).not.toBeInTheDocument();
+  });
+
   it('enlarges a page on a double tap or with the button, and back', async () => {
     const user = userEvent.setup();
     renderXuanThuy('/thuc-don-lac-thai-xuan-thuy?muc=mon-thai');

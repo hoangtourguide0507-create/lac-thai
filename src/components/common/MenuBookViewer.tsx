@@ -8,6 +8,8 @@ export interface MenuBookPage {
   imageUrl: string;
   width?: number;
   height?: number;
+  /** Dish group, e.g. "Khai vị"; menus that have them get a bar to jump between groups. */
+  group?: string;
 }
 
 export interface MenuBookViewerProps {
@@ -50,6 +52,18 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
   const zoomRef = useRef<HTMLDivElement>(null);
   const lastTap = useRef({ time: 0, x: 0, y: 0 });
   const total = pages.length;
+  const groups = [...new Set(pages.flatMap((p) => (p.group ? [p.group] : [])))];
+  const currentGroup = pages[current]?.group;
+  const groupBarRef = useRef<HTMLDivElement>(null);
+
+  // Keep the group being read in view in the bar.
+  useEffect(() => {
+    const bar = groupBarRef.current;
+    const active = bar?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!bar) return;
+    const left = active ? active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2 : 0;
+    bar.scrollTo?.({ left, behavior: 'smooth' });
+  }, [currentGroup]);
 
   // Keep the page behind still while the menu is open.
   useEffect(() => {
@@ -126,6 +140,13 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
     [total]
   );
 
+  /** Straight to the group's first page, without scrolling past everything in between. */
+  const goToGroup = (group: string) => {
+    const index = pages.findIndex((p) => p.group === group);
+    pageRefs.current[index]?.scrollIntoView?.({ block: 'start' });
+    setCurrent(index);
+  };
+
   const backToTop = () => {
     scrollRef.current?.scrollTo?.({ top: 0, behavior: 'smooth' });
     setCurrent(0);
@@ -166,7 +187,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
             {title}
           </h2>
         </div>
-        <div className="flex shrink-0 items-center gap-2 md:gap-4">
+        <div className="flex shrink-0 items-center gap-1 md:gap-4">
           <span
             data-testid="book-counter"
             aria-live="polite"
@@ -178,7 +199,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
             type="button"
             onClick={() => setZoom({ index: current, x: 0.5, y: 0 })}
             aria-label="Phóng to để đọc chữ nhỏ"
-            className="inline-flex h-10 w-10 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E] md:hidden"
           >
             <ZoomIn className="h-5 w-5" />
           </button>
@@ -200,7 +221,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng thực đơn"
-            className="inline-flex h-10 w-10 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E]"
+            className="inline-flex h-11 w-11 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E]"
           >
             <X className="h-6 w-6" />
           </button>
@@ -282,6 +303,27 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
           </footer>
         </div>
       </div>
+
+      {groups.length > 1 && (
+        <nav
+          aria-label="Chuyển nhanh tới nhóm món"
+          className="shrink-0 border-t border-[#F3EDE2]/10 bg-[#0B110F] pb-[env(safe-area-inset-bottom)]"
+        >
+          <div ref={groupBarRef} className="menu-groups relative flex gap-2 overflow-x-auto px-3 py-2.5 lg:[justify-content:safe_center]">
+            {groups.map((group) => (
+              <button
+                key={group}
+                type="button"
+                aria-current={group === currentGroup ? 'true' : undefined}
+                onClick={() => goToGroup(group)}
+                className={`group-pill ${group === currentGroup ? 'is-active' : ''}`}
+              >
+                {group}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
 
       {zoom && pages[zoom.index] && (
         <div className="absolute inset-0 z-10 bg-[#0B110F]" data-testid="book-zoom">

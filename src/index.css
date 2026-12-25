@@ -563,3 +563,38 @@
 .menu-groups::-webkit-scrollbar {
   display: none;
 }
+
+/* A dish group: 46px tall so it is easy to hit with a thumb */
+.group-pill {
+  flex-shrink: 0;
+  height: 46px;
+  padding: 0 1.125rem;
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 22%, transparent);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-ivory);
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.group-pill:active {
+  border-color: var(--color-gold);
+}
+.group-pill.is-active {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-lacquer-deep);
+}
+@media (hover: hover) {
+  .group-pill:hover {
+    border-color: var(--color-gold);
+  }
+}
+@media (min-width: 1024px) {
+  .group-pill {
+    height: 40px;
+    padding: 0 0.9rem;
+    font-size: 14px;
+  }
+}
