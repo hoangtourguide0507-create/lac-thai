@@ -16,14 +16,6 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 import { getBookableTimes, groupTimesByMeal } from '../services/opening-hours.service';
 
-const QUICK_NOTE_TAGS = [
-  'Khu vực riêng tư',
-  'Bàn sân vườn thoáng mát',
-  'Ghế trẻ em',
-  'Trang trí sinh nhật',
-  'Ít cay / Không cay',
-];
-
 type FieldErrors = Record<string, string>;
 
 const FieldError: React.FC<{ message?: string }> = ({ message }) =>
@@ -102,18 +94,6 @@ export const ReservationPage: React.FC = () => {
     : [];
   const timeGroups = groupTimesByMeal(availableTimes);
   const selectedTime = availableTimes.includes(formData.time) ? formData.time : '';
-
-  const handleAppendQuickNote = (tag: string) => {
-    setFormData((prev) => {
-      const current = (prev.message ?? '').trim();
-      const nextMessage = current.includes(tag)
-        ? current
-        : current.length > 0
-          ? `${current}, ${tag}`
-          : tag;
-      return { ...prev, message: nextMessage };
-    });
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -391,23 +371,10 @@ export const ReservationPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Quick Note Tags */}
               <div>
                 <label htmlFor="message" className="field-label">
                   Ghi chú yêu cầu đặc biệt
                 </label>
-                <div className="mb-3 mt-4 flex flex-wrap gap-2">
-                  {QUICK_NOTE_TAGS.map((tag) => (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => handleAppendQuickNote(tag)}
-                      className="border border-[#1A211D]/20 px-4 py-2 text-[13px] text-[#1A211D]/80 transition hover:border-[#8A6D3B] hover:text-[#8A6D3B]"
-                    >
-                      + {tag}
-                    </button>
-                  ))}
-                </div>
                 <textarea
                   id="message"
                   name="message"
@@ -416,7 +383,7 @@ export const ReservationPage: React.FC = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  placeholder="Yêu cầu bàn gần cửa sổ, dị ứng thực phẩm, trang trí tiệc..."
+                  placeholder="Nhập ghi chú (nếu có)"
                   className="field"
                 />
                 <FieldError message={fieldErrors.message} />

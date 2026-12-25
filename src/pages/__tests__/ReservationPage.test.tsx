@@ -1,17 +1,23 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import { render, screen, within, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { ReservationPage } from '../ReservationPage';
 
-describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Success Modal & History (TDD)', () => {
+describe('ReservationPage — Booking Form, Dynamic Branch Map, Notes, Success Modal & History (TDD)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
     vi.restoreAllMocks();
+    // The dates booked below stay in the future whenever the tests run
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 18, 10, 0) });
   });
 
-  it('renders booking form, switches Google Map iframe when changing branch, and appends quick note tags without duplicates', async () => {
+  it('renders booking form, switches Google Map iframe when changing branch, and takes free-text notes', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
@@ -45,22 +51,12 @@ describe('ReservationPage — Booking Form, Dynamic Branch Map, Quick Notes, Suc
       '48bis Xuân Thủy, Thảo Điền, TP Thủ Đức, HCM'
     );
 
-    // Click Quick Note Tags
-    const privateAreaTag = screen.getByRole('button', { name: /\+ Khu vực riêng tư/i });
-    const babyChairTag = screen.getByRole('button', { name: /\+ Ghế trẻ em/i });
-    await user.click(privateAreaTag);
-    await user.click(privateAreaTag); // duplicate click should not duplicate tag
-    await user.click(babyChairTag);
-
-    const noteTextarea = screen.getByLabelText(
-      /Ghi chú yêu cầu đặc biệt/i
-    ) as HTMLTextAreaElement;
-    expect(noteTextarea.value).toBe('Khu vực riêng tư, Ghế trẻ em');
-
-    fireEvent.change(noteTextarea, {
-      target: { value: 'Khu vực riêng tư, Bàn gần cửa sổ' },
-    });
-    expect(noteTextarea.value).toBe('Khu vực riêng tư, Bàn gần cửa sổ');
+    // Notes are free text, with no suggested requests to tap
+    expect(screen.queryByRole('button', { name: /^\+/ })).not.toBeInTheDocument();
+    const noteTextarea = screen.getByLabelText(/Ghi chú yêu cầu đặc biệt/i);
+    expect(noteTextarea).toHaveValue('');
+    fireEvent.change(noteTextarea, { target: { value: 'Sinh nhật bé, cần nến' } });
+    expect(noteTextarea).toHaveValue('Sinh nhật bé, cần nến');
   });
 
   it('opens with the branch the guest came from, and points at the field to correct', async () => {
