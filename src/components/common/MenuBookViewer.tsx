@@ -309,7 +309,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
           aria-label="Chuyển nhanh tới nhóm món"
           className="shrink-0 border-t border-[#F3EDE2]/10 bg-[#0B110F] pb-[env(safe-area-inset-bottom)]"
         >
-          <div ref={groupBarRef} className="menu-groups relative flex overflow-x-auto px-2 lg:justify-[safe_center]">
+          <div ref={groupBarRef} className="menu-groups relative flex overflow-x-auto px-2 lg:[justify-content:safe_center]">
             {groups.map((group) => (
               <button
                 key={group}
