@@ -34,6 +34,9 @@ const STATIC_PAGES = [
   ['thuc-don', `Thực Đơn | ${BRAND}`],
   ['thuc-don-lac-thai-mac-thi-buoi', `Thực đơn Chi nhánh Mạc Thị Bưởi | ${BRAND}`],
   ['thuc-don-lac-thai-xuan-thuy', `Thực đơn Chi nhánh Xuân Thủy | ${BRAND}`],
+  // Menu books with their own address (MENU_BOOK_ROUTES in src/data/branch-menu-categories.data.ts).
+  ['menu-by-the-lost-art', 'by The Lost Art | Menu Bar'],
+  ['menu-drink-list', 'by The Lost Art | Menu Bar'],
   ['khong-gian-lac-thai-mac-thi-buoi', `Không gian Chi nhánh Mạc Thị Bưởi | ${BRAND}`],
   ['khong-gian-lac-thai-xuan-thuy-thao-dien', `Không gian Chi nhánh Xuân Thủy | ${BRAND}`],
   ['dat-ban', `Đặt Bàn Trực Tuyến | ${BRAND}`],
@@ -68,9 +71,16 @@ const shareImage = async ({ slug, thumbnailUrl }) => {
   }
   return relative;
 };
-const blogMeta = new Map();
+const LOST_ART_PLACE = 'by The Lost Art, 48bis Xuân Thủy, Phường An Khánh, TP.HCM. Hotline: 0909 89 80 64';
+const pageMeta = new Map([
+  ['menu-by-the-lost-art', { image: 'og-by-the-lost-art.jpg', description: `Thực đơn món ăn tại ${LOST_ART_PLACE}` }],
+  [
+    'menu-drink-list',
+    { image: 'og-by-the-lost-art.jpg', description: `Cocktail, rượu mạnh, whisky và rượu vang tại ${LOST_ART_PLACE}` },
+  ],
+]);
 for (const post of blogPosts) {
-  blogMeta.set(`tin-tuc/${post.slug}`, {
+  pageMeta.set(`tin-tuc/${post.slug}`, {
     description: post.excerpt,
     image: await shareImage(post),
     type: 'article',
@@ -118,7 +128,7 @@ const pages = [...STATIC_PAGES, ...blogPages];
 for (const [path, title] of pages) {
   const file = path ? join(dist, `${path}.html`) : join(dist, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, pageHtml(path, title, blogMeta.get(path)));
+  writeFileSync(file, pageHtml(path, title, pageMeta.get(path)));
 }
 
 // The content admin (/admin): served with status 200, kept out of search engines.

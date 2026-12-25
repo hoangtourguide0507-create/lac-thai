@@ -16,3 +16,14 @@ export const BRANCH_MENU_CATEGORIES: Partial<Record<BranchId, BranchMenuCategory
 export function getBranchMenuCategories(branchId: BranchId): BranchMenuCategory[] {
   return BRANCH_MENU_CATEGORIES[branchId] ?? [];
 }
+
+/**
+ * Menu books with an address of their own, by category id. Facebook and Zalo read a
+ * link's picture and title from the page's HTML file, and the hosting serves the same
+ * file whatever follows the "?" — so ?muc=<id> links cannot have their own preview.
+ * Pictures and titles for these addresses are set in scripts/postbuild-pages.mjs.
+ */
+export const MENU_BOOK_ROUTES: Record<string, string> = {
+  'lost-art': '/menu-by-the-lost-art',
+  'drink-list': '/menu-drink-list',
+};

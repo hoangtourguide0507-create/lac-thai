@@ -141,6 +141,19 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     expect(screen.getAllByTestId('menu-category-card')).toHaveLength(3);
   });
 
+  it.each([
+    ['/menu-by-the-lost-art', 'By The Lost Art'],
+    ['/menu-drink-list', 'Drink List'],
+  ])('opens %s on its own address with the bar title, and closes back to the cards', async (url, title) => {
+    const user = userEvent.setup();
+    renderXuanThuy(url);
+    expect(screen.getByRole('dialog', { name: `Thực đơn ${title}` })).toBeInTheDocument();
+    expect(document.title).toBe('by The Lost Art | Menu Bar');
+    await user.click(screen.getByRole('button', { name: 'Đóng thực đơn' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.title).toContain('Nhà hàng Lạc Thái');
+  });
+
   it('marks a card with no pages yet as coming soon and keeps it closed', () => {
     const saved = defaultMenuService.getBranchMenuPages('xuan-thuy', 'all');
     const version = defaultMenuService.getMenuVersion('xuan-thuy');

@@ -47,6 +47,21 @@ describe('scripts/postbuild-pages.mjs (GitHub Pages: one HTML file per page)', (
     expect(fallback).toContain('<meta property="og:image" content="https://lacthai.vn/og-image.jpg" />');
   });
 
+  it('gives the by The Lost Art menus their own title and share picture', async () => {
+    const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
+    writeFileSync(join(dist, 'index.html'), TEMPLATE);
+    execFileSync('node', ['scripts/postbuild-pages.mjs', dist, 'https://lacthai.vn']);
+
+    for (const page of ['menu-by-the-lost-art', 'menu-drink-list']) {
+      const html = readFileSync(join(dist, `${page}.html`), 'utf8');
+      expect(html).toContain('<meta property="og:title" content="by The Lost Art | Menu Bar" />');
+      expect(html).toContain('<meta property="og:image" content="https://lacthai.vn/og-by-the-lost-art.jpg" />');
+      expect(html).toContain(`<meta property="og:url" content="https://lacthai.vn/${page}" />`);
+    }
+    const meta = await sharp('public/og-by-the-lost-art.jpg').metadata();
+    expect([meta.format, meta.width, meta.height]).toEqual(['jpeg', 1200, 630]);
+  });
+
   it('always publishes https addresses, even when GitHub reports the site as http', () => {
     const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
     writeFileSync(join(dist, 'index.html'), TEMPLATE);
@@ -98,7 +113,7 @@ describe('scripts/postbuild-pages.mjs (GitHub Pages: one HTML file per page)', (
     }
 
     const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
-    expect(sitemap.match(/<url>/g)).toHaveLength(12 + posts.length);
+    expect(sitemap.match(/<url>/g)).toHaveLength(14 + posts.length);
     expect(sitemap).toContain('<loc>https://hoangtourguide0507-create.github.io/lac-thai/</loc>');
     expect(readFileSync(join(dist, 'robots.txt'), 'utf8')).toContain(
       'Sitemap: https://hoangtourguide0507-create.github.io/lac-thai/sitemap.xml'

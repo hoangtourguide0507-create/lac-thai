@@ -12,6 +12,7 @@ import { BlogDetailPage } from '../pages/BlogDetailPage';
 import { ContactPage } from '../pages/ContactPage';
 import { LegalPage } from '../pages/LegalPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
+import { MENU_BOOK_ROUTES } from '../data/branch-menu-categories.data';
 
 // The content admin is loaded only when /admin is opened, so visitors never download it.
 const AdminApp = lazy(() => import('../admin/AdminApp'));
@@ -39,6 +40,9 @@ export const AppRoutes: React.FC = () => {
           path="thuc-don-lac-thai-xuan-thuy"
           element={<BranchMenuPage branchId="xuan-thuy" />}
         />
+        {Object.values(MENU_BOOK_ROUTES).map((path) => (
+          <Route key={path} path={path} element={<BranchMenuPage branchId="xuan-thuy" />} />
+        ))}
         <Route
           path="khong-gian-lac-thai-mac-thi-buoi"
           element={<BranchSpacePage branchId="mac-thi-buoi" />}

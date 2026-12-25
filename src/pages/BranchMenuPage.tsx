@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { BRANCHES } from '../data/branches.data';
 import { defaultMenuService } from '../services/menu.service';
 import { BranchId, BranchMenuPageItem, MenuBookSection } from '../domain/models';
-import { getBranchMenuCategories } from '../data/branch-menu-categories.data';
+import { getBranchMenuCategories, MENU_BOOK_ROUTES } from '../data/branch-menu-categories.data';
 import { useLightbox } from '../hooks/useLightbox';
 import { LightboxModal } from '../components/common/LightboxModal';
 import { MenuBookViewer } from '../components/common/MenuBookViewer';
@@ -32,13 +32,24 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   const categories = getBranchMenuCategories(branchId);
   const hasCategories = categories.length > 0;
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const pagesOf = (sections: MenuBookSection[]) =>
     allPages.filter((p) => sections.includes(p.section));
 
-  // Menu book being read (?muc=<id> opens it straight away, e.g. from a Facebook post).
-  const openCategory = hasCategories
-    ? categories.find((c) => c.id === searchParams.get('muc'))
-    : undefined;
+  // Menu book being read: named by its own address or by ?muc=<id> (e.g. from a Facebook post).
+  const mucId = searchParams.get('muc');
+  const openCategory = categories.find(
+    (c) => MENU_BOOK_ROUTES[c.id] === location.pathname || c.id === mucId
+  );
+
+  // Older ?muc= links move to the book's own address, so sharing the page again
+  // shows that book's picture and title.
+  const ownRoute = mucId && openCategory ? MENU_BOOK_ROUTES[openCategory.id] : undefined;
+  useEffect(() => {
+    if (ownRoute) navigate(ownRoute, { replace: true });
+  }, [ownRoute, navigate]);
+
   const bookPages = openCategory ? pagesOf(openCategory.sections) : [];
   const readyCategories = categories.filter((c) => pagesOf(c.sections).length > 0);
   const nextCategory = openCategory
@@ -47,21 +58,22 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
       ]
     : undefined;
 
-  const navigate = useNavigate();
-  const location = useLocation();
   // Opening a book adds a history step, so the phone's Back button closes it.
   const openedHere = (location.state as { menuBook?: boolean } | null)?.menuBook === true;
 
   const openBook = (id: string) => {
-    setSearchParams(
-      { muc: id },
-      { replace: openedHere, state: { menuBook: true }, preventScrollReset: true }
-    );
+    navigate(MENU_BOOK_ROUTES[id] ?? `${branch.menuRoute}?muc=${id}`, {
+      replace: openedHere,
+      state: { menuBook: true },
+      preventScrollReset: true,
+    });
   };
 
   const closeBook = () => {
     if (openedHere) {
       navigate(-1);
+    } else if (!mucId) {
+      navigate(branch.menuRoute, { replace: true });
     } else {
       setSearchParams({}, { replace: true, preventScrollReset: true });
     }
@@ -74,7 +86,10 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   );
 
   useDocumentMeta({
-    title: `Thực đơn ${branch.name} (${allPages.length} trang) | Nhà hàng Lạc Thái`,
+    title:
+      openCategory && MENU_BOOK_ROUTES[openCategory.id]
+        ? 'by The Lost Art | Menu Bar'
+        : `Thực đơn ${branch.name} (${allPages.length} trang) | Nhà hàng Lạc Thái`,
     description: `Xem chi tiết ${allPages.length} trang thực đơn món ăn và thức uống tại ${branch.name} (${branch.address}).`,
   });
 
