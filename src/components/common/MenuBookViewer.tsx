@@ -187,7 +187,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
             {title}
           </h2>
         </div>
-        <div className="flex shrink-0 items-center gap-2 md:gap-4">
+        <div className="flex shrink-0 items-center gap-1 md:gap-4">
           <span
             data-testid="book-counter"
             aria-live="polite"
@@ -199,7 +199,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
             type="button"
             onClick={() => setZoom({ index: current, x: 0.5, y: 0 })}
             aria-label="Phóng to để đọc chữ nhỏ"
-            className="inline-flex h-10 w-10 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E] md:hidden"
           >
             <ZoomIn className="h-5 w-5" />
           </button>
@@ -221,7 +221,7 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng thực đơn"
-            className="inline-flex h-10 w-10 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E]"
+            className="inline-flex h-11 w-11 items-center justify-center text-[#F3EDE2]/80 transition hover:text-[#C9A96E]"
           >
             <X className="h-6 w-6" />
           </button>
@@ -309,18 +309,14 @@ export const MenuBookViewer: React.FC<MenuBookViewerProps> = ({
           aria-label="Chuyển nhanh tới nhóm món"
           className="shrink-0 border-t border-[#F3EDE2]/10 bg-[#0B110F] pb-[env(safe-area-inset-bottom)]"
         >
-          <div ref={groupBarRef} className="menu-groups relative flex overflow-x-auto px-2 lg:[justify-content:safe_center]">
+          <div ref={groupBarRef} className="menu-groups relative flex gap-2 overflow-x-auto px-3 py-2.5 lg:[justify-content:safe_center]">
             {groups.map((group) => (
               <button
                 key={group}
                 type="button"
                 aria-current={group === currentGroup ? 'true' : undefined}
                 onClick={() => goToGroup(group)}
-                className={`h-12 shrink-0 whitespace-nowrap border-t-2 px-3.5 text-[13px] font-semibold transition-colors ${
-                  group === currentGroup
-                    ? 'border-[#C9A96E] text-[#C9A96E]'
-                    : 'border-transparent text-[#F3EDE2]/75 hover:text-[#F3EDE2]'
-                }`}
+                className={`group-pill ${group === currentGroup ? 'is-active' : ''}`}
               >
                 {group}
               </button>

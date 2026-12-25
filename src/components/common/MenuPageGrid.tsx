@@ -37,7 +37,7 @@ export const MenuPageGrid: React.FC<MenuPageGridProps> = ({ pages, onOpen }) => 
         <div
           role="group"
           aria-label="Nhóm món"
-          className="menu-groups sticky top-[80px] z-30 -mx-6 flex gap-7 overflow-x-auto border-b border-[#F3EDE2]/10 bg-[#0F1714]/95 px-6 py-3 text-[#F3EDE2] backdrop-blur-md lg:top-[74px] lg:mx-0 lg:flex-wrap lg:gap-x-5 lg:gap-y-1 lg:px-0"
+          className="menu-groups sticky top-[80px] z-30 -mx-6 flex gap-2 overflow-x-auto border-b border-[#F3EDE2]/10 bg-[#0F1714]/95 px-6 py-3 text-[#F3EDE2] backdrop-blur-md lg:top-[74px] lg:mx-0 lg:flex-wrap lg:px-0"
         >
           {[null, ...groups].map((name) => (
             <button
@@ -45,9 +45,7 @@ export const MenuPageGrid: React.FC<MenuPageGridProps> = ({ pages, onOpen }) => 
               type="button"
               aria-pressed={group === name}
               onClick={(e) => choose(name, e.currentTarget)}
-              className={`filter-tab shrink-0 whitespace-nowrap ${
-                group === name ? 'is-active text-[#C9A96E]' : ''
-              }`}
+              className={`group-pill ${group === name ? 'is-active' : ''}`}
             >
               {name ?? 'Tất cả'}
             </button>
