@@ -74,7 +74,18 @@ describe('Xuân Thủy menu — only the three cards MÓN THÁI / BY THE LOST AR
     expect(hotpot).toHaveAttribute('aria-current', 'true');
   });
 
-  it('has no group bar in the bar menus, which have no dish groups', () => {
+  it('opens Drink List straight in the reader, with its own groups to jump between', async () => {
+    const user = userEvent.setup();
+    renderXuanThuy('/menu-drink-list');
+    const bar = screen.getByRole('navigation', { name: 'Chuyển nhanh tới nhóm món' });
+    expect(within(bar).getAllByRole('button').map((b) => b.textContent)).toEqual([
+      'Cocktail', 'Rượu mạnh', 'Whisky', 'Rượu vang', 'Bia & nước ngọt',
+    ]);
+    await user.click(within(bar).getByRole('button', { name: 'Whisky' }));
+    expect(screen.getByTestId('book-counter')).toHaveTextContent('Trang 5 / 11');
+  });
+
+  it('has no group bar in By The Lost Art, which has no dish groups', () => {
     renderXuanThuy('/menu-by-the-lost-art');
     expect(screen.queryByRole('navigation', { name: 'Chuyển nhanh tới nhóm món' })).not.toBeInTheDocument();
   });
