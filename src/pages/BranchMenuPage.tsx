@@ -52,9 +52,10 @@ export const BranchMenuPage: React.FC<BranchMenuPageProps> = ({ branchId }) => {
   const openedHere = state?.menuBook === true;
 
   // Menus with dish groups show a page grid first; the reader then opens on the tapped
-  // page. Drink and bar menus, which are read straight through, skip the grid.
+  // page. The bar's own books (MENU_BOOK_ROUTES) open straight in the reader.
   const gridPages = hasCategories ? bookPages : allPages;
-  const showGrid = gridPages.some((p) => p.group);
+  const showGrid =
+    !(openCategory && MENU_BOOK_ROUTES[openCategory.id]) && gridPages.some((p) => p.group);
   const readIndex = gridPages.findIndex((p) => p.id === state?.readPage);
   const readFrom = (index: number) =>
     navigate(`${location.pathname}${location.search}`, {

@@ -440,7 +440,7 @@
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 1",
       "imageUrl": "media/uploads/images/Drink-01(2).webp",
       "thumbnailUrl": "media/uploads/images/Drink-01(2)-thumb.webp",
-      "group": "Thức uống",
+      "group": "",
       "width": 1600,
       "height": 1132
     },
@@ -452,7 +452,7 @@
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 2",
       "imageUrl": "media/uploads/images/Drink-02(1).webp",
       "thumbnailUrl": "media/uploads/images/Drink-02(1)-thumb.webp",
-      "group": "Thức uống",
+      "group": "Nước ép",
       "width": 1600,
       "height": 1132
     },
@@ -464,7 +464,7 @@
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 3",
       "imageUrl": "media/uploads/images/Drink-03(2).webp",
       "thumbnailUrl": "media/uploads/images/Drink-03(2)-thumb.webp",
-      "group": "Thức uống",
+      "group": "Trà Thái",
       "width": 1600,
       "height": 1132
     },
@@ -476,7 +476,7 @@
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 4",
       "imageUrl": "media/uploads/images/Drink-04(1).webp",
       "thumbnailUrl": "media/uploads/images/Drink-04(1)-thumb.webp",
-      "group": "Thức uống",
+      "group": "Cà phê, nước ngọt & bia",
       "width": 1600,
       "height": 1132
     },
@@ -488,7 +488,7 @@
       "title": "Thực đơn Thức uống Mạc Thị Bưởi - Trang 5",
       "imageUrl": "media/uploads/images/Drink-06(1).webp",
       "thumbnailUrl": "media/uploads/images/Drink-06(1)-thumb.webp",
-      "group": "Thức uống",
+      "group": "Rượu vang",
       "width": 1600,
       "height": 1132
     },
@@ -920,7 +920,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/01.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/01-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Cocktail"
     },
     {
       "id": "xt-page-36",
@@ -931,7 +932,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/02.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/02-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Cocktail"
     },
     {
       "id": "xt-page-37",
@@ -942,7 +944,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/03.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/03-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Rượu mạnh"
     },
     {
       "id": "xt-page-38",
@@ -953,7 +956,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/04.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/04-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Rượu mạnh"
     },
     {
       "id": "xt-page-39",
@@ -964,7 +968,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/05.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/05-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Whisky"
     },
     {
       "id": "xt-page-40",
@@ -975,7 +980,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/06.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/06-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Whisky"
     },
     {
       "id": "xt-page-41",
@@ -986,7 +992,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/07.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/07-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Whisky"
     },
     {
       "id": "xt-page-42",
@@ -997,7 +1004,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/08.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/08-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Whisky"
     },
     {
       "id": "xt-page-43",
@@ -1008,7 +1016,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/09.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/09-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Rượu vang"
     },
     {
       "id": "xt-page-44",
@@ -1019,7 +1028,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/10.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/10-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Rượu vang"
     },
     {
       "id": "xt-page-45",
@@ -1030,7 +1040,8 @@
       "imageUrl": "media/menu/xuan-thuy/drink-list/11.webp",
       "thumbnailUrl": "media/menu/xuan-thuy/drink-list/11-thumb.webp",
       "width": 1241,
-      "height": 1754
+      "height": 1754,
+      "group": "Bia & nước ngọt"
     }
   ]
 }
