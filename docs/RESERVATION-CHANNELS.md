@@ -11,7 +11,7 @@ Anh chỉ cần sửa trực tiếp trong file [`config/reservation-channels.jso
 
 | Hạng mục | Khóa trong `config/reservation-channels.json` | Biến `.env` được sinh tự động khi Deploy | Mô tả |
 | :--- | :--- | :--- | :--- |
-| **Link Google Sheet** | `googleSheet.spreadsheetUrl` | `VITE_RESERVATION_SHEET_URL` | Đường dẫn mở bảng Google Sheet để dễ tra cứu |
+| **Link Google Sheet** | `googleSheet.spreadsheetUrl` | (không đưa lên website) | Đường dẫn mở bảng Google Sheet để dễ tra cứu |
 | **Webhook URL (Apps Script)** | `googleSheet.webhookUrl` | `VITE_RESERVATION_WEBHOOK_URL` | URL `https://script.google.com/macros/s/.../exec` nhận dữ liệu đặt bàn |
 | **Email Quản lý chung** | `emails.generalManager` | `VITE_RESERVATION_EMAIL_MANAGER` | Nhận thông báo của cả 2 chi nhánh (Mặc định: `info@lacthai.com.vn`) |
 | **Email Lễ tân Quận 1** | `emails.branchMacThiBuoi` | `VITE_RESERVATION_EMAIL_MTB` | Nhận thông báo khi khách chọn CN 71/1 Mạc Thị Bưởi |
@@ -48,7 +48,6 @@ Khi chạy `npm run sync:env` (được tích hợp tự động trong `npm run 
 
 ```dotenv
 # Auto-generated from config/reservation-channels.json
-VITE_RESERVATION_SHEET_URL="https://docs.google.com/spreadsheets/d/THAY_ID_GOOGLE_SHEET_TAI_DAY/edit"
 VITE_RESERVATION_WEBHOOK_URL=""
 VITE_RESERVATION_EMAIL_MANAGER="info@lacthai.com.vn"
 VITE_RESERVATION_EMAIL_MTB="letan.q1@lacthai.com.vn"

@@ -19,6 +19,8 @@
  *     DU_PHONG_EMAIL: đơn vẫn được ghi vào Sheet (cột Trạng thái) nhưng không gửi email,
  *     để kẻ xấu không làm cạn hạn mức gửi thư (~100 email/ngày với Gmail cá nhân).
  *
+ * Chữ khách gõ luôn được ghi vào Sheet dưới dạng chữ, không bao giờ thành công thức (xem oChu).
+ *
  * Sửa tệp này xong phải Triển khai lại: Triển khai → Quản lý tác vụ triển khai → biểu tượng bút
  * → Phiên bản: Phiên bản mới → Triển khai. Link /exec giữ nguyên.
  */
@@ -86,7 +88,7 @@ function doPost(e) {
     var sheet = (SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet()).getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(COT);
     else if (!sheet.getRange(1, COT.length).getValue()) sheet.getRange(1, COT.length).setValue(COT[COT.length - 1]);
-    sheet.appendRow([new Date(), don.id, don.chiNhanh, don.hoTen, "'" + don.dienThoai, don.email, ngayVN(don.ngay), don.gio, don.soKhach, don.ghiChu, trangThai]);
+    sheet.appendRow([new Date(), oChu(don.id), oChu(don.chiNhanh), oChu(don.hoTen), "'" + don.dienThoai, oChu(don.email), ngayVN(don.ngay), don.gio, don.soKhach, oChu(don.ghiChu), trangThai]);
     if (!guiEmail) return ketQua({ ok: true, id: don.id, email: false });
 
     MailApp.sendEmail({
@@ -109,7 +111,8 @@ function doPost(e) {
     }
     return ketQua({ ok: true, id: don.id });
   } catch (err) {
-    return ketQua({ ok: false, error: String(err) });
+    console.error(err);
+    return ketQua({ ok: false, error: 'Hệ thống nhận đặt bàn đang lỗi, vui lòng gọi hotline.' });
   } finally {
     lock.releaseLock();
   }
@@ -196,6 +199,14 @@ function gio12(s) {
 
 function chu(v, max) {
   return v === undefined || v === null ? '' : String(v).trim().slice(0, max);
+}
+
+/**
+ * Chữ khách gõ, ghi vào Sheet dưới dạng chữ thuần. Google Sheets coi ô bắt đầu bằng = + - @ là
+ * công thức; thêm dấu ' để kẻ xấu không chèn được công thức đọc trộm thông tin khách khác.
+ */
+function oChu(s) {
+  return /^[=+\-@']/.test(s) ? "'" + s : s;
 }
 
 function laEmail(s) {

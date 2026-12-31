@@ -7,7 +7,6 @@ import { normalizeVietnamesePhone } from '../domain/schemas/reservation.schema';
 
 export interface ReservationTransportConfig {
   webhookUrl?: string;
-  sheetUrl?: string;
   managerEmail?: string;
   branchMacThiBuoiEmail?: string;
   branchXuanThuyEmail?: string;
@@ -18,7 +17,6 @@ export interface ReservationTransportConfig {
 export function getEnvReservationConfig(): ReservationTransportConfig {
   return {
     webhookUrl: import.meta.env.VITE_RESERVATION_WEBHOOK_URL,
-    sheetUrl: import.meta.env.VITE_RESERVATION_SHEET_URL,
     managerEmail: import.meta.env.VITE_RESERVATION_EMAIL_MANAGER,
     branchMacThiBuoiEmail: import.meta.env.VITE_RESERVATION_EMAIL_MTB,
     branchXuanThuyEmail: import.meta.env.VITE_RESERVATION_EMAIL_XT,
