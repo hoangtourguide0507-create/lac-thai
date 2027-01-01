@@ -62,6 +62,37 @@ describe('scripts/postbuild-pages.mjs (GitHub Pages: one HTML file per page)', (
     expect([meta.format, meta.width, meta.height]).toEqual(['jpeg', 1200, 630]);
   });
 
+  it('describes the restaurants and each blog post to Google as structured data', () => {
+    const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
+    writeFileSync(join(dist, 'index.html'), TEMPLATE);
+    execFileSync('node', ['scripts/postbuild-pages.mjs', dist, 'https://lacthai.vn']);
+    const graphOf = (file: string) => {
+      const html = readFileSync(join(dist, file), 'utf8');
+      const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
+      return JSON.parse(json ?? 'null')['@graph'];
+    };
+
+    const home = graphOf('index.html');
+    expect(home.map((item: { '@type': string }) => item['@type'])).toEqual(['Restaurant', 'Restaurant']);
+    for (const restaurant of home) {
+      expect(restaurant.telephone).toMatch(/^\+84\d{9}$/);
+      for (const hours of restaurant.openingHoursSpecification) {
+        expect([hours.opens, hours.closes].join()).toMatch(/^\d{2}:\d{2},\d{2}:\d{2}$/);
+      }
+    }
+
+    const posts: Array<{ slug: string; title: string; publishedIso: string }> = JSON.parse(
+      readFileSync('src/content/blog-posts.json', 'utf8')
+    );
+    const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+    for (const { slug, title, publishedIso } of posts) {
+      const [article, breadcrumb] = graphOf(`tin-tuc/${slug}.html`);
+      expect(article).toMatchObject({ '@type': 'BlogPosting', headline: title, datePublished: publishedIso });
+      expect(breadcrumb.itemListElement).toHaveLength(3);
+      expect(sitemap).toContain(`<loc>https://lacthai.vn/tin-tuc/${slug}</loc><lastmod>${publishedIso}</lastmod>`);
+    }
+  });
+
   it('always publishes https addresses, even when GitHub reports the site as http', () => {
     const dist = mkdtempSync(join(tmpdir(), 'lac-thai-dist-'));
     writeFileSync(join(dist, 'index.html'), TEMPLATE);
