@@ -24,6 +24,7 @@
         "type": "list",
         "items": [
           "Văn phòng ở trung tâm, muốn đi ăn ngay sau giờ làm: chọn Mạc Thị Bưởi, Quận 1.",
+          "Nhóm đến 50 khách: cả hai chi nhánh đều nhận được. Từ trên 50 đến 150 khách: chọn Xuân Thủy, Thảo Điền.",
           "Muốn tiệc ngoài trời, kê nhiều dãy bàn dài cho đông người: chọn sân vườn Xuân Thủy, Thảo Điền.",
           "Họp mặt phòng ban, nhóm bạn hoặc tiếp đối tác trong không gian ấm cúng: cả hai chi nhánh đều phù hợp.",
           "Muốn thực đơn trọn gói với giá cố định theo đầu khách: Xuân Thủy có 7 set menu tiệc, từ 450.000đ/khách.",
@@ -36,7 +37,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Chi nhánh Mạc Thị Bưởi nằm trong một con hẻm giữa trung tâm Quận 1, mặt tiền xanh ngọc với những ô cửa vòm gỗ. Vị trí này tiện cho các đội nhóm làm việc ở khu trung tâm: tan làm là có thể đến thẳng bàn tiệc, không phải di chuyển xa giữa giờ cao điểm cuối năm."
+        "text": "Chi nhánh Mạc Thị Bưởi nằm trong một con hẻm giữa trung tâm Quận 1, mặt tiền xanh ngọc với những ô cửa vòm gỗ. Vị trí này tiện cho các đội nhóm làm việc ở khu trung tâm: tan làm là có thể đến thẳng bàn tiệc, không phải di chuyển xa giữa giờ cao điểm cuối năm. Chi nhánh nhận tiệc tối đa 50 khách."
       },
       {
         "type": "image",
@@ -62,7 +63,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Nhóm của bạn có thể gọi món theo [thực đơn chi nhánh Mạc Thị Bưởi](/thuc-don-lac-thai-mac-thi-buoi), hoặc gọi trước hotline 0906 67 82 83 để được tư vấn chọn món theo số khách và ngân sách. Nếu cả nhóm còn muốn đi tiếp sau bữa tối, quán Lost - Drink & Chill ở số 71/5 Mạc Thị Bưởi, cách nhà hàng vài bước chân, mở cửa từ 12:00 đến 03:00 sáng."
+        "text": "Nhóm của bạn có thể gọi món theo [thực đơn chi nhánh Mạc Thị Bưởi](/thuc-don-lac-thai-mac-thi-buoi), hoặc gọi trước hotline 0906 67 82 83 để nhà hàng thiết kế menu riêng theo số khách, khẩu vị và ngân sách. Nếu cả nhóm còn muốn đi tiếp sau bữa tối, quán Lost - Drink & Chill ở số 71/5 Mạc Thị Bưởi, cách nhà hàng vài bước chân, mở cửa từ 12:00 đến 03:00 sáng."
       },
       {
         "type": "paragraph",
@@ -74,7 +75,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Nếu buổi tiệc có đông người hoặc bạn muốn đổi gió khỏi phòng tiệc khép kín, sân vườn Xuân Thủy là lựa chọn đáng cân nhắc. Sân lát đá rộng nằm dưới những tán cây lớn, có đèn dây thắp sáng khi trời tối, đủ chỗ để xếp nhiều dãy bàn dài cho các phòng ban ngồi cạnh nhau."
+        "text": "Nếu buổi tiệc có đông người hoặc bạn muốn đổi gió khỏi phòng tiệc khép kín, sân vườn Xuân Thủy là lựa chọn đáng cân nhắc. Sân lát đá rộng nằm dưới những tán cây lớn, có đèn dây thắp sáng khi trời tối, đủ chỗ để xếp nhiều dãy bàn dài cho các phòng ban ngồi cạnh nhau. Chi nhánh nhận tiệc tối đa 150 khách."
       },
       {
         "type": "image",
@@ -127,6 +128,10 @@
       },
       {
         "type": "paragraph",
+        "text": "Các set menu này chỉ áp dụng tại chi nhánh Xuân Thủy. Nếu chưa có set nào vừa ý, hoặc bạn đặt tiệc ở Mạc Thị Bưởi, Lạc Thái có thể thiết kế menu riêng theo nhu cầu của nhóm."
+      },
+      {
+        "type": "paragraph",
         "text": "Tiệc tri ân khách hàng hoặc có khách nước ngoài có thể chọn các set Á – Âu, giá đến 2.100.000đ/khách. Xem đầy đủ món của từng set trong bài [7 set menu tiệc tại Lạc Thái Xuân Thủy](/tin-tuc/set-menu-tiec-thao-dien)."
       },
       {
@@ -155,6 +160,22 @@
       {
         "type": "paragraph",
         "text": "Chi nhánh Mạc Thị Bưởi mở 11:00 – 14:00 và 17:00 – 22:00 từ thứ Hai đến thứ Sáu, 11:00 – 22:00 thứ Bảy và Chủ nhật. Chi nhánh Xuân Thủy mở 10:00 – 14:00 và 16:30 – 22:00 từ thứ Hai đến thứ Năm, 10:00 – 22:00 từ thứ Sáu đến Chủ nhật. Giờ mở cửa những ngày sát Tết có thể thay đổi, bạn nên gọi hotline để xác nhận."
+      },
+      {
+        "type": "paragraph",
+        "text": "Mỗi chi nhánh nhận tiệc tối đa bao nhiêu khách?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Chi nhánh Mạc Thị Bưởi nhận tối đa 50 khách, chi nhánh Xuân Thủy nhận tối đa 150 khách."
+      },
+      {
+        "type": "paragraph",
+        "text": "Có thể đặt menu riêng cho tiệc công ty không?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Có. Bạn cho biết số khách, khẩu vị và ngân sách, nhà hàng sẽ thiết kế menu riêng cho buổi tiệc."
       },
       {
         "type": "paragraph",
