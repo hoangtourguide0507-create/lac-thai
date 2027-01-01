@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LightboxModal } from '../LightboxModal';
 
@@ -17,6 +17,38 @@ describe('LightboxModal Component (TDD)', () => {
       imageUrl: 'https://lacthai.vn/www/uploads/images/Pad%20Thai.jpg',
     },
   ];
+
+  it('turns the page on a swipe, but not on a short drag or while zoomed in', () => {
+    const onNext = vi.fn();
+    const onPrev = vi.fn();
+    const modal = (isZoomed: boolean) => (
+      <LightboxModal
+        isOpen
+        items={items}
+        currentIndex={0}
+        isZoomed={isZoomed}
+        onClose={vi.fn()}
+        onNext={onNext}
+        onPrev={onPrev}
+        onToggleZoom={vi.fn()}
+      />
+    );
+    const swipe = (from: number, to: number) => {
+      const photo = screen.getByRole('img');
+      fireEvent.touchStart(photo, { touches: [{ clientX: from }] });
+      fireEvent.touchEnd(photo, { changedTouches: [{ clientX: to }] });
+    };
+    const { rerender } = render(modal(false));
+    swipe(200, 180);
+    expect(onNext).not.toHaveBeenCalled();
+    swipe(200, 100);
+    expect(onNext).toHaveBeenCalledTimes(1);
+    swipe(100, 200);
+    expect(onPrev).toHaveBeenCalledTimes(1);
+    rerender(modal(true));
+    swipe(200, 100);
+    expect(onNext).toHaveBeenCalledTimes(1);
+  });
 
   it('does not render when isOpen is false', () => {
     const { container } = render(

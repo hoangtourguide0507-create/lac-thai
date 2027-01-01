@@ -20,7 +20,7 @@ export interface AdminAppProps {
 const defaultCreateClient = (token: string) => new GitHubClient(token);
 
 /** /admin: edit every text and photo of the website, and publish journal posts. */
-const AdminApp: React.FC<AdminAppProps> = ({ createClient = defaultCreateClient }) => {
+const AdminPanel: React.FC<AdminAppProps> = ({ createClient = defaultCreateClient }) => {
   const [stored] = useState(() => tokenStore.read());
   const [token, setToken] = useState<string | null>(stored?.token ?? null);
   const [remember, setRemember] = useState(stored?.remembered ?? false);
@@ -136,5 +136,16 @@ const AdminApp: React.FC<AdminAppProps> = ({ createClient = defaultCreateClient 
     </AdminProvider>
   );
 };
+
+/**
+ * Another website could show /admin inside its own page and trick the admin into clicking.
+ * GitHub Pages cannot send the header that forbids this, so the page refuses by itself.
+ */
+const AdminApp: React.FC<AdminAppProps & { framed?: boolean }> = ({ framed = window.top !== window.self, ...props }) =>
+  framed ? (
+    <p role="alert">Trang quản trị không mở được bên trong website khác. Hãy mở trực tiếp lacthai.vn/admin.</p>
+  ) : (
+    <AdminPanel {...props} />
+  );
 
 export default AdminApp;

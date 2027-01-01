@@ -34,6 +34,12 @@ beforeEach(() => {
 });
 
 describe('AdminApp sign-in', () => {
+  it('shows nothing but a notice when another website frames it', () => {
+    render(<AdminApp framed />);
+    expect(screen.getByRole('alert')).toHaveTextContent('Hãy mở trực tiếp');
+    expect(screen.queryByLabelText(/Mã truy cập/)).not.toBeInTheDocument();
+  });
+
   it('asks for a token, keeps it only for this browser session; signs out', async () => {
     const fake = new FakeClient();
     const user = userEvent.setup();
