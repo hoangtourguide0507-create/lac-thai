@@ -9,6 +9,10 @@ import { SITE_PAGES } from '../data/site-pages.data';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { OpeningHours } from '../components/common/OpeningHours';
 import { PageHero } from '../components/common/PageHero';
+import { defaultBlogService } from '../services/blog.service';
+
+/** Party guide linked from both branch pages; the link hides itself if the post is removed in /admin. */
+const PARTY_POST_SLUG = 'tiec-cuoi-nam-tat-nien-quan-1-thao-dien';
 
 export interface BranchSpacePageProps {
   branchId: BranchId;
@@ -30,6 +34,7 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
   });
 
   const lightbox = useLightbox(spacePhotos);
+  const partyPost = defaultBlogService.getPostBySlug(PARTY_POST_SLUG);
 
   return (
     <div>
@@ -81,6 +86,17 @@ export const BranchSpacePage: React.FC<BranchSpacePageProps> = ({ branchId }) =>
                 Xem Thực đơn
               </Link>
             </div>
+            {partyPost && (
+              <p className="mt-8 text-[15px] leading-[1.85] text-[#F3EDE2]/70">
+                Đi theo nhóm đông?{' '}
+                <Link
+                  to={`/tin-tuc/${partyPost.slug}`}
+                  className="text-[#C9A96E] underline decoration-[#C9A96E]/40 underline-offset-4 hover:decoration-[#C9A96E]"
+                >
+                  Đặt tiệc cuối năm, tất niên công ty tại Lạc Thái
+                </Link>
+              </p>
+            )}
           </div>
         </div>
       </section>

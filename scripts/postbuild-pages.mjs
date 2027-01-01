@@ -9,6 +9,8 @@
  *    Each copy gets its own <title> and og:title / og:url, so links shared on
  *    Facebook or Zalo show the right page name. Blog posts also get their own
  *    share picture (the post's cover, as a 1200x630 JPG in dist/og/) and description.
+ *    Structured data (schema.org JSON-LD) tells Google about the two restaurants
+ *    (home and space pages) and about each blog post (article, breadcrumb).
  * 2. Writes robots.txt and sitemap.xml.
  *
  * Usage: node scripts/postbuild-pages.mjs <distDir> <siteUrl>
@@ -94,6 +96,79 @@ if (blogPages.length === 0) {
 const escapeHtml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Structured data, built from the same content files the pages show.
+const readContent = (name) => JSON.parse(readFileSync(join(here, `../src/content/${name}.json`), 'utf8'));
+const brand = readContent('brand');
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const assetUrl = (path) => (/^https?:/i.test(path) ? path : `${site}/${path.replace(/^\/+/, '')}`);
+const restaurants = new Map(
+  readContent('branches').map((branch) => [
+    branch.spaceRoute.replace(/^\/+/, ''),
+    {
+      '@type': 'Restaurant',
+      '@id': `${site}${branch.spaceRoute}#restaurant`,
+      name: `${brand.name} - ${branch.shortName}`,
+      url: `${site}${branch.spaceRoute}`,
+      image: `${site}/og-image.jpg`,
+      telephone: `+84${branch.hotlineTel.replace(/^0/, '')}`,
+      servesCuisine: 'Thai',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: branch.address.split(',')[0].trim(),
+        addressLocality: 'TP. Hồ Chí Minh',
+        addressCountry: 'VN',
+      },
+      hasMenu: `${site}${branch.menuRoute}`,
+      acceptsReservations: `${site}/dat-ban`,
+      openingHoursSpecification: branch.openingSchedule.flatMap(({ weekdays, slots }) =>
+        slots.map((slot) => {
+          const [opens, closes] = slot.split(' – ');
+          return {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: weekdays.map((day) => `https://schema.org/${WEEKDAYS[day]}`),
+            opens,
+            closes,
+          };
+        })
+      ),
+      sameAs: [brand.facebookUrl, brand.instagramUrl].filter(Boolean),
+    },
+  ])
+);
+const organization = { '@type': 'Organization', name: brand.name, url: `${site}/` };
+const structuredData = new Map([['', [...restaurants.values()]]]);
+for (const [path, restaurant] of restaurants) structuredData.set(path, [restaurant]);
+for (const post of blogPosts) {
+  const path = `tin-tuc/${post.slug}`;
+  const crumbs = [
+    ['Trang chủ', `${site}/`],
+    ['Blog', `${site}/blog`],
+    [post.title, `${site}/${path}`],
+  ];
+  structuredData.set(path, [
+    {
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      image: [assetUrl(pageMeta.get(path)?.image ?? post.thumbnailUrl)],
+      datePublished: post.publishedIso,
+      inLanguage: 'vi',
+      mainEntityOfPage: `${site}/${path}`,
+      author: organization,
+      publisher: organization,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([name, item], index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item,
+      })),
+    },
+  ]);
+}
+
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const pageHtml = (path, title, meta = {}) => {
   const url = path ? `${site}/${path}` : `${site}/`;
@@ -121,7 +196,13 @@ const pageHtml = (path, title, meta = {}) => {
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<link rel="canonical" href="${url}" />`,
   ];
-  return html.replace('</head>', `  ${extra.join('\n    ')}\n  </head>`);
+  const graph = structuredData.get(path);
+  if (graph) {
+    // "<" is escaped so text from /admin can never close the script tag.
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+    extra.push(`<script type="application/ld+json">${json}</script>`);
+  }
+  return html.replace('</head>', () => `  ${extra.join('\n    ')}\n  </head>`);
 };
 
 const pages = [...STATIC_PAGES, ...blogPages];
@@ -140,11 +221,13 @@ writeFileSync(
   )
 );
 
-const today = new Date().toISOString().slice(0, 10);
+// Only posts carry a date: stamping every page with the build day makes Google ignore lastmod.
+const postDates = new Map(blogPosts.map((post) => [`tin-tuc/${post.slug}`, post.publishedIso]));
+const lastmod = (path) => (postDates.has(path) ? `<lastmod>${postDates.get(path)}</lastmod>` : '');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
-  .map(([path]) => `  <url><loc>${path ? `${site}/${path}` : `${site}/`}</loc><lastmod>${today}</lastmod></url>`)
+  .map(([path]) => `  <url><loc>${path ? `${site}/${path}` : `${site}/`}</loc>${lastmod(path)}</url>`)
   .join('\n')}
 </urlset>
 `;
