@@ -170,7 +170,7 @@ const legalDoc = z.object({
 });
 export const legalSchema = z.object({ policy: legalDoc, terms: legalDoc });
 
-export const menuCategoriesSchema = z.record(
+export const menuCategoriesSchema = z.partialRecord(
   branchId,
   z.array(
     z

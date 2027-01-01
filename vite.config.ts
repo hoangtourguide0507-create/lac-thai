@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -6,8 +7,41 @@ import { fileURLToPath } from 'node:url';
 
 const fixturesDir = fileURLToPath(new URL('./src/test-fixtures/content/', import.meta.url));
 
+/**
+ * Which addresses the built site may load from or send data to. GitHub Pages cannot send
+ * headers, so the policy sits in the HTML. Adding Google Tag Manager, Google Ads or
+ * Facebook Pixel means adding their addresses here, or the browser blocks them.
+ */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  // api.github.com: /admin. The other two: booking form (Apps Script redirects its answer).
+  "connect-src 'self' https://api.github.com https://script.google.com https://script.googleusercontent.com",
+  'frame-src https://www.google.com',
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+const securityMeta: Plugin = {
+  name: 'lacthai-security-meta',
+  apply: 'build',
+  transformIndexHtml: () => [
+    {
+      tag: 'meta',
+      attrs: { 'http-equiv': 'Content-Security-Policy', content: CONTENT_SECURITY_POLICY },
+      injectTo: 'head-prepend',
+    },
+    { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' }, injectTo: 'head-prepend' },
+  ],
+};
+
 export default defineConfig({
   plugins: [
+    securityMeta,
     react(),
     tailwindcss(),
     VitePWA({

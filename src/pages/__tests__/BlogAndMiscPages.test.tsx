@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { BlogListPage } from '../BlogListPage';
-import { BlogDetailPage } from '../BlogDetailPage';
+import { BlogDetailPage, renderInlineLinks } from '../BlogDetailPage';
 import { ContactPage } from '../ContactPage';
 import { LegalPage } from '../LegalPage';
 import { NotFoundPage } from '../NotFoundPage';
@@ -158,5 +158,19 @@ describe('BlogListPage, BlogDetailPage, ContactPage, LegalPage & NotFoundPage (T
       </MemoryRouter>
     );
     expect(screen.getByText(/404/i)).toBeInTheDocument();
+  });
+});
+
+describe('Links inside blog text', () => {
+  it('keeps site links in the same tab and opens other sites in a new, isolated tab', () => {
+    render(
+      <MemoryRouter>
+        <p>{renderInlineLinks('Xem [thực đơn](/thuc-don) hoặc [bản đồ](https://maps.example/a) nhé')}</p>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('link', { name: 'thực đơn' })).not.toHaveAttribute('target');
+    const outside = screen.getByRole('link', { name: 'bản đồ' });
+    expect(outside).toHaveAttribute('target', '_blank');
+    expect(outside).toHaveAttribute('rel', 'noopener noreferrer');
   });
 });

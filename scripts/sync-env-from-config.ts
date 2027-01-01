@@ -27,7 +27,6 @@ export function syncEnvFromConfig(rootDir: string = process.cwd()): string {
 
   const envLines = [
     '# Auto-generated from config/reservation-channels.json — DO NOT EDIT DIRECTLY',
-    `VITE_RESERVATION_SHEET_URL="${parsed.googleSheet.spreadsheetUrl ?? ''}"`,
     `VITE_RESERVATION_WEBHOOK_URL="${parsed.googleSheet.webhookUrl ?? ''}"`,
     `VITE_RESERVATION_EMAIL_MANAGER="${parsed.emails.generalManager ?? 'info@lacthai.com.vn'}"`,
     `VITE_RESERVATION_EMAIL_MTB="${parsed.emails.branchMacThiBuoi ?? 'letan.q1@lacthai.com.vn'}"`,
